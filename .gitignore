@@ -1,0 +1,7 @@
+site/
+_review_drafts/
+.drive_cache/
+__pycache__/
+*.pyc
+hub_template.html
+CDG_LAE_Workshop_Hub_*.html

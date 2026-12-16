@@ -1,0 +1,69 @@
+name: Build & Deploy Workshop Hub to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify 1-to-1 inline dictionary parity
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          src = pathlib.Path("src")
+          tips = set(json.loads((src / "tips.json").read_text(encoding="utf-8")))
+          used = set()
+          for p in sorted(src.glob("ch0*.html")):
+              used.update(re.findall(r'data-tip="([A-Z0-9_]+)"', p.read_text(encoding="utf-8")))
+          assert not (used - tips) and not (tips - used), f"Tip parity mismatch: missing={sorted(used - tips)}, unused={sorted(tips - used)}"
+          print(f"OK: {len(tips)}/{len(used)} tips matched 1:1")
+          PY
+
+      - name: Build Pages web site, offline single-file HTML & run QA
+        run: python3 tools/build_hub.py --assets assets --out site/CDG_LAE_Workshop_Hub.html --web-dir site
+
+      - name: Export lightweight review drafts
+        run: python3 tools/export_review.py --out-dir site/review --web-names
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
