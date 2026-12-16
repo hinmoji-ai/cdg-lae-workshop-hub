@@ -47,7 +47,9 @@ jobs:
         run: python3 tools/build_hub.py --assets assets --out site/CDG_LAE_Workshop_Hub.html --web-dir site
 
       - name: Export lightweight review drafts
-        run: python3 tools/export_review.py --out-dir site/review --web-names
+        run: |
+          python3 tools/export_review.py --out-dir site/review --web-names
+          cp REVIEW_BRIEF.md site/review/brief.md
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

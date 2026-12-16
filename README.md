@@ -10,6 +10,7 @@ Modular source, automated zero-leakage QA, and automatic **GitHub Pages** deploy
 | **[Offline Boardroom HTML](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/CDG_LAE_Workshop_Hub.html)** (`/CDG_LAE_Workshop_Hub.html`) | Self-contained `<= 1.4 MB` single-file HTML (Base64 images, 100% offline/email ready) |
 | **[Lightweight Review View](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/)** (`/review/`) | Zero-image HTML outline with `[S#]` / `[D-*]` copy badges & `[TBC]` highlighter |
 | **[Plain Markdown Draft](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/draft.md)** (`/review/draft.md`) | Flat text script for fast redlines |
+| **[Reviewer Guardrail Brief](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/brief.md)** (`/review/brief.md`) | Standing rules, readability rubric & redline format for Gemini / reviewer chats |
 
 ## Zero-Token Typo Edits & Local Build
 
