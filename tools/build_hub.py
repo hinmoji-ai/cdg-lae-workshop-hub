@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 import html
 import io
 import json
@@ -41,8 +40,8 @@ except ImportError:  # pragma: no cover
     sys.exit("Pillow is required:  pip install Pillow")
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-SRC_DIR = (HERE / "src") if (HERE / "src").is_dir() else (ROOT / "src")
+SRC_DIR = HERE / "src" if (HERE / "src").is_dir() else HERE.parent / "src"
+ROOT = HERE.parent  # 01_Active_Workshop_Content_Bank_and_HTML or repo root
 OUT_NAME = "CDG_LAE_Workshop_Hub_16Dec2026.html"
 
 PARTIAL_HTML_ORDER = [
@@ -53,28 +52,16 @@ PARTIAL_HTML_ORDER = [
     "ch03_rules.html",
     "ch04_fit.html",
     "ch05_cases.html",
-    "ch05_drawers.html",
     "shell_foot.html",
 ]
 
 
 def assemble_template(src_dir: Path = SRC_DIR) -> str:
-    """Assemble modular src/ partials into a single hub_template.html string."""
-    styles_css = (src_dir / "styles.css").read_text(encoding="utf-8")
-    app_js = (src_dir / "app.js").read_text(encoding="utf-8")
-    tips_obj = json.loads((src_dir / "tips.json").read_text(encoding="utf-8"))
-    tips_json = json.dumps(tips_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    body_html = "\n".join(
-        (src_dir / name).read_text(encoding="utf-8").rstrip("\n")
-        for name in PARTIAL_HTML_ORDER
-        if (src_dir / name).is_file()
-    ) + "\n"
-    return (
-        body_html
-        .replace("{{styles_css}}", styles_css)
-        .replace("{{app_js}}", app_js)
-        .replace("{{tips_json}}", tips_json)
-    )
+    """Assemble Dual-Mode V2 hub_template.html cleanly from src/data/*.json + CSS + JS."""
+    sys.path.insert(0, str(HERE))
+    import render_v2  # noqa: E402
+    return render_v2.assemble(src_dir)
+
 
 # Drive IDs (LAE / 01_Active_Workshop_Content_Bank_and_HTML)
 DRIVE_FOLDER_01 = "1lj_gwNwG60cPVSSYe9Pjn3LB010Q-Kj8"
@@ -166,10 +153,9 @@ def data_uri(data: bytes, mime: str) -> str:
 
 # ----------------------------------------------------------------------------- template
 class Resolver:
-    def __init__(self, assets: dict[str, Path], photo_kb: int, web_img_dir: Path | None = None):
+    def __init__(self, assets: dict[str, Path], photo_kb: int):
         self.assets = assets
         self.photo_kb = photo_kb
-        self.web_img_dir = web_img_dir
         self.cache: dict[str, tuple[str, tuple[int, int], int]] = {}
         self.used: set[str] = set()
         self.third_party_rendered: dict[str, int] = {}
@@ -191,15 +177,7 @@ class Resolver:
             else:
                 data, mime, size = compress_photo(p, self.photo_kb)
                 kind = "photo"
-            if self.web_img_dir is not None:
-                ext = {"image/webp": ".webp", "image/png": ".png", "image/svg+xml": ".svg"}.get(mime, ".bin")
-                digest = hashlib.sha256(stem.encode("utf-8")).hexdigest()[:8]
-                fname = f"fig-{digest}{ext}"
-                (self.web_img_dir / fname).write_bytes(data)
-                src_val = f"img/{fname}"
-            else:
-                src_val = data_uri(data, mime)
-            self.cache[stem] = (src_val, size, len(data))
+            self.cache[stem] = (data_uri(data, mime), size, len(data))
             self.report.append((stem, len(data), kind))
         self.used.add(stem)
         return self.cache[stem]
@@ -239,9 +217,9 @@ class Resolver:
         return m.group(0)
 
 
-def render(template: str, assets: dict[str, Path], photo_kb: int, web_img_dir: Path | None = None) -> tuple[str, Resolver]:
+def render(template: str, assets: dict[str, Path], photo_kb: int) -> tuple[str, Resolver]:
     tpl = re.sub(r"<!--(?!\[).*?-->", "", template, flags=re.S)  # strip authoring comments
-    r = Resolver(assets, photo_kb, web_img_dir=web_img_dir)
+    r = Resolver(assets, photo_kb)
     # Resolve sequentially so {{group:...}} applies to the tokens that follow it.
     out, pos = [], 0
     for m in TOKEN_RE.finditer(tpl):
@@ -319,9 +297,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--assets", type=Path, default=ROOT / "assets")
     ap.add_argument("--out", type=Path, default=ROOT / OUT_NAME)
-    ap.add_argument("--web-dir", type=Path, default=None, help="Optional directory to build fast multi-file web site (index.html + img/)")
     ap.add_argument("--template", type=Path, default=HERE / "hub_template.html")
-    ap.add_argument("--write-template", action="store_true", help="Also write assembled hub_template.html to disk")
     ap.add_argument("--content-bank", type=Path, default=None, help="Markdown export of the Content Bank for the fidelity check")
     ap.add_argument("--from-drive", action="store_true")
     ap.add_argument("--publish", action="store_true")
@@ -339,8 +315,7 @@ def main() -> int:
     assets = scan_assets(a.assets)
     if a.template == HERE / "hub_template.html" and SRC_DIR.is_dir():
         template = assemble_template(SRC_DIR)
-        if a.write_template:
-            a.template.write_text(template, encoding="utf-8")
+        a.template.write_text(template, encoding="utf-8")
     else:
         template = a.template.read_text(encoding="utf-8")
 
@@ -350,7 +325,6 @@ def main() -> int:
         if len(page.encode("utf-8")) <= SIZE_BUDGET:
             break
         print(f"  size {len(page.encode()) / 1048576:.2f} MB over budget — retrying photos at ≤{PHOTO_TARGETS_KB[PHOTO_TARGETS_KB.index(kb) + 1] if kb != PHOTO_TARGETS_KB[-1] else kb} KB")
-    a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(page, encoding="utf-8")
 
     size = len(page.encode("utf-8"))
@@ -364,27 +338,10 @@ def main() -> int:
         print("NOTE: Partner logo detected — confirm written partner sign-off before sharing.")
     print(f"\nWrote {a.out}  ({size / 1048576:.2f} MB)")
 
-    web_index = None
-    if a.web_dir is not None:
-        a.web_dir.mkdir(parents=True, exist_ok=True)
-        web_img_dir = a.web_dir / "img"
-        web_img_dir.mkdir(parents=True, exist_ok=True)
-        for stale in web_img_dir.glob("fig-*"):
-            if stale.is_file():
-                stale.unlink()
-        web_page, _ = render(template, assets, PHOTO_TARGETS_KB[0], web_img_dir=web_img_dir)
-        web_index = a.web_dir / "index.html"
-        web_index.write_text(web_page, encoding="utf-8")
-        (a.web_dir / ".nojekyll").write_text("", encoding="utf-8")
-        print(f"Wrote {web_index}  ({len(web_page.encode('utf-8')) / 1024:.1f} KB + external img/)")
-
     if not a.skip_qa:
         sys.path.insert(0, str(HERE))
         import qa_hub  # noqa: E402
         ok = qa_hub.run(a.out, a.content_bank)
-        if web_index is not None:
-            print("\nRunning QA on multi-file web build:")
-            ok = qa_hub.run(web_index, a.content_bank, allow_local_img=True) and ok
         if not ok:
             print("QA FAILED — not publishing.")
             return 1

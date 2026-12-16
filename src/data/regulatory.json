@@ -1,0 +1,67 @@
+{
+  "cad_pdfs_folder_url": "https://drive.google.com/drive/folders/1N4PO9FhcrBc7AdQ96M66aJdutKwWk6mZ",
+  "cad_library": [
+    {"ref": "AOP List", "title": "List of AOP Holders (30 Nov 2026)", "scope": "169 registered organisations — lists legal names only; never shows specific AC endorsements or expiry dates (sight-check physical certificate).", "official_url": "https://www.cad.gov.hk/documents/AOP_Holders.pdf", "drive_url": "https://drive.google.com/file/d/11lHcibwqgH2dH-_Ab1FOVtPOCuBOTHFr/view"},
+    {"ref": "AC-002", "title": "Permission for SUA Advanced Operations (24 Apr 2026)", "scope": "Fees currently HK$0; mandatory Accountable Manager (ops halt if vacant); default 1 Advanced Op type per flight unless exempted; 6-mo initial / 2-yr renewal.", "official_url": "https://www.cad.gov.hk/documents/AC-002_E.pdf", "drive_url": "https://drive.google.com/file/d/1GcgYRohCQpvVvXa_STpqRDSK9dW3wyho/view"},
+    {"ref": "AC-005", "title": "Building Survey / Inspection (Rev. 18 Jul 2025)", "scope": "Min. HK$10M bodily-injury TPL; 3-person urban crew baseline; crowded commodity floor (HK$7,800+ visual / HK$10,800+ thermal).", "official_url": "https://www.cad.gov.hk/documents/AC-005_E.pdf", "drive_url": "https://drive.google.com/file/d/1-CmgkoNoMHOmFZEqvJ2wpvBz_Jf2SFzI/view"},
+    {"ref": "AC-006", "title": "Aerial Survey or Aerial Photography (Rev. 18 Jul 2025)", "scope": "Companion scope for lean low-risk survey filings: 20 km/hr max speed in advanced ops, single-duty Visual Observer (VO), and 6-month HK-accessible flight-log retention.", "official_url": "https://www.cad.gov.hk/documents/AC-006_E.pdf", "drive_url": "https://drive.google.com/file/d/1C4XSNueyLqQwubrpEpSZ0VGDYTZ2BPN6/view"},
+    {"ref": "AC-013", "title": "Sandbox BVLOS Operations", "scope": "Detect-and-avoid, SORA-aligned risk assessment, and continuing airworthiness controls ahead of routine BVLOS rules.", "official_url": "https://www.cad.gov.hk/documents/AC-013_E.pdf", "drive_url": "https://drive.google.com/file/d/1PbUoedOXrRSTFdWS3YD1ibU5jmxNkWmG/view"},
+    {"ref": "AC-014", "title": "Category C (>25–150 kg) & PS1 (Rev. 31 Jul 2026)", "scope": "HK$15M (>25–75 kg) / HK$20M (>75–150 kg) bodily-injury TPL; 3 m max dimension (3.2 m rotor-tip); strict cordons; tethered buffer = tether + 5 m; live demo.", "official_url": "https://www.cad.gov.hk/documents/AC-014.pdf", "drive_url": "https://drive.google.com/file/d/1yDR2ewOh4RZjO2wATVswqCHVhHhBLAwE/view"},
+    {"ref": "AC-015", "title": "Façade Cleaning Operations", "scope": "Location-specific operational approval per building/event; min. HK$10M TPL; spray-arm / water-tether safety containment.", "official_url": "https://www.cad.gov.hk/documents/AC-015.pdf", "drive_url": "https://drive.google.com/file/d/1gY9wleOq7Qwg_0F9w5l3z6QWOxyWeUKo/view"},
+    {"ref": "AC-016", "title": "Automated SUA Docking Stations (26 Jan 2026)", "scope": "No blanket type approval (per-site/operator AOP); 'autonomous operation is not allowed' (human-in-the-loop); ≤20 km/hr cap; pre-install RF survey; live motor/C2/FCS failure demo; clears sky ONLY.", "official_url": "https://www.cad.gov.hk/documents/AC-016.pdf", "drive_url": "https://drive.google.com/file/d/1QKPGprEj2dCEpNZoAkQMlJSFSGFmU_gU/view"},
+    {"ref": "AC-017", "title": "Cross-Boundary Sandbox X Operations (24 Apr 2026)", "scope": "Dual Mainland/HK approvals, OFCA network comms checks, and pre-set emergency landing sites for GFS / emergency priority traffic.", "official_url": "https://www.cad.gov.hk/documents/AC-017.pdf", "drive_url": "https://drive.google.com/file/d/12gqpygTg9-lVcvvtLaQcgDqkKdvzzRfx/view"},
+    {"ref": "CAD SRD", "title": "Safety Requirements Document (s.63 Cap. 448G)", "scope": "Carries statutory evidential weight in HK court proceedings — direct legal benchmark for commercial site safety files.", "official_url": "https://www.cad.gov.hk/documents/Safety_Requirements_Document.pdf", "drive_url": "https://drive.google.com/file/d/16V7mW_UwF8DCiniuls71PDaqmXvMlpSe/view"},
+    {"ref": "SUP 30/26", "title": "HK AIS AIP SUP 30/26 Live Corridors (11 Dec 2026)", "scope": "Daily 07:00–19:00 HKT BVLOS Sandbox corridors across 29+ sites (incl. 6 Northern Metropolis corridors); supersedes SUP 23/26.", "official_url": "https://www.ais.gov.hk/HKAIP/sup/SUP30-26.pdf", "drive_url": "https://drive.google.com/file/d/1CZCDwyJpwNiEwTfbRyGns8DCR9367eks/view"}
+  ],
+  "ground_statutes": [
+    {"regime": "Aviation (Sky Only)", "statute": "Cap. 448G (L.N. 82) & Cap. 448C (L.N. 83)", "authority": "CAD", "impact": "Covers ≤150 kg risk-based ops & >150 kg UCA Sandbox X; never waives rooftop structure, fire, lease, or privacy laws."},
+    {"regime": "Radio Spectrum", "statute": "Telecommunications Ord. (Cap. 106)", "authority": "OFCA", "impact": "Separate 1430–1444 MHz UAS (Private) C2 licence (created 27 Oct 2025) for Sandbox corridors — separate from AC-016 pre-install RF survey."},
+    {"regime": "Structure & Fire", "statute": "Buildings Ord. & Fire Services Ord.", "authority": "BD / FSD (AP / RSE)", "impact": "Roof slab loads, anchor bolts, parapet wind/downwash buffers, battery storage, and fire-escape setbacks."},
+    {"regime": "Land & Building Deeds", "statute": "Gov't Leases & Deed of Mutual Covenant (DMC)", "authority": "LandsD & Building Owners", "impact": "Prohibits commercial installations or non-ancillary rooftop structures without lease waivers and management/owner consent."},
+    {"regime": "Privacy & Noise", "statute": "PDPO (Cap. 486) & Noise Control", "authority": "PCPD (Oct 2025) & EPD", "impact": "Mandatory Personal Information Collection Statement (PICS) notices, apartment window camera masking, and urban decibel rules."}
+  ],
+  "insurance": {
+    "tiers": [
+      {"tier": "Cat. A2 Standard (>250 g–7 kg)", "limit": "HK$5 million", "status": "ENACTED · Pending DGCA Gazette", "note": "Risk-based class (never hobby-exempt); removes informal compliance cushion once triggered."},
+      {"tier": "Adv. Cat. A1/A2/B (≤25 kg) & Docks", "limit": "HK$10M", "status": "LIVE · AC-005 / AC-006 / AC-016", "note": "Active insurance required before CAD processes AOP applications."},
+      {"tier": "Cat. C Heavy-Lift (>25–75 kg)", "limit": "HK$15M", "status": "LIVE · L.N. 82 / AC-014", "note": "Applies to medium cargo/slope lifting & island trials."},
+      {"tier": "Cat. C Heavy-Lift (>75–150 kg)", "limit": "HK$20M", "status": "LIVE · L.N. 82 / AC-014", "note": "Upper Cap. 448G tier (>150 kg moves to Cap. 448C Sandbox X / 2027 UCA law)."}
+    ],
+    "key_rules": "Mandatory HK-authorised Cap. 41 / s.12(4) insurer (≥15 active) covering third-party bodily injury & death ONLY. Penalties: up to HK$100,000 fine and 2 years' imprisonment on indictment.",
+    "trends": [
+      "Phase 2 Cat. A2 Mandate: HK$5 million floor awaiting Gazette triggers immediate compliance shock on informal site drones.",
+      "2027 UCA (>150 kg) Legislation: Permanent commercial insurance tiers & dynamic SRDs proposed for 2027 [TBC].",
+      "Insurance-Before-AOP & Dynamic Telemetry: CAD requires live insurance prior to AOP review and explores anti-unregistered-flight ('偷飛') tracking—pulling insurers toward SORA telemetry underwriting (~1 mo -> ~1 wk + No-Claims Bonus logs)."
+    ],
+    "gaps": [
+      {"title": "1. Zero Property / Curtain-Wall / Hull Cover", "detail": "Cap. 448G statutory floors pay bodily injury ONLY; standard CAR/EAR site policies typically exclude aviation [TBC], leaving glass façades & rooftop plant uncovered without commercial wraps."},
+      {"title": "2. Mainland Policy Rejection (Cap. 41)", "detail": "Non-HK policies do not satisfy CAD Cap. 41 / s.12(4) acceptance, driving demand for HK insurance wrapping on cross-border & export deployments."},
+      {"title": "3. Manual Underwriting Bottleneck", "detail": "Traditional broker questionnaires stall AOP approvals (~1 month) — creating demand for pre-underwriting telemetry and structured flight-risk scoring."},
+      {"title": "4. SME Subcontractor Backstop Gap", "detail": "Independent HK AOP SMEs carry thin balance sheets and cannot backstop HK$20M+ urban façade claims without co-insured project wraps."}
+    ]
+  },
+  "milestones_12": [
+    {"id": "T0", "date": "1 Jun 2022", "title": "Cap. 448G Enacted", "detail": "Hong Kong Small Unmanned Aircraft Order commences across risk tiers Cat. A1/A2/B."},
+    {"id": "T1", "date": "20 Mar 2025", "title": "Sandbox Batch 1 (38 of 72)", "detail": "TLB launches 38 first-batch LAE projects (33 implemented by end-Mar 2026)."},
+    {"id": "T2", "date": "18 Jul 2025", "title": "L.N. 82 & L.N. 83 Dual Instruments", "detail": "L.N. 82 introduces Cap. 448G Cat. C (≤150 kg); L.N. 83 unlocks Cap. 448C >150 kg Sandbox X UCA trials (LegCo CB(3)1079/2025)."},
+    {"id": "T3", "date": "Oct 2025", "title": "OFCA 1.4 GHz & PCPD Guidance", "detail": "OFCA creates 1430–1444 MHz UAS (Private) licence (27 Oct); PCPD publishes Cap. 486 drone camera guidance."},
+    {"id": "T4", "date": "Nov 2025 – Feb 2026", "title": "Sandbox X (>100 Applications)", "detail": "Five-module Sandbox X draws >100 applications by 28 Feb 2026 deadline."},
+    {"id": "T5", "date": "26 Jan 2026", "title": "CAD AC-016 Automated Docks", "detail": "First HK automated docking circular: per-site AOP (fee waived), RF survey, ≤20 km/hr, live failure demo."},
+    {"id": "T6", "date": "Apr – Jul 2026", "title": "AC-002 / AC-017 / AC-014 & LegCo CB(2)927(03)", "detail": "Updated AC-002 & cross-boundary AC-017 (24 Apr); LegCo Jul 2026 Action Plan / SLATMS benchmarks; revised AC-014 (31 Jul)."},
+    {"id": "T7", "date": "16 Sep 2026", "title": "2026 Policy Address & First 5-Yr Plan", "detail": "Confirms ≥15 LAE insurers (Ch. III para 138), SmartAERO expansion (Ch. 8), and export base policy (低空經濟出海示範合規基地)."},
+    {"id": "T8", "date": "Oct – Nov 2026", "title": "Sandbox X Selections & CEDD CE 18/2026", "detail": "TLB publishes 13 Other (14 Oct), 6 Shared (27 Oct), 15 UTM (29 Oct); CEDD awards CE 18/2026 (HK$22.1M, 23 Oct); HKPC UOM Centre (17 Nov)."},
+    {"id": "T9", "date": "1–3 Dec 2026", "title": "Regional Pacts & Regularised Count", "detail": "Over 180 regularised ops confirmed; CAD signs Malaysia MOU & Oman LOI; Nov 2026 Northern Metropolis Bill confirmed land-only (does not cover LAE incentives [TBC])."},
+    {"id": "T10", "date": "11 Dec 2026", "title": "CAD AIP SUP 30/26 Corridors", "detail": "Daily 07:00–19:00 BVLOS operations active across 29+ designated HK sites."},
+    {"id": "T11", "date": "2027 – 2029+", "title": "Action Plan, >150 kg Law & 2028 SLATMS", "detail": "2027 UCA law with dynamic SRDs & SLATMS study -> 2028 digital airspace rollout & vendor shakeout -> 2029+ mature ops & exports."}
+  ],
+  "horizons_2027_2029": [
+    {"stage": "2027 · Transition & Prep", "items": "Fragmented Sandbox X -> commercial pilots; CITF automated dock rollout; 2027 LAE Action Plan & UCA >150 kg primary law with dynamic SRDs; SLATMS technical study completes; pending Cat. A2 HK$5M mandate risk."},
+    {"stage": "2028 · SLATMS Rollout & Shakeout", "items": "Progressive 24/7 digital SLATMS launch (Remote ID & UTM integration); simple path-filing margins compress; private landing infrastructure welcomed [TBC]; weak dry-flyers exit."},
+    {"stage": "2029+ · Regularised Scale & Export", "items": "Routine urban automated docks, regularised Cat. C cargo/maintenance & initial >150 kg UCA corridors, and HK-wrapped ASEAN / Middle East export desks."}
+  ],
+  "utm_scenarios": [
+    {"id": "A", "name": "Scenario A · Base Case: 1–2 Master UTMs + CAD Interop (2028+)", "trigger": "TLB / CAD consolidates 15 UTM Sandbox demos into 1–2 official SLATMS backbones while keeping enterprise apps open above UTM.", "impact": "Pure flight-plan filing arbitrage shrinks rapidly. Ground clearance, AC-016 dock siting, insured turnkey execution, and chartered civil defect deliverables gain pricing power."},
+    {"id": "B", "name": "Scenario B · Federated Multi-UTM Ecosystem (LCQ19)", "trigger": "Licensed commercial UTM providers connect via open CAD APIs across sectors (ports, northern metropolis, utilities).", "impact": "Platform-agnostic operators win; locking exclusively into a single pre-2028 UTM vendor creates switching penalties."},
+    {"id": "C", "name": "Scenario C · Delayed SLATMS / Extended Manual Permits (LCQ21)", "trigger": "Urban canyon GNSS/C2 & cross-agency approvals push 24/7 SLATMS past 2028 into 2029+.", "impact": "Manual AC-005 / AC-006 / AC-016 site dossiers and SORA risk-scoring tools retain high commercial value well through 2028–2029."}
+  ]
+}

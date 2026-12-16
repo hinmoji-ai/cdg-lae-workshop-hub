@@ -1,0 +1,64 @@
+{
+  "edition_date": "16 December 2026",
+  "edition_short": "16 Dec 2026",
+  "doc_title": "Hong Kong Low-Altitude Economy (LAE) Strategic Workshop Hub",
+  "subtitle": "From objective Hong Kong market, statutory, dock, and CITF facts to CDG's fit, Innology collaboration plan, and live Q1 2027 decisions.",
+  "audience_note": "Dual-Mode V2 Workshop Portal · CEO Ivy Kong & Hong Kong Business Leads · Strictly Internal",
+  "chapters": [
+    {"id": "ch0", "num": "00", "nav": "Overview", "kicker": "20/40 Workshop Map & Fast-Track", "question": "What must today's 60-minute room decide—and where are the market facts vs. CDG calls?", "verdict": "Chapters 01–03 stay 100% objective (market, law, docks, CITF, pricing); Chapters 04–05 test CDG's fit, Innology plan, Case Studies A–D, and three HK$0 Gate-1 decisions."},
+    {"id": "ch1", "num": "01", "nav": "Market & Players", "kicker": "Stage 01 · Objective HK Market vs. Shenzhen Policy Scale", "question": "Where is Hong Kong's LAE market today, why doesn't HK copy Shenzhen subsidies, and who are the 169 CAD AOP holders?", "verdict": "HK runs on non-subsidised B2B ROI while Sandbox X primes crowd UTM (55%+), leaving civil site clearance and engineering compliance open."},
+    {"id": "ch2", "num": "02", "nav": "Rules & Insurance", "kicker": "Stage 02 · CAD Circulars, Insurance Gaps & 2027–2029 Forecast", "question": "Why are docks not plug-and-play, what do Cap. 448G bodily-injury floors miss, and how does 2028 SLATMS shift value?", "verdict": "CAD clears only the sky—ground BD/FSD/LandsD/DMC/PDPO hurdles and property-insurance blind spots keep value anchored on site readiness."},
+    {"id": "ch3", "num": "03", "nav": "Docks, CITF & Pricing", "kicker": "Stage 03 · Objective Market Pricing, 5 Dock Types & CITF Register", "question": "What do HK flights, docks, and CITF pre-approved platforms actually cost in HK$ today—and where are the official register gaps?", "verdict": "Entry inspection sits at HK$7.8k–$10.8k, CITF lists only 2 docks (HK$18,590/mo vs. HK$500k–$700k buy) with zero DJI Dock 3/4, zero Cat. C, and zero flight-risk software."},
+    {"id": "ch4", "num": "04", "nav": "CDG Fit & Innology", "kicker": "Stage 04 · Confident CDG Lens, Red Lines & Dedicated Innology Plan", "question": "Where does CDG legitimately win, how do we govern risk, and how does the 3-entity Innology + Cat. A2 AOP trial work?", "verdict": "Enter asset-light with tight corporate ring-fencing, 0 owned fleets, and a Q1–Q2 2027 lean Cat. A2 AOP listing trial alongside Innology/ATL/Sparky."},
+    {"id": "ch5", "num": "05", "nav": "Case Studies & Calls", "kicker": "Stage 05 · Worked Cases (A–D), Dock Models, Cashflow & Room Calls", "question": "How could Smart-Site, Virtual Airline, Last-50m, Export Desk, and Opportunity E make money—and which Q1 tests merit HK$0 validation?", "verdict": "Two clean HK$0-CapEx payment paths, three strict Spend Gates, Pre-SPV liability/ground-advisory fallback, 6–8 discovery calls, and today's 3 room calls."}
+  ],
+  "fasttrack": [
+    {"label": "Market Reality (Ch 01)", "text": "Over 180 regularised projects (1 Dec 2026) and 38 Sandbox X projects (>100 apps). 55%+ of Sandbox X sits in crowded UTM (15) & Shared Platforms (6); 169 CAD AOP holders (30 Nov 2026) split into 4 groups—not 169 identical rivals."},
+    {"label": "Law & Dock Bottleneck (Ch 02)", "text": "CAD clears ONLY the sky under AC-016 (no blanket hardware approval; 'autonomous operation is not allowed'; pre-install RF survey; ≤20 km/hr). Cap. 448G (≤150 kg) covers bodily injury ONLY under Cap. 41 insurers (HK$10M–$20M), leaving curtain walls & roof plant uncovered."},
+    {"label": "Docks, CITF & Pricing (Ch 03)", "text": "Nov 2026 CITF (HK$10M cap; 12-mo/HK$1M rent limit; ongoing services excluded) lists just 2 docks (PA26-041 HK$38k+$18,590/mo+$6.9k; PA26-132 HK$500k–$700k+$50k or HK$100k/mo rent)—leaving 3 gaps: zero DJI Dock 3/4, zero Cat. C, zero flight-risk software."},
+    {"label": "CDG Fit & Innology Plan (Ch 04)", "text": "Corporate ring-fencing & independent-checking COI screening (clients + vendors) from Day 1, migrating to a Gate 3 SPV. Dedicated CDG × Innology/ATL/Sparky plan includes a Q1–Q2 2027 lean Cat. A2 (<7 kg) CAD AOP trial (HK$0 CAD fee, HK$0 CapEx, HK$10M insurance [TBC])."},
+    {"label": "Actionable Scope (Ch 05)", "text": "Four illustrative Case Studies (A–D) + Opportunity E, plus 4 open CDG dock models & 5-point Nanjing HQ DD gate. Gate 1 spends HK$0 CapEx on 6–8 structured discovery conversations before any pilot cash."}
+  ],
+  "hero_kpis": [
+    {"val": "169 AOPs", "lbl": "Verified CAD register (30 Nov 2026) across 4 distinct groups", "tone": "navy"},
+    {"val": "55%+ Crowded", "lbl": "21/38 Sandbox X primes sit in UTM (15) & Shared Platforms (6)", "tone": "amber"},
+    {"val": "HK$22.1M", "lbl": "CEDD CE 18/2026 study award (HK$22,098,000.00, 24 mos)", "tone": "navy"},
+    {"val": "HK$0 CapEx", "lbl": "Gate 1 Dec 2026–Apr 2027 Spend Cap & 6–8 Discovery Calls", "tone": "teal"}
+  ],
+  "aircraft_ladder": [
+    {"tier": "Tier 3 · >150 kg Unconventional Aircraft (UCA)", "law": "Cap. 448C (L.N. 83 of 2025)", "status": "4 Sandbox X trials only (permanent UCA law slated 2027+)", "note": "Passenger eVTOL & heavy cargo consortia (AECOM+AutoFlight, KC+EHang, China Travel, Geosys+DevB).", "tone": "navy"},
+    {"tier": "Tier 2 · >25–150 kg Category C Heavy-Lift", "law": "Cap. 448G (L.N. 82 of 2025) & AC-014", "status": "LIVE (mandatory HK$15M–$20M bodily-injury insurance)", "note": "Slope/cargo lifting (CEDD Pak Kong 150 kg / 65 kg payload; DJI FlyCart 100). Zero Cat. C on Nov 2026 CITF list.", "tone": "teal"},
+    {"tier": "Tier 1 · ≤25 kg Small Unmanned Aircraft (A1 / A2 / B)", "law": "Cap. 448G & AC-002 / AC-005 / AC-006 / AC-016", "status": "LIVE Workhorse (HK$10M Adv/B/Docks; HK$5M A2 awaiting Gazette)", "note": "Urban façade/slope/interior surveys and automated rooftop docks; Batch 1 (33 implemented) & SUP 30/26.", "tone": "amber"}
+  ],
+  "sandbox_comparison": [
+    {"item": "Launch & Scope", "batch1": "Announced 20 Mar 2025 (72 applicants -> 38 projects); 33 implemented by end-Mar 2026.", "sandbox_x": "Rolled out Nov 2025 (>100 apps by 28 Feb 2026) across 5 complex/multi-user/heavy modules."},
+    {"item": "Published Selections", "batch1": "Single-corridor POCs across powerlines, wharves (ATL), medical delivery, and site patrols.", "sandbox_x": "15 UTM (29 Oct) + 6 Shared-Platform (27 Oct) + 13 Other (14 Oct) + 4 UCA >150 kg (15 Apr). Cross-Boundary under evaluation (AC-017)."},
+    {"item": "Operational Transition", "batch1": "Proved baseline regularised ops (Contributing to >180 regularised projects by 1 Dec 2026).", "sandbox_x": "Tests multi-user 2028 SLATMS airspace, >150 kg eVTOLs, and SUP 30/26 daily BVLOS corridors."}
+  ],
+  "shenzhen_vs_hk": {
+    "source_title": "Shenzhen Transport Bureau Rules (深交规〔2025〕10号, 19 Sep 2025, implementing 深交〔2023〕534号) & Longhua District (29 Oct 2026)",
+    "source_url": "https://www.sz.gov.cn/zfgb/2025/gb1387/content/post_12422358.html",
+    "longhua_url": "https://www.szlhq.gov.cn/fzyjy/dtxx/gzdt/content/post_13049470.html",
+    "framing": "Policy Acceleration -> Network Scale (Not Simple Subsidies)",
+    "sz_pool": "RMB 100M/yr municipal transport pool (pro-rated if oversubscribed)",
+    "sz_incentives": [
+      {"article": "Art. 4 · Airworthiness (CAAC TC + PC)", "grant": "RMB 15M (manned eVTOL) · RMB 5M (large UAV) · RMB 3M (medium UAV) — cap RMB 30M/yr/firm"},
+      {"article": "Art. 5 · Low-Altitude Logistics Routes", "grant": "Small UAV: RMB 200k/route (≥5,000 sorties/yr) + RMB 400k/20,000 sorties; Medium/Large: RMB 350k/route (≥1,000 sorties/yr) + RMB 800k/20,000 sorties — cap RMB 20M/yr"},
+      {"article": "Art. 6 · Short-Haul & SZ–HK Passenger", "grant": "Domestic (≥25 km, ≥100 sorties): RMB 300k/route + RMB 300k/100 sorties; SZ–HK Cross-Border: RMB 1M/route + RMB 500k/100 sorties — cap RMB 6M/yr"},
+      {"article": "Art. 7 · CAAC Key Labs", "grant": "30% of audited R&D investment up to RMB 10M"},
+      {"article": "State Airspace & Infrastructure", "grant": "~75% open <120 m urban airspace (14 May 2026); 1,284 takeoff/landing points (end-2025); ~10,000 5G-A stations; SILAS 2-hr filing; >1M 2025 cargo sorties; Meituan Longhua ~280k sorties (Jan–Sep 2026, +40% YoY)"}
+    ],
+    "hk_levers": [
+      {"lever": "Zero Route / Sortie Cash Subsidies", "detail": "HKSAR awards HK$0 per flight, route, or airworthiness certificate; projects survive on unsubsidised commercial or statutory ROI."},
+      {"lever": "Construction Grant (CITF)", "detail": "HK$1B fund raised 1 May 2026 to HK$10M/company (70%–80% purchase; 12-mo/HK$1M rent limit); excludes ongoing services."},
+      {"lever": "Regulatory Sandboxes & 2028 SLATMS", "detail": "SUP 30/26 (29+ daily BVLOS corridors), SmartAERO works expansion, CEDD CE 18/2026 HK$22.1M benchmark, 2027 Action Plan."},
+      {"lever": "Institutional Capital, Insurance & Export", "detail": "≥15 Cap. 41 LAE insurers, HK$10B I&T Industry Fund, HKECIC/BUD export credit, CAD Malaysia (MOU) & Oman (LOI) pacts."}
+    ]
+  },
+  "public_works_anchors": [
+    {"title": "CEDD Pak Kong 150 kg Slope Trial", "date": "1 Aug 2026", "fact": "First Category C 150 kg-class drone (up to 65 kg payload, 6 km range) lifting materials up steep Sai Kung slopes.", "url": "https://www.tlb.gov.hk/tc/blog/20260801.html"},
+    {"title": "DSD Over-Sea BVLOS Transfer", "date": "2026 Pilot", "fact": "Over-sea heavy-lift BVLOS transfer transferring sewage sludge from Peng Chau STW to Mui Wo STW.", "url": "https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html"},
+    {"title": "DevB & CEDD SmartAERO (智翱)", "date": "16 Sep 2026", "fact": "Multi-department fixed & mobile automated dock platform slated for territory-wide expansion in Policy Address Ch. 8.", "url": "https://www.policyaddress.gov.hk/2026/tc/chapter8.html"},
+    {"title": "CEDD CE 18/2026 Award Benchmark", "date": "23 Oct 2026", "fact": "Awarded to Mannings–SMEDI JV for HK$22,098,000.00 (29 Oct 2026 – 28 Oct 2028) — closed feasibility study, not live bid.", "url": "https://www.cedd.gov.hk/eng/tender-notices/consultancy-agreements/consultancies-awarded/index.html"}
+  ]
+}

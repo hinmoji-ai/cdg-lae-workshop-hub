@@ -30,26 +30,13 @@ jobs:
       - name: Install build dependencies
         run: pip install -r requirements.txt
 
-      - name: Verify 1-to-1 inline dictionary parity
+      - name: Build single-file V2 HTML Hub & run QA
         run: |
-          python3 - <<'PY'
-          import json, pathlib, re
-          src = pathlib.Path("src")
-          tips = set(json.loads((src / "tips.json").read_text(encoding="utf-8")))
-          used = set()
-          for p in sorted(src.glob("ch0*.html")):
-              used.update(re.findall(r'data-tip="([A-Z0-9_]+)"', p.read_text(encoding="utf-8")))
-          assert not (used - tips) and not (tips - used), f"Tip parity mismatch: missing={sorted(used - tips)}, unused={sorted(tips - used)}"
-          print(f"OK: {len(tips)}/{len(used)} tips matched 1:1")
-          PY
-
-      - name: Build Pages web site, offline single-file HTML & run QA
-        run: python3 tools/build_hub.py --assets assets --out site/CDG_LAE_Workshop_Hub.html --web-dir site
-
-      - name: Export lightweight review drafts
-        run: |
-          python3 tools/export_review.py --out-dir site/review --web-names
-          cp REVIEW_BRIEF.md site/review/brief.md
+          rm -rf site
+          mkdir -p site
+          python3 tools/build_hub.py --assets assets --out site/index.html
+          touch site/.nojekyll
+          ls -la site
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

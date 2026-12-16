@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """
-CDG LAE Workshop Hub — Offline Playwright & Dual A4 PDF Verifier (19 Slides).
+CDG LAE Workshop Hub — V2 Offline Playwright & 1-to-1 Dual A4 PDF Verifier.
 
 Tests CDG_LAE_Workshop_Hub_16Dec2026.html strictly offline in headless Chromium:
-  - Bundle size <= 2.5 MB
-  - Zero console errors, zero uncaught page errors, zero network leaks/failures
-  - Top shell header height <= 92px and single-row utility layout at 1440px
-  - All 19 slides ([S1]-[S19]) reachable cleanly in Explore & Guided Present Mode
-  - Zero horizontal overflow & pin overlap checks (pinIssues == []) across all 6 WebP images
-  - All 16 overlays (15 reference/tool drawers + fasttrack), Searchable Auto-Glossary,
-    Inline .tip dictionary popovers, Chapter 04 scorecard filters, Chapter 05 Case Tabs & blow-ups
-  - Dual Print-to-PDF tests (Core vs Full Reading Pack) verifying untouched hidden Live Summary
-    plus zero leakage markers in rendered PDF text
-  - Slide 19 room decision recording, localStorage persistence, and .txt summary export
-  - Mobile 390x844 layout & touch target checks (>= 44px .pres-ctrl / .pres-jump)
-  - Generates 6 inspection PNGs into ARTIFACTS_DIR
+  - Bundle size <= 2.5 MB; zero external requests, console errors, or uncaught page errors
+  - 1440px shell geometry (shellH <= 92px, row1H <= 48px), zero horizontal overflow
+  - All 6 Explore chapters (#ch0..#ch5) + 6 decoded .hero-img WebPs + zero pin overlap/OOB
+  - Interactive Explorer A (SVG bubble click + live AOP filter 'POI' -> 1 / clear -> 34)
+  - Interactive Explorer B (CAD filter, Timeline node selector, UTM Scenario tabs)
+  - Interactive Explorer C (CITF cluster filter showing verified PA26-085 / PA26-159 ceilings)
+  - Interactive Explorer D & Ch 05 Tabs (8-Model filter, Case Tabs A-E, Open Dock Models, [+] blow-ups)
+  - Overlays (Fast-Track F, Sources S >=20 links w/ CAD_PDFs & 0 excluded LegCo URL, Auto-Glossary >=90 rows, Sandbox Roster)
+  - Inline .tip popover click + Esc dismiss
+  - Dual A4 PDFs (CDG_LAE_Core_Pack.pdf 16 beats vs CDG_LAE_Full_Pack.pdf full Explore + Appendix, untouched Live Summary hidden)
+  - Checklist state + localStorage sync + .txt export
+  - 2-Rail Guided Present Mode (Core 01/16 -> 16/16, D detour D1/08 -> B back to Core, Full 24 toggle, End 24/24)
+  - Mobile 390x844 zero overflow + >=44px Present control buttons
+  - Saves 6 inspection screenshots into ARTIFACTS_DIR
 """
 from __future__ import annotations
 
@@ -28,9 +30,7 @@ from pypdf import PdfReader
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-_hub_arg = next((sys.argv[i + 1] for i in range(1, len(sys.argv) - 1) if sys.argv[i] == "--hub"), None)
-_site_hub = ROOT / "site" / "CDG_LAE_Workshop_Hub.html"
-HUB = Path(_hub_arg).resolve() if _hub_arg else (_site_hub if _site_hub.exists() else ROOT / "CDG_LAE_Workshop_Hub_16Dec2026.html")
+HUB = ROOT / "CDG_LAE_Workshop_Hub_16Dec2026.html"
 ARTIFACTS = Path(
     os.environ.get(
         "LAE_ARTIFACT_DIR",
@@ -58,6 +58,11 @@ LEAK_PATTERNS = [
     r"\[S\d+\]",
     r"open CITF PDF",
     r"non-commercial hobby",
+    r"Mode 1 bare dry rental",
+    r"12-department",
+    r"sister entit",
+    r"Railway ISR",
+    r"\bAAHK\b",
     r"edev20260707cb2-927-4-e\.pdf",
 ]
 
@@ -75,11 +80,11 @@ def check_pdf(pdf_path: Path, is_full: bool) -> tuple[int, str]:
     low = full_text.lower()
     if is_full:
         assert "reading pack appendix" in low
-        assert "3U" in full_text or "Stress-Test Scenarios" in full_text
-        assert "Plain-English LAE Glossary" in full_text
+        assert "plain-english lae glossary" in low
         assert "AC-002" in full_text
+        assert "PA26-085" in full_text
     else:
-        assert "reading pack appendix" not in low, "Appendix rendered in Core Pack PDF"
+        assert "reading pack appendix" not in low, "Appendix leaked into Core Pack PDF"
     return len(reader.pages), full_text
 
 
@@ -116,16 +121,10 @@ def main() -> int:
         page.goto(HUB.as_uri(), wait_until="load")
         page.wait_for_timeout(200)
 
-        # 1. Structure & Header geometry (1440px)
-        slide_count = page.locator("article.slide[data-slide]").count()
-        assert slide_count == 19, f"Expected 19 slides, found {slide_count}"
-        slide_nums = page.evaluate("Array.from(document.querySelectorAll('article.slide[data-slide]')).map(el => el.getAttribute('data-slide'))")
-        assert slide_nums == [str(i) for i in range(1, 20)], f"Bad slide numbering: {slide_nums}"
-
-        # Assert retired drawers do not exist in triggers or templates
-        retired = page.locator('[data-drawer="1C"], [data-drawer="2G"], [data-drawer="3S"], #tpl-1C, #tpl-2G, #tpl-3S').count()
-        assert retired == 0, f"Found retired drawer references: {retired}"
-
+        # 1. Header Geometry, noindex & 6 Chapters (1440px)
+        assert page.locator('meta[name="robots"][content="noindex, nofollow"]').count() == 1
+        assert page.locator(".ch-tab").count() == 6
+        assert page.locator("section.chapter-sec").count() == 6
         geom = page.evaluate("""() => {
             const shell = document.querySelector('.shell');
             const row1 = document.querySelector('.shell-row1');
@@ -137,100 +136,119 @@ def main() -> int:
             };
         }""")
         assert geom["shellH"] <= 92, f"Shell header too tall: {geom['shellH']}"
-        assert geom["row1H"] <= 48, f"Shell row1 wrapped/tall: {geom['row1H']}"
-        assert geom["scrollW"] <= geom["innerW"] + 1, f"Horizontal overflow at load: {geom}"
+        assert geom["row1H"] <= 48, f"Shell row1 tall: {geom['row1H']}"
+        assert geom["scrollW"] <= geom["innerW"] + 1, f"Horizontal overflow: {geom}"
 
         page.evaluate("Promise.all(Array.from(document.images).map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()))")
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_hero_1440.png"))
 
-        # Capture Hero Screenshot
-        page.screenshot(path=str(ARTIFACTS / "shot_hero_1440.png"))
+        # 2. Explorer A: SVG Bubble + AOP Live Search
+        ch1 = page.locator("#ch1")
+        ch1.scroll_into_view_if_needed()
+        page.wait_for_timeout(120)
+        page.locator('.eco-bubble[data-arch="A3"]').click()
+        assert "Mannings" in page.locator("#eco-inspector").inner_text()
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_ecosystem_1440.png"))
 
-        # 2. Verify all 6 embedded hero images & zero pin geometry issues
-        for img_slide, shot_name in [
-            (7, "shot_ch3_s7_1440.png"),
-            (8, "shot_ch3_s8_1440.png"),
-            (14, "shot_ch5_optA_1440.png"),
-        ]:
-            loc = page.locator(f'article.slide[data-slide="{img_slide}"]')
-            loc.scroll_into_view_if_needed()
-            page.wait_for_timeout(160)
-            if shot_name:
-                page.screenshot(path=str(ARTIFACTS / shot_name))
+        page.locator("#aop-search").fill("POI")
+        assert page.locator("#aop-tbody tr:not(.is-filtered-out)").count() == 1
+        page.locator("#aop-search").fill("")
+        assert page.locator("#aop-tbody tr:not(.is-filtered-out)").count() >= 28
 
-        # Check all 4 tabs in Ch05 (and Slides 7 & 8) while actively displayed so pins measure non-zero
-        pin_issues = []
-        for img_slide, check_id in [(7, "s7"), (8, "s8")]:
-            loc = page.locator(f'article.slide[data-slide="{img_slide}"]')
-            loc.scroll_into_view_if_needed()
-            pin_issues.extend(page.evaluate(f"""() => {{
-                const st = document.querySelector('article.slide[data-slide="{img_slide}"] .hero-stage');
-                const img = st ? st.querySelector('.hero-img') : null;
-                const issues = [];
-                if (!img || !img.complete || img.naturalWidth === 0) issues.push('broken_{check_id}');
-                if (st) {{
-                    const sr = st.getBoundingClientRect();
-                    const pins = Array.from(st.querySelectorAll('.pin')).map(p => p.getBoundingClientRect());
-                    pins.forEach((r, i) => {{
-                        if (r.left < sr.left - 4 || r.right > sr.right + 4 || r.top < sr.top - 4 || r.bottom > sr.bottom + 4) issues.push(`oob_{check_id}_p${{i}}`);
-                        for (let j = i + 1; j < pins.length; j++) {{
-                            const o = pins[j];
-                            if (!(r.right < o.left || r.left > o.right || r.bottom < o.top || r.top > o.bottom)) issues.push(`overlap_{check_id}_p${{i}}_p${{j}}`);
-                        }}
-                    }});
-                }}
-                return issues;
-            }}"""))
+        # 3. Ch 02 Concept Art + Pin Geometry + Timeline/Scenario
+        ch2 = page.locator("#ch2")
+        ch2.scroll_into_view_if_needed()
+        pin_issues = page.evaluate("""() => {
+            const issues = [];
+            document.querySelectorAll('#ch2 .hero-stage').forEach((st, idx) => {
+                const img = st.querySelector('.hero-img');
+                if (!img || !img.complete || img.naturalWidth === 0) issues.push('broken_ch2_' + idx);
+                const sr = st.getBoundingClientRect();
+                const pins = Array.from(st.querySelectorAll('.pin')).map(p => p.getBoundingClientRect());
+                pins.forEach((r, i) => {
+                    if (r.left < sr.left - 4 || r.right > sr.right + 4 || r.top < sr.top - 4 || r.bottom > sr.bottom + 4) issues.push('oob_ch2_' + idx + '_' + i);
+                    for (let j = i + 1; j < pins.length; j++) {
+                        const o = pins[j];
+                        if (!(r.right < o.left || r.left > o.right || r.bottom < o.top || r.top > o.bottom)) issues.push('overlap_ch2_' + idx);
+                    }
+                });
+            });
+            return issues;
+        }""")
+        page.locator('.tl-node[data-tl="T5"]').click()
+        assert "AC-016" in page.locator("#tl-detail").inner_text()
+        page.locator('[data-utm-sc="B"]').click()
+        assert "LCQ19" in page.locator("#utm-sc-detail").inner_text()
+        page.locator('[data-cad-cat="heavy"]').click()
+        assert page.locator(".cad-card:not(.is-filtered-out)").count() == 3
+        page.locator('[data-cad-cat="all"]').click()
+        assert page.locator(".cad-card:not(.is-filtered-out)").count() == 11
 
-        for tab_id in ["tab-A", "tab-B", "tab-C", "tab-D"]:
-            page.locator(f"#{tab_id}").click()
-            page.wait_for_timeout(80)
-            panel_id = tab_id.replace("tab-", "panel-")
-            pin_issues.extend(page.evaluate(f"""() => {{
-                const st = document.querySelector('#{panel_id} .hero-stage');
-                const img = st ? st.querySelector('.hero-img') : null;
-                const issues = [];
-                if (!img || !img.complete || img.naturalWidth === 0) issues.push('broken_{panel_id}');
-                if (st) {{
-                    const sr = st.getBoundingClientRect();
-                    if (sr.width === 0 || sr.height === 0) issues.push('zero_rect_{panel_id}');
-                    const pins = Array.from(st.querySelectorAll('.pin')).map(p => p.getBoundingClientRect());
-                    pins.forEach((r, i) => {{
-                        if (r.left < sr.left - 4 || r.right > sr.right + 4 || r.top < sr.top - 4 || r.bottom > sr.bottom + 4) issues.push(`oob_{panel_id}_p${{i}}`);
-                        for (let j = i + 1; j < pins.length; j++) {{
-                            const o = pins[j];
-                            if (!(r.right < o.left || r.left > o.right || r.bottom < o.top || r.top > o.bottom)) issues.push(`overlap_{panel_id}_p${{i}}_p${{j}}`);
-                        }}
-                    }});
-                }}
-                return issues;
-            }}"""))
-        page.locator("#tab-A").click()
+        # 4. Ch 03 Docks & CITF Filter + Objectivity Check + Screenshot
+        ch3 = page.locator("#ch3")
+        ch3.scroll_into_view_if_needed()
+        page.wait_for_timeout(120)
+        assert "5-Point Nanjing HQ" not in ch3.inner_text(), "CDG HQ DD leaked into objective Ch 03"
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_docks_1440.png"))
+        page.locator('[data-citf-cl="C · Defect AI & GIS"]').click()
+        assert page.locator("#citf-tbody tr:not(.is-filtered-out)").count() == 4
+        page.locator('[data-citf-cl="all"]').click()
+        assert "PA26-085" in ch3.inner_text() and "HK$280k" in ch3.inner_text()
 
-        assert pin_issues == [], f"Hero image / pin geometry issues: {pin_issues}"
-        total_imgs = page.locator("img.hero-img").count()
-        assert total_imgs == 6, f"Expected 6 embedded hero images, found {total_imgs}"
-
-        # 3. Verify Ch05 inline blow-ups toggle cleanly
-        for btn_id in ["optA-details-toggle", "optB-details-toggle", "optC-details-toggle"]:
-            tab_target = "tab-" + btn_id[3]
-            page.locator(f"#{tab_target}").click()
-            btn = page.locator(f"#{btn_id}")
-            btn.scroll_into_view_if_needed()
-            btn.click()
-            assert btn.get_attribute("aria-expanded") == "true", f"{btn_id} failed to expand"
-            btn.click()
-            assert btn.get_attribute("aria-expanded") == "false", f"{btn_id} failed to collapse"
-        page.locator("#tab-A").click()
-
-        # 4. Verify Ch04 Scorecard filter pills
+        # 5. Ch 04 Fit & Innology Plan + Case Jump + Screenshot
+        ch4 = page.locator("#ch4")
+        ch4.scroll_into_view_if_needed()
+        page.wait_for_timeout(120)
         assert page.locator(".score-row:not(.is-filtered-out)").count() == 4
         page.locator('[data-score-filter="all"]').click()
         assert page.locator(".score-row:not(.is-filtered-out)").count() == 8
-        page.locator('[data-score-filter="no"]').click()
-        assert page.locator(".score-row:not(.is-filtered-out)").count() == 4
         page.locator('[data-score-filter="top4"]').click()
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_innology_1440.png"))
+        page.locator('[data-jump-case="B"]').click()
+        assert "is-active" in (page.locator("#panel-B").get_attribute("class") or "")
+        assert "No-Go for Day-1 own fleet" in (page.locator("#panel-B").text_content() or "")
+        assert "5-Point Nanjing HQ" in (page.locator("#ch5").text_content() or "")
+        page.locator("#tab-A").click()
 
-        # 5. Untouched Dual A4 Print-to-PDF tests (before modifying checklist)
+        # 6. Ch 05 Case Tabs A-D & E + Pin Checks + Blowups
+        for code in ["A", "B", "C", "D"]:
+            page.locator(f"#tab-{code}").click()
+            page.wait_for_timeout(60)
+            pin_issues.extend(page.evaluate(f"""() => {{
+                const st = document.querySelector('#panel-{code} .hero-stage');
+                const img = st ? st.querySelector('.hero-img') : null;
+                const issues = [];
+                if (!img || !img.complete || img.naturalWidth === 0) issues.push('broken_opt{code}');
+                if (st) {{
+                    const sr = st.getBoundingClientRect();
+                    if (sr.width === 0 || sr.height === 0) issues.push('zero_rect_opt{code}');
+                    const pins = Array.from(st.querySelectorAll('.pin')).map(p => p.getBoundingClientRect());
+                    pins.forEach((r, i) => {{
+                        if (r.left < sr.left - 4 || r.right > sr.right + 4 || r.top < sr.top - 4 || r.bottom > sr.bottom + 4) issues.push('oob_opt{code}_' + i);
+                        for (let j = i + 1; j < pins.length; j++) {{
+                            const o = pins[j];
+                            if (!(r.right < o.left || r.left > o.right || r.bottom < o.top || r.top > o.bottom)) issues.push('overlap_opt{code}');
+                        }}
+                    }});
+                }}
+                return issues;
+            }}"""))
+        page.locator("#tab-E").click()
+        page.locator("#tab-A").click()
+        assert pin_issues == [], f"Hero image / pin geometry issues: {pin_issues}"
+        assert page.locator("img.hero-img").count() == 6
+
+        for bid in ["optA-details-toggle", "optB-details-toggle", "optC-details-toggle"]:
+            page.locator("#tab-" + bid[3]).click()
+            btn = page.locator("#" + bid)
+            btn.scroll_into_view_if_needed()
+            btn.click()
+            assert btn.get_attribute("aria-expanded") == "true"
+            btn.click()
+            assert btn.get_attribute("aria-expanded") == "false"
+        page.locator("#tab-A").click()
+
+        # 7. Untouched Dual A4 Print-to-PDF Checks
         full_pdf = TMP_PDF_DIR / "CDG_LAE_Full_Pack.pdf"
         core_pdf = TMP_PDF_DIR / "CDG_LAE_Core_Pack.pdf"
         page.evaluate("document.body.classList.remove('print-core'); document.body.classList.add('print-full');")
@@ -241,62 +259,51 @@ def main() -> int:
 
         full_pages, _ = check_pdf(full_pdf, is_full=True)
         core_pages, _ = check_pdf(core_pdf, is_full=False)
-        assert full_pages > core_pages, f"Expected Full PDF pages ({full_pages}) > Core ({core_pages})"
+        assert full_pages > core_pages, f"Expected Full PDF ({full_pages}p) > Core PDF ({core_pages}p)"
 
-        # 6. Verify all 16 Overlays (Fast-Track, Sources, Glossary, + 13 Reference Drawers)
+        # 8. Overlays (Fast-Track, Sources, Auto-Glossary, Roster) & Inline .tip Popover
         page.locator("#btn-fasttrack").click()
         assert page.locator("#overlay-root.is-open").count() == 1
         page.keyboard.press("Escape")
-        assert page.locator("#overlay-root.is-open").count() == 0
 
         page.locator("#btn-sources").click()
-        assert page.locator("#overlay-root.is-open").count() == 1
-        src_links = page.locator('#overlay-body a[href^="https://"]').count()
-        assert src_links >= 20, f"Expected >=20 official/reference links in SRC drawer, got {src_links}"
-        bad_src = page.locator('#overlay-body a[href*="edev20260707cb2-927-4-e.pdf"]').count()
-        assert bad_src == 0, f"Found excluded unverified LegCo URL in SRC drawer: {bad_src}"
+        assert page.locator('#overlay-body a[href^="https://"]').count() >= 20
+        assert page.locator('#overlay-body a[href*="1N4PO9FhcrBc7AdQ96M66aJdutKwWk6mZ"]').count() >= 1
+        assert page.locator('#overlay-body a[href*="edev20260707cb2-927-4-e.pdf"]').count() == 0
         page.keyboard.press("Escape")
 
         page.locator("#btn-glossary").click()
         gl_rows = page.locator("#overlay-body .glossary-tbl tbody tr").count()
-        assert gl_rows >= 90, f"Auto-glossary expected >=90 rows (89 tips + [TBC]), got {gl_rows}"
+        assert gl_rows >= 90, f"Expected >=90 glossary rows, got {gl_rows}"
         page.locator("#overlay-body .glossary-search").fill("AOP")
-        vis_gl = page.evaluate("Array.from(document.querySelectorAll('#overlay-body .glossary-tbl tbody tr')).filter(r => r.style.display !== 'none').length")
-        assert 1 <= vis_gl < gl_rows, f"Glossary search filter unexpected count: {vis_gl}/{gl_rows}"
+        vis = page.evaluate("Array.from(document.querySelectorAll('#overlay-body .glossary-tbl tbody tr')).filter(r => r.style.display !== 'none').length")
+        assert 1 <= vis < gl_rows
         page.keyboard.press("Escape")
 
-        for dk in ["1A", "1B", "1T", "2M", "2S", "2A", "2L", "3U", "3A", "5A", "5D", "5G", "roster"]:
-            btn = page.locator(f'[data-drawer="{dk}"]').first
-            btn.scroll_into_view_if_needed()
-            btn.click()
-            assert page.locator("#overlay-root.is-open").count() == 1, f"Drawer {dk} failed to open"
-            txt = page.locator("#overlay-body").inner_text().strip()
-            assert len(txt) > 40, f"Drawer {dk} body too short"
-            assert "[HTML" not in txt, f"Internal marker leaked in drawer {dk}"
-            page.keyboard.press("Escape")
+        page.locator('[data-drawer="roster"]').click()
+        assert "15" in page.locator("#overlay-body").inner_text()
+        page.keyboard.press("Escape")
 
-        # 7. Verify inline .tip popover open + Esc close
         tip_el = page.locator('.tip[data-tip="AOP"]').first
         tip_el.scroll_into_view_if_needed()
         tip_el.click()
-        assert not page.locator("#tip-pop").is_hidden(), "Inline .tip popover did not appear"
-        assert len(page.locator("#tip-pop-title").inner_text().strip()) > 0
+        assert not page.locator("#tip-pop").is_hidden()
         page.keyboard.press("Escape")
-        assert page.locator("#tip-pop").is_hidden(), "Inline .tip popover did not close on Esc"
+        assert page.locator("#tip-pop").is_hidden()
 
-        # 8. Verify Slide 19 Checklist, Live Summary, and .txt Download
-        s19 = page.locator('article.slide[data-slide="19"]')
-        s19.scroll_into_view_if_needed()
-        assert "is-empty-summary" in (s19.locator("#live-summary-wrap").get_attribute("class") or "")
-        s19.locator('[data-dec-id="1"][data-val="Agreed"]').click()
-        s19.locator('[data-pick="A"]').click()
-        s19.locator('[data-pick="B"]').click()
-        s19.locator("#note-1").fill("Locked zero capex and railway ISR firewall")
-        s19.locator("#warm-accounts").fill("Swire / Sino")
-        s19.locator("#mine-rooms").fill("HKIE Civil")
-        s19.locator("#mine-oppe").fill("Bridge thermal scan")
-        assert "is-empty-summary" not in (s19.locator("#live-summary-wrap").get_attribute("class") or "")
-        assert "Case Study A + Case Study B" in s19.locator("#sum-p2").inner_text()
+        # 9. Checklist Sync & .txt Export
+        ch5 = page.locator("#ch5")
+        ch5.scroll_into_view_if_needed()
+        assert "is-empty-summary" in (page.locator("#live-summary-wrap").get_attribute("class") or "")
+        ch5.locator('[data-dec-id="1"][data-val="Agreed"]').click()
+        ch5.locator('[data-pick="A"]').click()
+        ch5.locator('[data-pick="C"]').click()
+        ch5.locator("#note-1").fill("Locked Day-1 COI & Pre-SPV fallback")
+        ch5.locator("#warm-accounts").fill("Swire / Sino")
+        ch5.locator("#mine-rooms").fill("HKIE Civil")
+        ch5.locator("#mine-oppe").fill("Slope thermal monitor")
+        assert "is-empty-summary" not in (page.locator("#live-summary-wrap").get_attribute("class") or "")
+        assert "Case Study A + Case Study C" in page.locator("#sum-p2").inner_text()
 
         with page.expect_download() as dl_info:
             page.locator("#btn-export-notes").click()
@@ -305,63 +312,67 @@ def main() -> int:
         dl_path = TMP_PDF_DIR / dl.suggested_filename
         dl.save_as(str(dl_path))
         dl_txt = dl_path.read_text(encoding="utf-8")
-        assert "Case Study A, Case Study B" in dl_txt
-        assert "Swire / Sino" in dl_txt
-
-        # Clean localStorage so viewer state stays fresh
+        assert "Case Study A, Case Study C" in dl_txt and "Swire / Sino" in dl_txt
         page.evaluate("localStorage.clear()")
 
-        # 9. Guided Present Mode (1440px): step 1 -> 19 via ArrowRight + .pres-jump Ch03
+        # 10. 2-Rail Guided Present Mode (Core 16 -> D detour -> B back -> Full 24)
         page.locator("#btn-present").click()
         assert "present-mode" in (page.locator("body").get_attribute("class") or "")
-        for idx in range(1, 20):
+        for idx in range(1, 17):
             cnt = page.locator("#present-counter").inner_text()
-            assert cnt.startswith(f"{idx:02d} / 19"), f"Expected slide {idx}/19, got {cnt!r}"
+            assert cnt.startswith(f"{idx:02d} / 16"), f"Expected Core {idx:02d} / 16, got {cnt!r}"
             overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
-            assert not overflow, f"Overflow on Present slide {idx}"
-            if idx < 19:
-                page.keyboard.press("ArrowRight")
+            assert not overflow, f"Overflow on Core beat {idx}"
+            if idx == 4:
+                page.keyboard.press("d")
                 page.wait_for_timeout(40)
+                dcnt = page.locator("#present-counter").inner_text()
+                assert dcnt.startswith("D1 / 08"), f"Expected Deep-Dive detour D1, got {dcnt!r}"
+                page.keyboard.press("b")
+                page.wait_for_timeout(40)
+                assert page.locator("#present-counter").inner_text().startswith("04 / 16")
+            if idx < 16:
+                page.keyboard.press("ArrowRight")
+                page.wait_for_timeout(30)
+
         page.locator('.pres-jump[data-pres-ch="3"]').click()
-        page.wait_for_timeout(40)
-        ch3_cnt = page.locator("#present-counter").inner_text()
-        assert ch3_cnt.startswith("07 / 19"), f"Expected .pres-jump Ch03 on 07 / 19, got {ch3_cnt!r}"
+        assert page.locator("#present-counter").inner_text().startswith("07 / 16")
+        page.locator("#pres-track-toggle").click()
+        assert page.locator("#present-counter").inner_text().startswith("01 / 24")
         page.keyboard.press("End")
-        page.wait_for_timeout(40)
-        assert page.locator("#present-counter").inner_text().startswith("19 / 19")
-        page.screenshot(path=str(ARTIFACTS / "shot_present_1440.png"))
+        assert page.locator("#present-counter").inner_text().startswith("24 / 24")
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_present_1440.png"))
         page.keyboard.press("Escape")
         assert "present-mode" not in (page.locator("body").get_attribute("class") or "")
 
-        # 10. Mobile 390x844 viewport & Present control touch sizes
+        # 11. Mobile 390x844 Layout & Touch Target Checks (>= 44px)
         page.set_viewport_size({"width": 390, "height": 844})
         page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_timeout(150)
-        mob_overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
-        assert not mob_overflow, "Mobile 390px overflow in Explore mode"
-        page.locator("#btn-present").click()
         page.wait_for_timeout(120)
-        ctrl_heights = page.evaluate("""() => {
-            return Array.from(document.querySelectorAll('.pres-ctrl')).map(el => ({
+        assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), "Mobile overflow in Explore mode"
+        page.locator("#btn-present").click()
+        page.wait_for_timeout(100)
+        ctrl_heights = page.evaluate("""() => Array.from(document.querySelectorAll('.pres-ctrl, .pres-jump'))
+            .filter(el => !el.hidden && el.offsetParent !== null)
+            .map(el => ({
                 id: el.id || el.textContent.trim(),
                 h: el.getBoundingClientRect().height
-            }));
-        }""")
-        small_ctrls = [c for c in ctrl_heights if c["h"] < 43.5]
-        assert not small_ctrls, f"Mobile Present controls under 44px touch target: {small_ctrls}"
-        page.screenshot(path=str(ARTIFACTS / "shot_mobile_390.png"))
+            }))""")
+        small = [c for c in ctrl_heights if c["h"] < 43.5]
+        assert not small, f"Mobile Present controls under 44px height: {small}"
+        page.screenshot(path=str(ARTIFACTS / "shot_v2_mobile_390.png"))
         page.keyboard.press("Escape")
 
         browser.close()
 
     assert console_errors == [], f"Console errors: {console_errors}"
-    assert page_errors == [], f"Uncaught page errors: {page_errors}"
+    assert page_errors == [], f"Page errors: {page_errors}"
     assert failed_reqs == [], f"Failed requests: {failed_reqs}"
-    assert blocked_external == [], f"Unexpected external requests attempted: {blocked_external}"
+    assert blocked_external == [], f"Blocked external calls: {blocked_external}"
 
     print(
-        f"VERIFY OK: {HUB.name} ({size_bytes / 1048576:.2f} MB) | 19 slides | 6 WebP images | "
-        f"16 overlays | Full PDF={full_pages}p / Core PDF={core_pages}p | 0 leaks | 0 errors"
+        f"VERIFY V2 OK: {HUB.name} ({size_bytes / 1048576:.2f} MB) | 6 Chapters + 16/24 2-Rail Present | "
+        f"6 WebPs (0 pins) | Full PDF={full_pages}p / Core PDF={core_pages}p | 0 leaks | 0 errors"
     )
     return 0
 

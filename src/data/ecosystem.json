@@ -1,0 +1,138 @@
+{
+  "direct_5plus1": [
+    {"id": "L1", "num": "1", "name": "Drones & Hardware", "heat": "RED · Packed / CapEx", "tone": "red", "players": "Mainland/Global OEMs (DJI Enterprise, AutoFlight, EHang, Meituan, JOUAV, DAMODA, HighGreat, Sunray, Flyability); 2 CITF docks (PA26-132, PA26-041); 4 eVTOL UCA trials.", "scope": "Aircraft (≤150 kg & >150 kg), automated docks (AC-016), LiDAR/thermal sensors, batteries, MRO.", "objective_takeaway": "Heavy hardware depreciation and fast product cycles favour sourcing or leasing over owning balance-sheet inventory."},
+    {"id": "L2", "num": "2", "name": "Airspace & Traffic Control (UTM)", "heat": "RED · Giants (55%+)", "tone": "red", "players": "15 UTM & 6 Shared-Platform Sandbox X primes (CMHK, China Telecom, China Unicom, HKT/PCCW, Esri HK 12 collaborators, Thales, SUTPC, LSCM, Chinney+CETC, Transcendence+Geovis).", "scope": "Digital flight-plan deconfliction, 2028 SLATMS architecture, OFCA 1.4 GHz / 5G C2 comms, GNSS urban multipath.", "objective_takeaway": "Prime UTM platforms are dominated by telcos and GIS giants; pre-2028 gaps sit in site-level flight risk and planning prep."},
+    {"id": "L3", "num": "3", "name": "Flying Services", "heat": "RED / AMBER · Rate War", "tone": "red", "players": "169 CAD AOP organisations (AC-005 entry floor HK$7,800+ visual / HK$10,800+ thermal, 3-crew baseline); Windwalker (#166), POI Corp (#114), Dronesurvey Asia (#49), Flightpro (#58), Jadason (#88), LAE Drone (#96), Drone Solutions Asia (#47).", "scope": "Manual/automated pilots, visual & thermal inspections, façade washing (AC-015), Cat. C lifting, MRO.", "objective_takeaway": "Commodity manual flying faces thin day-rate margins; specialised heavy-lift and compliant dock operations require deep safety and site prep."},
+    {"id": "L4", "num": "4", "name": "Ground Sites & Building Clearance", "heat": "OPEN GAP · High Friction", "tone": "teal", "players": "Few integrated ground-to-air specialists; hardware OEMs and pure aviation crews regularly stall on Hong Kong building statutes.", "scope": "Rooftop slab anchors (BD/AP/RSE), ambient wind & rotor downwash, fire-escape setbacks (FSD), LandsD lease waivers, DMC owner consent, PDPO camera masking, AC-016 dock siting.", "objective_takeaway": "Wide-open civil, structural, and statutory engineering bottleneck—CAD flight approval clears only the sky."},
+    {"id": "L5", "num": "5", "name": "Engineering & Industry Applications", "heat": "OPEN VALUE-ADD GAP", "tone": "amber", "players": "Upstream public studies led by Mannings–SMEDI (CE 18/2026 HK$22.1M) and AECOM (UCA); CITF defect AI tools (Swift Cruise, RaSpect, ODEN, Elios 3 Visual AI).", "scope": "Automated site monitoring ('一飛多用'), AI slope/façade defect deliverables, chartered civil review & RSS-ready site records, complex heavy-lift workflows.", "objective_takeaway": "Contractors and asset owners pay for actionable engineering records and statutory defect sign-offs rather than raw aerial video."},
+    {"id": "L6", "num": "6", "name": "Others: Insurance, Privacy, Ethics & Export", "heat": "CROSS-CUTTING ENABLER", "tone": "navy", "players": "≥15 Cap. 41 HK LAE insurers, PCPD Cap. 486 oversight, LSCM–Cyberport Overseas Compliance Base, HKPC UOM Centre, GBA LAEA, CAD MY/OM pacts.", "scope": "Bodily-injury vs. third-party property insurance gaps, pre-underwriting risk scores, urban noise, HK data residency, Year 2–3 HK-wrapped ASEAN/Middle East exports.", "objective_takeaway": "Tightening insurance-before-AOP rules and regional pacts create demand for pre-underwriting risk clarity and common-law export wrapping."}
+  ],
+  "archetypes": [
+    {"id": "A1", "num": "1", "name": "Telco & Global UTM Primes", "named": "CMHK, China Telecom, China Unicom, HKT/PCCW, Thales, Esri HK (#57), SUTPC, LSCM", "scale": "Massive balance sheets; 21/38 (55%+) Sandbox X primes", "teaming_dna": "Telco (5G/C2) + GIS/UTM software + Govt Dept host", "neutral_role": "Build territory-wide C2 communications and digital air-traffic platforms ahead of 2028 SLATMS.", "cdg_relationship": "Backend Infrastructure — never prime a UTM system; integrate ground sites selectively.", "x": 28, "y": 90, "r": 34, "tone": "red"},
+    {"id": "A2", "num": "2", "name": "Mainland / Global Hardware OEMs", "named": "DJI Enterprise, AutoFlight, EHang, Meituan, JOUAV, DAMODA, HighGreat, Sunray, Flyability", "scale": "Global manufacturing scale; deep R&D", "teaming_dna": "OEM hardware supplied via HK authorised dealer or Sandbox group", "neutral_role": "Supply aircraft, automated docks, and sensors—yet stall on HK BD/FSD/DMC site approvals.", "cdg_relationship": "Upstream Equipment & Overseas Export Supply Partners (zero owned balance-sheet stock).", "x": 36, "y": 80, "r": 30, "tone": "red"},
+    {"id": "A3", "num": "3", "name": "Civil / Engineering Consultancies", "named": "Mannings–SMEDI JV (CE 18/2026), AECOM Asia (#4), Chinney–CETC, Binnies HK (#13), Wings (#167); Arup/WSP unlisted on 30 Nov AOP PDF", "scale": "Large public-study benches; strong upstream feasibility", "teaming_dna": "HK Consultancy + Mainland Design Institute / OEM + Contractor", "neutral_role": "Win multi-year government O&M feasibility studies and >150 kg Sandbox planning bids.", "cdg_relationship": "Advisory Peers — compete with agile fixed-dossier site clearance & enterprise ops rather than chasing slow HK$20M+ studies.", "x": 58, "y": 64, "r": 25, "tone": "amber"},
+    {"id": "A4", "num": "4", "name": "Contractors & Captive Affiliates", "named": "CSCEC HK (#29–31) + Godo + Transcendence (PA26-041), Gammon (#67), Build King (#19–21), Chevalier (#26), China Harbour (#27), Hip Hing (#71–72), Penta-Ocean (#112), Chun Wo", "scale": "High captive site volume; internal AOP permits", "teaming_dna": "Self-deploy internally or spin out commercial site tech arm", "neutral_role": "Hold captive AOPs for internal projects; CSCEC/Transcendence actively sell commercial C-SMART bundles.", "cdg_relationship": "CSCEC/Godo/Transcendence = Direct Rivals; Non-captive mid-tier & specialist contractors = Core Buyers.", "x": 66, "y": 58, "r": 27, "tone": "red"},
+    {"id": "A5", "num": "5", "name": "Independent HK AOP Operators & Dealers", "named": "POI Corp (#114, Dock 4/FlyCart), Windwalker (#166), Dronesurvey Asia (#49), Flightpro (#58), Jadason (#88), LAE Drone (#96), Drone Solutions Asia (#47), Geosys (#65)+FlyCamHK", "scale": "SME scale (5–50 staff); proven CAD flight permits", "teaming_dna": "Licensed AOP flies hardware for owners or pairs with AI vendor", "neutral_role": "Deliver insured commercial flying, façade cleaning, and hardware supply—but thin on structural/BD/DMC/RSS engineering.", "cdg_relationship": "Core All-In Wet-Charter Flight Bench (excluding DevB-entrenched Geosys/Intergeo).", "x": 74, "y": 32, "r": 24, "tone": "teal"},
+    {"id": "A6", "num": "6", "name": "Vertical AI, Risk & Insurer Enablers", "named": "Innology / ATL / 'Sparky', RaSpect (#117), Alpha AI (#7), Swift Cruise, ODEN, ≥15 Cap. 41 Insurers (e.g. China Taiping)", "scale": "Agile HKSTP/Cyberport tech teams + institutional underwriting", "teaming_dna": "Tech startup + Cap. 41 Insurer or University (HKUST/HKU/PolyU)", "neutral_role": "Provide AI defect models and pre-underwriting risk scores—yet lack HK construction-sector access.", "cdg_relationship": "High-Leverage Co-Shaping Partners (CDG supplies the missing civil/contractor/CITF bridge).", "x": 84, "y": 46, "r": 26, "tone": "teal"}
+  ],
+  "teaming_dna": [
+    {"step": "1. Hardware OEM / Dealer", "who": "DJI / POI Corp / Transcendence / Flyability", "adds": "Aircraft, AC-016 dock, sensors, warranty"},
+    {"step": "2. Licensed HK AOP Crew", "who": "Independent AOP Operator (Cat. A2/B/C)", "adds": "Physical AOP endorsements, pilots, VOs, flight logs"},
+    {"step": "3. Civil & Statutory Clearance", "who": "Built-Environment Site Engineering Lead", "adds": "BD structural load, FSD, LandsD/DMC, PDPO, RSS records"},
+    {"step": "4. Asset Owner & Cap. 41 Insurer", "who": "Mid-tier Contractor / Landlord + HK Insurer", "adds": "CITF / OpEx wallet + property & co-insured wrap"}
+  ],
+  "aop_summary": {
+    "total_organisations": 169,
+    "last_updated": "30 November 2026",
+    "official_pdf_url": "https://www.cad.gov.hk/documents/AOP_Holders.pdf",
+    "drive_backup_url": "https://drive.google.com/file/d/11lHcibwqgH2dH-_Ab1FOVtPOCuBOTHFr/view",
+    "groups": [
+      {"name": "1. Captive Main Contractors (Non-Open)", "note": "Hold AOPs strictly for internal site ops (or commercialised rival subsidiaries like CSCEC/Transcendence)."},
+      {"name": "2. Utilities, Rail & Public Agencies (Non-Open)", "note": "Hold internal AOPs for powerlines, water/sewage, research, or airport infrastructure."},
+      {"name": "3. Building Diagnostics, Surveying & Consultancies", "note": "Use drones inside professional engineering, surveying, or structural diagnostics."},
+      {"name": "4. Independent Commercial Operators & Enterprise Dealers", "note": "Active fee-for-service charter market and authorised DJI/Elios distributors."}
+    ],
+    "caveat": "CAD's public register lists company names only—never AC-005 / AC-014 / AC-016 endorsements or expiry dates. Always sight-check physical certificates.",
+    "holders": [
+      {"serial": 114, "name": "POI Corporation Limited", "group": "Open Commercial & Dealers", "focus": "Authorised DJI Dock 3/4 & FlyCart 100 dealer; Sandbox X Other", "note": "Primary non-Geosys dock & Cat. C bench"},
+      {"serial": 166, "name": "Windwalker Production Limited", "group": "Open Commercial & Dealers", "focus": "AC-002–007, HK$39M TPL, published HK$7.8k–$10.8k floor", "note": "Transparent HK commercial benchmark"},
+      {"serial": 49, "name": "Dronesurvey Asia", "group": "Open Commercial & Dealers", "focus": "Flyability Elios 3 CITF PA26-159 / PA25-014 / PA23-019", "note": "Confined-space AI & inspection bench"},
+      {"serial": 58, "name": "Flightpro Drone Solutions Limited", "group": "Open Commercial & Dealers", "focus": "Aviation compliance & AC-015 façade cleaning", "note": "Batch 1 collaborator with Aerovision"},
+      {"serial": 88, "name": "Jadason Technology Limited", "group": "Open Commercial & Dealers", "focus": "Industrial JOUAV VTOL survey; Sandbox X Other + VTC", "note": "Batch 1 collaborator with Aerovision"},
+      {"serial": 96, "name": "LAE Drone Consultant and Services Limited", "group": "Open Commercial & Dealers", "focus": "AC-005/015 façade inspection, LiDAR/BIM, CAD compliance", "note": "Urban façade & compliance charter"},
+      {"serial": 47, "name": "Drone Solutions Asia", "group": "Open Commercial & Dealers", "focus": "Smart Lab S-0724 façade washing & Elios 3 indoor", "note": "~40% claimed saving vs. scaffolding"},
+      {"serial": 65, "name": "Geosys Hong Kong Limited", "group": "Open Commercial & Dealers", "focus": "PA26-085 GeoFLY; affiliated with PA26-132 GeoDock Pro V4", "note": "Entrenched DevB Sandbox collaborator"},
+      {"serial": 48, "name": "Droneology Company Limited", "group": "Open Commercial & Dealers", "focus": "Sandbox X Other (Ocean Park & Asiaray)", "note": "Commercial aerial & media ops"},
+      {"serial": 100, "name": "MetaPeller Limited", "group": "Open Commercial & Dealers", "focus": "Multi-rotor commercial engineering ops", "note": "Verify AC scope on physical cert"},
+      {"serial": 115, "name": "Polestar Explorer Technology Engineering Limited", "group": "Open Commercial & Dealers", "focus": "Commercial survey & engineering drone ops", "note": "Verify AC scope on physical cert"},
+      {"serial": 129, "name": "Skycat Drone Limited", "group": "Open Commercial & Dealers", "focus": "Commercial UAS operations", "note": "Verify AC scope on physical cert"},
+      {"serial": 152, "name": "United Vision Technology Limited", "group": "Open Commercial & Dealers", "focus": "Commercial aerial imaging & inspection", "note": "Verify AC scope on physical cert"},
+      {"serial": 168, "name": "Wisson International Limited", "group": "Open Commercial & Dealers", "focus": "Flexible-arm industrial / aerial robotics", "note": "Verify AC scope on physical cert"},
+      {"serial": 18, "name": "Building Diagnostic Consultants Limited", "group": "Diagnostics & Consultancies", "focus": "Building diagnostics, seepage, external wall health", "note": "Direct diagnostic/survey peer"},
+      {"serial": 17, "name": "Building Clinic Limited", "group": "Diagnostics & Consultancies", "focus": "Building diagnostics & drone external inspection", "note": "Direct diagnostic/survey peer"},
+      {"serial": 117, "name": "Raspect Intelligence Inspection Limited", "group": "Diagnostics & Consultancies", "focus": "CITF PA21-018 Inspectica; Sandbox X Other + HKUST", "note": "AI defect inspection leader"},
+      {"serial": 7, "name": "Alpha AI Technology Limited", "group": "Diagnostics & Consultancies", "focus": "Ageing building AI; Batch 1 with HKT & Cyberport", "note": "Property AI inspection specialist"},
+      {"serial": 4, "name": "AECOM Asia Company Limited", "group": "Diagnostics & Consultancies", "focus": "Sandbox X UCA >150 kg (AutoFlight + Chun Wo)", "note": "Listed global consultancy"},
+      {"serial": 13, "name": "Binnies Hong Kong Limited", "group": "Diagnostics & Consultancies", "focus": "Civil & environmental engineering consultancy", "note": "Listed civil consultancy peer"},
+      {"serial": 167, "name": "Wings & Associates Consulting Engineers Ltd", "group": "Diagnostics & Consultancies", "focus": "Civil/structural consulting practice", "note": "Listed HK engineering firm"},
+      {"serial": 57, "name": "Esri China (Hong Kong) Limited", "group": "Diagnostics & Consultancies", "focus": "Sandbox X Shared-Platform (12 collaborators) & UTM", "note": "GIS platform prime"},
+      {"serial": 8, "name": "Ambit Geospatial Solution Limited", "group": "Diagnostics & Consultancies", "focus": "Geospatial survey & photogrammetry", "note": "Verify AC scope on physical cert"},
+      {"serial": 87, "name": "Impartial Inspection & Testing Limited", "group": "Diagnostics & Consultancies", "focus": "NDT & construction inspection", "note": "Verify AC scope on physical cert"},
+      {"serial": 142, "name": "The Lab (Asia) Limited", "group": "Diagnostics & Consultancies", "focus": "Materials testing & inspection services", "note": "Verify AC scope on physical cert"},
+      {"serial": 29, "name": "China State Construction Science and Technology Limited", "group": "Captive & Competitor", "focus": "Parent group of Transcendence (PA26-041) & Godo Batch 1", "note": "Active commercial rival"},
+      {"serial": 67, "name": "Gammon Construction Limited", "group": "Captive & Competitor", "focus": "Tier-1 main contractor captive site ops", "note": "Captive (non-open charter)"},
+      {"serial": 21, "name": "Build King Construction Limited", "group": "Captive & Competitor", "focus": "Main contractor captive ops (#19–21 incl. JVs)", "note": "Captive (non-open charter)"},
+      {"serial": 27, "name": "China Harbour Engineering Company Limited", "group": "Captive & Competitor", "focus": "Marine/civil contractor captive ops", "note": "Captive (non-open charter)"},
+      {"serial": 71, "name": "Hip Hing Construction Company Limited", "group": "Captive & Competitor", "focus": "Building contractor captive ops (#71–72)", "note": "Captive (non-open charter)"},
+      {"serial": 81, "name": "Hong Kong Productivity Council", "group": "Utilities & Public Bodies", "focus": "UOM Demonstration Centre (17 Nov 2026)", "note": "Public I&T demonstration body"},
+      {"serial": 34, "name": "CLP Power Hong Kong Limited", "group": "Utilities & Public Bodies", "focus": "Overhead powerline & Sandbox X Other inspections", "note": "Captive utility self-operator"},
+      {"serial": 138, "name": "The Hong Kong & China Gas Company Limited", "group": "Utilities & Public Bodies", "focus": "Gas utility pipeline & Sandbox X Other trials", "note": "Captive utility self-operator"},
+      {"serial": 102, "name": "MTR Corporation Limited", "group": "Utilities & Public Bodies", "focus": "Internal asset inspection & Sandbox X participant", "note": "Official HKSAR register only"}
+    ]
+  },
+  "sandbox_x": {
+    "composition": [
+      {"key": "utm", "label": "15 UTM Demonstrations", "count": 15, "pct": "39.5%", "width": "79%", "tone": "red", "note": "Competing 2028 SLATMS airspace/traffic platforms led by CMHK, China Telecom, China Unicom, Esri, Thales, LSCM, SUTPC, Chinney+CETC, Transcendence+Geovis."},
+      {"key": "other", "label": "13 Other Complex Scenarios", "count": 13, "pct": "34.2%", "width": "68%", "tone": "teal", "note": "Industrial, utility & risk trials incl. CLP+POI, Towngas, HAECO, Jadason+VTC, Innology+ATL, HKUST+RaSpect, DAMODA+China Taiping."},
+      {"key": "shared", "label": "6 Shared-Platform Pilots", "count": 6, "pct": "15.8%", "width": "32%", "tone": "amber", "note": "Multi-department networks led by CMHK (5 disciplined services), Esri (12 collaborators: 9 govt depts + 3 partners), Traffic Control Tech, Yunsheng, China Telecom Global, Geosys+DevB+FlyCamHK."},
+      {"key": "uca", "label": "4 Unconventional (>150 kg)", "count": 4, "pct": "10.5%", "width": "21%", "tone": "navy", "note": "Pre-legislative >150 kg eVTOL pilots: AECOM+AutoFlight+Chun Wo; KC Smart Mobility+Cyberport+EHang; China Travel+AutoFlight; Geosys+DevB."}
+    ],
+    "utm_grouped": [
+      {"group": "Telco-Led Consortia (4)", "items": [
+        "1. China Mobile Hong Kong (+ Sichuan Shuanglong Airport Construction, Fame Faith, PolyU)",
+        "2. China Telecom Global (+ Hong Kong Telecommunications (HKT))",
+        "3. China Unicom (HK) Innovation Research Inst. (+ HKT, Esri HK, AeroTech Innovations, Zhuhai ARCGine)",
+        "4. IDEA LASER (+ PCCW Global, OWOWWW Creative HK)"
+      ]},
+      {"group": "Mainland / Global Aviation UTM Specialists (6)", "items": [
+        "5. SUTPC Digital Tech HK (+ HKT, China Unicom HK, HKO, Shenzhen National Climate Observatory)",
+        "6. Thales Solutions & Services HK",
+        "7. Second Research Institute of Civil Aviation Co. Ltd.",
+        "8. Zhuhai ARCGine Technologies (+ ITG Galicia)",
+        "9. Beidou Fuxi Information Technology Co. Ltd.",
+        "10. Wisesoft Co. Ltd."
+      ]},
+      {"group": "HK R&D & University-Led (3)", "items": [
+        "11. LSCM MultiTech R&D Centre (+ Sunray Science & Technology, Guangdong CEPREI)",
+        "12. The University of Hong Kong (HKU) + Harmony Tech Innovation",
+        "13. Hangzhou Low-Altitude Industry Dev (+ HKUST LAE Research Center, UniTTEC, CM/CT/CU)"
+      ]},
+      {"group": "HK Engineering & CITF-Linked (2)", "items": [
+        "14. Chinney Alliance Engineering (+ Nanjing LES, Nanjing NRIET, Qingdao LEICE)",
+        "15. Transcendence Company Ltd (+ Geovis Technology — CSCECHK subsidiary behind CITF PA26-041)"
+      ]}
+    ],
+    "shared_platforms": [
+      "1. China Mobile HK (+ Hong Kong Police Force, Fire Services Dept, Marine Dept, Customs & Excise, Hong Kong Observatory)",
+      "2. China Telecom Global (+ China Telecom Unmanned Technology Jiangsu)",
+      "3. Esri China (HK) (+ Civil Aid Service, GBA LAEA, China Unicom HK, Town Formation, AFCD, FEHD, HAD, HKO, ArchSD, EPD, DSD, CEDD — 12 collaborators: 9 HKSAR govt depts + 3 partners)",
+      "4. Geosys Hong Kong (+ Development Bureau, FLYCAMHK.COM)",
+      "5. Traffic Control Technology HK (+ MTR Corporation, Aviation Traffic Control Tech Shenzhen, Highways Dept, Transport Dept)",
+      "6. Yunsheng Intelligent Jiangsu (+ EMSD, LCSD, Auxiliary Medical Service, Hong Kong Observatory)"
+    ],
+    "other_scenarios": [
+      "Asiaray + Droneology",
+      "CLP Power HK + POI Corporation",
+      "DAMODA UAV + China Taiping Insurance + Esri HK + X Social + GBA LAEA",
+      "Hong Kong Aircraft Engineering Co. (HAECO)",
+      "Innology Multi-Tech + Aerovision Technology",
+      "IATAPC (GBA) + HKPC + HKUST + HKUST (GZ)",
+      "Jadason Technology + VTC + Planning Dept + Chengdu JOUAV",
+      "LSCM + Sunray + Guangdong CEPREI",
+      "Ocean Park Corp + Droneology",
+      "The Hong Kong & China Gas Co. (Towngas)",
+      "HKUST (2 standalone/LAE Center projects) + HKUST + RaSpect"
+    ],
+    "uca_first_batch": [
+      "1. AECOM Asia + Shanghai AutoFlight + Chun Wo Construction",
+      "2. China Travel Tours Transportation + AutoFlight + GBA LAEA + CMHK + Esri HK",
+      "3. Geosys HK + FLYCAMHK.COM + Development Bureau",
+      "4. KC Smart Mobility + Cyberport + EHang Intelligent"
+    ]
+  },
+  "sup30_corridors": [
+    {"cluster": "Northern Metropolis (6)", "sites": "Hung Shui Kiu, Ha Tsuen / Deep Bay, Sheung Shui / Fanling, Kam Tin River, Ngau Tam Mei, Sha Tau Kok"},
+    {"cluster": "I&T & Marine Infrastructure", "sites": "HKSTP / Tolo Harbour (Tai Po, Ma On Shan, Ting Kok, Sam Mun Tsai), Ma Wan Channel, Black Point Power Station"},
+    {"cluster": "Island & Urban Clusters", "sites": "Cyberport / East Lamma Channel, Mui Wo / Peng Chau, Princess Margaret Hospital (Daily 07:00–19:00 HKT across 29+ sites)"}
+  ]
+}

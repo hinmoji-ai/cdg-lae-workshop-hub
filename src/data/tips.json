@@ -1,0 +1,457 @@
+{
+  "AC002": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-002 (Organisational AOP Rules)",
+    "d": "CAD Advisory Circular (24 Apr 2026) setting HK$0 application/renewal fees, Accountable Manager requirement, Operations Manual, 6-mo initial / 2-yr renewal validity, and 1-op-type default."
+  },
+  "AC005": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-005 (Building Inspection)",
+    "d": "CAD Advisory Circular (rev. 18 Jul 2025) for commercial structural/façade survey flights requiring min. HK$10M third-party bodily-injury insurance and a 3-person urban crew baseline."
+  },
+  "AC006": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-006 (Aerial Survey & Photography)",
+    "d": "CAD Advisory Circular (rev. 18 Jul 2025): companion low-risk inspection/survey scope capping operational speed at ≤20 km/hr, single-duty Visual Observer, and 6-month HK flight-log retention."
+  },
+  "AC014": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-014 (Cat. C >25–150 kg)",
+    "d": "CAD Advisory Circular (rev. 31 Jul 2026) permitting heavy-lift drones >25–150 kg with HK$15M–$20M bodily-injury cover, 3 m size limit (3.2 m rotor-tip), tether+5 m cordon, and live demo."
+  },
+  "AC016": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-016 (Automated Docks)",
+    "d": "CAD Advisory Circular (26 Jan 2026): no blanket type approval; separate per-site AOP (fee waived), human-in-the-loop required, pre-install RF survey, ≤20 km/hr cap, and live motor/C2/FCS failure demo."
+  },
+  "AC017": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AC-017 (Cross-Boundary Sandbox X)",
+    "d": "CAD Advisory Circular (24 Apr 2026) governing Shenzhen–Hong Kong trial flights requiring dual-jurisdiction permits, OFCA network checks, and GFS abort landing spots."
+  },
+  "AECOM": {
+    "g": "Company / Market Player",
+    "t": "AECOM Asia",
+    "d": "Global civil/engineering consultancy confirmed on CAD's AOP Register (#4) and leading a Sandbox X Unconventional Aircraft (>150 kg) consortium with AutoFlight and Chun Wo."
+  },
+  "AOP": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AOP (Advanced Operations Permission)",
+    "d": "Organisational flying licence under Cap. 448G (analogous to BD Registered Specialist Contractor registration); 169 organisations listed on CAD's 30 Nov 2026 register (company names only)."
+  },
+  "AP_RSE": {
+    "g": "Statutory / Technical Term",
+    "t": "AP / RSE (Authorised Person / Registered Structural Engineer)",
+    "d": "Hong Kong Buildings Ordinance statutory signatories certifying permanent rooftop anchors, slab load paths, and structural alterations."
+  },
+  "AUTOFLIGHT": {
+    "g": "Company / Market Player",
+    "t": "Shanghai AutoFlight",
+    "d": "Mainland eVTOL aircraft manufacturer partnering with AECOM + Chun Wo and China Travel in HK Sandbox X >150 kg passenger/cargo trials."
+  },
+  "BD_FSD": {
+    "g": "HK Gov / Public Body",
+    "t": "BD / FSD / LandsD",
+    "d": "Buildings Department (structural anchors/Minor Works), Fire Services Department (fire escape/battery setback), and Lands Department (lease waivers) — completely separate from CAD sky permits."
+  },
+  "BVLOS": {
+    "g": "Statutory / Technical Term",
+    "t": "BVLOS (Beyond Visual Line of Sight)",
+    "d": "Operating unmanned aircraft beyond direct pilot sight — needed for automated docks and corridor missions (daily 29+ sites live under SUP 30/26)."
+  },
+  "C2": {
+    "g": "Statutory / Technical Term",
+    "t": "C2 Link (Command & Control Link)",
+    "d": "Two-way radio/telecom link carrying flight commands and telemetry; Sandbox BVLOS docks may require OFCA 1.4 GHz (1430–1444 MHz) UAS (Private) spectrum licensing."
+  },
+  "CAD": {
+    "g": "HK Gov / Public Body",
+    "t": "CAD (Civil Aviation Department)",
+    "d": "Hong Kong statutory aviation regulator enforcing Cap. 448G/448C, AOP licences, Advisory Circulars (AC-002 to AC-017), Safety Requirements Document (SRD), and the 2028 SLATMS study."
+  },
+  "CAP106": {
+    "g": "Statutory / Technical Term",
+    "t": "Telecommunications Ordinance (Cap. 106)",
+    "d": "HK radio-spectrum statute under which OFCA issues the separate 1430–1444 MHz UAS (Private) command-and-control radio licence."
+  },
+  "CAP41": {
+    "g": "Statutory / Technical Term",
+    "t": "Insurance Ordinance (Cap. 41)",
+    "d": "Mandatory HK-authorised insurer gate: drone liability policies must come from Cap. 41 authorised or s.12(4) accepted HK insurers (≥15 active), rejecting non-HK Mainland policies."
+  },
+  "CAP448C": {
+    "g": "Statutory / Technical Term",
+    "t": "Air Navigation Order (Cap. 448C · L.N. 83)",
+    "d": "Amended 18 Jul 2025 to authorise Sandbox X trial operations for heavier >150 kg Unconventional Aircraft (eVTOL / large logistics)."
+  },
+  "CAP448G": {
+    "g": "Statutory / Technical Term",
+    "t": "Small Unmanned Aircraft Order (Cap. 448G · L.N. 82)",
+    "d": "Hong Kong statute regulating ≤150 kg drones by risk tier (Cat. A1/A2/B/C), mandating bodily-injury third-party cover and up to HK$100,000 fine + 2 years' imprisonment on indictment."
+  },
+  "CAP486": {
+    "g": "Statutory / Technical Term",
+    "t": "PDPO (Cap. 486)",
+    "d": "Personal Data (Privacy) Ordinance enforced by PCPD's Oct 2025 guidance on drone camera sightlines, public collection notices, and footage retention limits."
+  },
+  "CAR_EAR": {
+    "g": "Statutory / Technical Term",
+    "t": "CAR / EAR (Contractors' / Erection All Risks)",
+    "d": "Standard construction-site project insurance policies that typically exclude aviation or unmanned aircraft third-party property claims unless endorsed [TBC]."
+  },
+  "CARS_KDL": {
+    "g": "Company / Market Player",
+    "t": "CARS / KDL / Pypun",
+    "d": "CDG's close external Hong Kong civil and infrastructure engineering partners (CARS = subject-matter expert, KDL = subconsultant, Pypun = RSE support) — kept separate from commercial LAE delivery."
+  },
+  "CED": {
+    "g": "HK Gov / Public Body",
+    "t": "CEDD (Civil Engineering & Development Dept)",
+    "d": "HKSAR public-works department leading Pak Kong 150 kg heavy-lift slope trials, SmartAERO automated docks with DevB, and consultancy study CE 18/2026 (HK$22.1M)."
+  },
+  "CHINNEY": {
+    "g": "Company / Market Player",
+    "t": "Chinney Alliance (+ CETC)",
+    "d": "Listed HK engineering group partnering with Mainland aviation/radar prime CETC (Nanjing LES / NRIET / Qingdao LEICE) on a Sandbox X UTM airspace demonstration."
+  },
+  "CITF": {
+    "g": "HK Gov / Public Body",
+    "t": "CITF (Construction Innovation & Technology Fund)",
+    "d": "CIC-administered grant raised 1 May 2026 to HK$10M per company (HK$6M general + HK$1.5M 4S + HK$2.5M AI & Robotics; 70%–80% purchase; 12-mo / HK$1M rent cap [rental % TBC]); excludes ongoing service fees."
+  },
+  "CMHK": {
+    "g": "Company / Market Player",
+    "t": "China Mobile Hong Kong (CMHK)",
+    "d": "Major telecom prime leading both a 5-department Sandbox X Shared-Platform network and a Sandbox X UTM consortium (with PolyU & Fame Faith)."
+  },
+  "COXANA": {
+    "g": "Company / Market Player",
+    "t": "COXANA Hong Kong",
+    "d": "Local Hong Kong hardware rental shop quoting bare dry-hire rates (HK$900/day Mavic 4 Pro; HK$1,500/day Matrice 4T + HK$28k deposit) without AOP, pilot, or insurance."
+  },
+  "CSCEC": {
+    "g": "Company / Market Player",
+    "t": "CSCEC HK (+ Godo Innovation + Transcendence)",
+    "d": "China State Construction (HK) paired with Godo Innovation (Batch 1 site patrols) and subsidiary Transcendence (CITF PA26-041 dock bundle + Sandbox X UTM); strictly a direct competitor."
+  },
+  "CUHK": {
+    "g": "Company / Market Player",
+    "t": "China Unicom HK / China Telecom Global",
+    "d": "Mainland state telecom primes leading competing 5G/C2 Sandbox X UTM and Shared-Platform trials in Hong Kong."
+  },
+  "CYBERPORT": {
+    "g": "HK Gov / Public Body",
+    "t": "Cyberport / LSCM / HKSTP",
+    "d": "Hong Kong public I&T hubs hosting Sandbox infrastructure, EHang demonstrations, and the LSCM–Cyberport Overseas Compliance Base."
+  },
+  "DAMODA": {
+    "g": "Company / Market Player",
+    "t": "DAMODA UAV",
+    "d": "Mainland drone light-show/fleet OEM collaborating with China Taiping Insurance, Esri, X Social, and GBA LAEA in Sandbox X Other scenarios."
+  },
+  "DEVB_CEDD": {
+    "g": "HK Gov / Public Body",
+    "t": "DevB Works Branch & CEDD",
+    "d": "Development Bureau Works Branch and CEDD — co-sponsors of HK's SmartAERO (智翱) multi-department automated drone-dock platform."
+  },
+  "DJI": {
+    "g": "Company / Market Player",
+    "t": "DJI Enterprise",
+    "d": "Dominant Mainland commercial UAV manufacturer (Matrice, Dock 3/4, FlyCart 100 heavy-lift); neither Dock 3 nor Dock 4 is currently on the Nov 2026 CITF pre-approved list."
+  },
+  "DMC": {
+    "g": "Statutory / Technical Term",
+    "t": "DMC (Deed of Mutual Covenant)",
+    "d": "Multi-owner building land title covenant requiring management/owner consent before installing commercial rooftop drone docks or landing pads."
+  },
+  "DRONESURVEY": {
+    "g": "Company / Market Player",
+    "t": "Dronesurvey Asia (強然有限公司)",
+    "d": "Confirmed HK CAD AOP holder (#49) and authorised CITF supplier of Flyability Elios 3 confined-space AI/UT packages (PA26-159, HK$607,988–$681,588)."
+  },
+  "DRY_RENT": {
+    "g": "Statutory / Technical Term",
+    "t": "Dry Equipment Rental (Hardware Only)",
+    "d": "Hiring bare drone hardware without licensed pilot, AOP, or Cap. 448G insurance; insufficient and illegal for B2B commercial sites unless covered by an active AOP."
+  },
+  "EHANG": {
+    "g": "Company / Market Player",
+    "t": "EHang Intelligent",
+    "d": "Guangzhou autonomous eVTOL manufacturer running HK Sandbox X >150 kg passenger-class trials with KC Smart Mobility and Cyberport."
+  },
+  "ESRI": {
+    "g": "Company / Market Player",
+    "t": "Esri China (Hong Kong)",
+    "d": "Major GIS mapping platform (#57 on CAD AOP register) coordinating a 12-collaborator Sandbox X Shared-Platform network (9 HKSAR government departments + 3 industry/telecom partners)."
+  },
+  "EVLOS": {
+    "g": "Statutory / Technical Term",
+    "t": "EVLOS (Extended Visual Line of Sight)",
+    "d": "Operations beyond the remote pilot's direct sight relying on trained single-duty Visual Observers stationed along the route under AC-006 / AC-016."
+  },
+  "FAME_FAITH": {
+    "g": "Company / Market Player",
+    "t": "Fame Faith (+ S.F. Express)",
+    "d": "Batch 1 HK medical delivery partnership pairing courier giant S.F. Express with Hospital Authority between Cyberport and Cheung Chau."
+  },
+  "FLIGHTPRO": {
+    "g": "Company / Market Player",
+    "t": "Flightpro Drone Solutions",
+    "d": "Confirmed HK CAD AOP holder (#58) specialising in aviation compliance and AC-015 façade cleaning; collaborated with Aerovision in Batch 1 (China Merchants Wharf)."
+  },
+  "FLYABILITY": {
+    "g": "Company / Market Player",
+    "t": "Flyability (Elios 3)",
+    "d": "Swiss caged indoor/confined-space LiDAR & thermal inspection drone distributed in HK under CITF code PA26-159 (Visual AI) via Dronesurvey Asia."
+  },
+  "FOUR_S": {
+    "g": "Statutory / Technical Term",
+    "t": "4S & Legend 14 (CITF)",
+    "d": "4S = Smart Site Safety System (HK$1.5M CITF ring-fence); Legend 14 = locally developed HK technologies qualifying for enhanced 80% CITF matching."
+  },
+  "GBA_LAEA": {
+    "g": "Company / Market Player",
+    "t": "GBA Low-Altitude Economy Alliance (GBA LAEA)",
+    "d": "Major HK cross-sector LAE industry association (corporate membership reported ~HK$50,000 [TBC]); test 1–2 seminars before committing capital."
+  },
+  "GEOSYS": {
+    "g": "Company / Market Player",
+    "t": "Geosys HK / Intergeo Innovation",
+    "d": "Affiliated HK geospatial & drone firms (#65 Geosys) entrenched with DevB; supply CITF GeoDock Pro V4 (PA26-132, HK$500k–$700k buy / HK$100k/mo rent) and GeoFLY (PA26-085, HK$280k–$750k/yr)."
+  },
+  "GNSS": {
+    "g": "Statutory / Technical Term",
+    "t": "GNSS (Global Navigation Satellite System)",
+    "d": "Satellite positioning (GPS/BeiDou/Galileo) prone to multipath reflections, signal shielding, and urban-canyon drop-outs between high-rise towers."
+  },
+  "HAECO": {
+    "g": "Company / Market Player",
+    "t": "HAECO (Aviation MRO)",
+    "d": "Hong Kong Aircraft Engineering Company — major aviation maintenance provider operating industrial aircraft-inspection Sandbox X trials."
+  },
+  "HIGHGREAT": {
+    "g": "Company / Market Player",
+    "t": "HighGreat",
+    "d": "Mainland drone swarm and UAV hardware OEM active in commercial fleet manufacturing."
+  },
+  "HKECIC_BUD": {
+    "g": "HK Gov / Public Body",
+    "t": "HKECIC / BUD Fund",
+    "d": "HK Export Credit Insurance Corp and Dedicated Fund on Branding, Upgrading & Domestic Sales — trade/credit tools for Year 2–3 export packaging."
+  },
+  "HKPC": {
+    "g": "HK Gov / Public Body",
+    "t": "HKPC (UOM Centre)",
+    "d": "Hong Kong Productivity Council (#81 on CAD AOP register) operating the One Flight Multiple Uses UOM Centre (17 Nov 2026) and Sandbox X Other trials."
+  },
+  "HKT": {
+    "g": "Company / Market Player",
+    "t": "HKT / PCCW Global",
+    "d": "HK incumbent telecom providers supporting multiple Sandbox Batch 1 and Sandbox X UTM consortia with 5G and communications links."
+  },
+  "HQ_AFFILIATE": {
+    "g": "Company / Market Player",
+    "t": "華設低空科技集團 (Parent Affiliate)",
+    "d": "CDG's Nanjing Mainland parent affiliate (June 2026 brochure covers Jiangsu/Xiamen planning and UniSky docks); treated strictly as optional hardware/AI plug-in subject to 5-pt DD."
+  },
+  "INNOLOGY": {
+    "g": "Company / Market Player",
+    "t": "Innology / ATL / \"Sparky\" (3-Entity Ecosystem)",
+    "d": "Three entities led by Ir. Dr. Angus Cheung: Aerovision Technology Ltd (ATL, Batch 1 GNSS pier records); Innology Multi-Tech Ltd (Oct 2026 Sandbox X Other applicant, Teaming in motion); and ring-fenced third entity ([TBC]) housing pre-insurance platform 'Sparky'."
+  },
+  "JADASON": {
+    "g": "Company / Market Player",
+    "t": "Jadason Technology",
+    "d": "Confirmed HK CAD AOP holder (#88) deploying JOUAV industrial VTOL survey drones; Batch 1 collaborator with Aerovision and Sandbox X Other lead with VTC."
+  },
+  "JOUAV": {
+    "g": "Company / Market Player",
+    "t": "JOUAV Automation Tech",
+    "d": "Leading Mainland industrial VTOL drone maker collaborating with Jadason Technology in HK Sandbox trials."
+  },
+  "LAE": {
+    "g": "Statutory / Technical Term",
+    "t": "LAE (Low-Altitude Economy)",
+    "d": "Commercial manned/unmanned aviation activities in airspace typically below 1,000 m covering inspection, logistics, site monitoring, and urban air mobility."
+  },
+  "LAE_DRONE": {
+    "g": "Company / Market Player",
+    "t": "LAE Drone Consultant & Services",
+    "d": "Confirmed HK CAD AOP holder (#96) delivering façade inspection, confined-space, LiDAR/BIM digital twins, and HK/Macao compliance training."
+  },
+  "LN82": {
+    "g": "Statutory / Technical Term",
+    "t": "L.N. 82 of 2025 (Cap. 448G)",
+    "d": "Amendment gazetted 18 Jul 2025 establishing Category C (>25–150 kg) statutory tiers, HK$15M–$20M bodily-injury insurance minimums, and pending Cat. A2 HK$5M rules."
+  },
+  "LN83": {
+    "g": "Statutory / Technical Term",
+    "t": "L.N. 83 of 2025 (Cap. 448C)",
+    "d": "Separate 18 Jul 2025 amendment enabling Sandbox X trial permits for Unconventional Aircraft >150 kg ahead of 2027 primary legislation."
+  },
+  "LSCM": {
+    "g": "HK Gov / Public Body",
+    "t": "LSCM (MultiTech R&D Centre)",
+    "d": "HK Logistics & Supply Chain MultiTech R&D Centre running UTM/Other Sandbox X trials and co-hosting the LSCM–Cyberport Overseas Export Base."
+  },
+  "MANNINGS": {
+    "g": "Company / Market Player",
+    "t": "Mannings–SMEDI JV",
+    "d": "HK civil consultancy JV awarded CEDD consultancy CE 18/2026 (HK$22,098,000.00, 29 Oct 2026 – 28 Oct 2028) for public-works drone O&M study."
+  },
+  "MEITUAN": {
+    "g": "Company / Market Player",
+    "t": "Meituan Low Altitude Logistics",
+    "d": "Major Shenzhen drone delivery platform (~280k sorties in Longhua Jan–Sep 2026); operates HK Batch 1 deliveries across Tolo Harbour via Kangaroo."
+  },
+  "MRO": {
+    "g": "Statutory / Technical Term",
+    "t": "MRO (Maintenance, Repair & Overhaul)",
+    "d": "Periodic airframe, battery, motor, and sensor servicing required under CAD AOP maintenance controls to keep commercial fleets airworthy."
+  },
+  "ODEN": {
+    "g": "Company / Market Player",
+    "t": "ODEN System",
+    "d": "HK developer of Legend 14 CITF-listed ODEN-Drone WebGIS platform supporting flight-log tracking and 3D progress dashboards."
+  },
+  "OEM": {
+    "g": "Statutory / Technical Term",
+    "t": "OEM (Original Equipment Manufacturer)",
+    "d": "Hardware manufacturer building aircraft, docks, or payloads (e.g., DJI, AutoFlight, EHang, Flyability)."
+  },
+  "OFCA": {
+    "g": "HK Gov / Public Body",
+    "t": "OFCA (Communications Authority Office)",
+    "d": "Telecom regulator issuing the 1430–1444 MHz UAS (Private) C2 spectrum licence for Sandbox pilots (not a CAD flight permit)."
+  },
+  "PCPD": {
+    "g": "HK Gov / Public Body",
+    "t": "PCPD (Privacy Commissioner)",
+    "d": "Personal Data Privacy regulator issuing Oct 2025 drone camera rules covering masking, warning signage, and footage retention under Cap. 486."
+  },
+  "POI": {
+    "g": "Company / Market Player",
+    "t": "POI Corporation",
+    "d": "Confirmed HK CAD AOP holder (#114), Sandbox X Other collaborator, and authorised DJI Enterprise dealer supplying DJI Dock 3/4 and FlyCart 100 heavy-lift."
+  },
+  "RASPECT": {
+    "g": "Company / Market Player",
+    "t": "RaSpect Intelligence Inspection",
+    "d": "Confirmed HK CAD AOP holder (#117), Legend 14 CITF AI supplier (PA21-018), and HKUST Sandbox X Other collaborator."
+  },
+  "REMOTE_ID": {
+    "g": "Statutory / Technical Term",
+    "t": "Remote ID (Digital Aircraft Identification)",
+    "d": "Real-time broadcast or network transponder identifying unmanned aircraft position and operator in flight ahead of 2028 SLATMS."
+  },
+  "RF": {
+    "g": "Statutory / Technical Term",
+    "t": "RF Survey (Radio Frequency Interference Assessment)",
+    "d": "Mandatory AC-016 pre-install site test checking urban electromagnetic noise around a dock's landing pad before CAD grants dock AOP approval."
+  },
+  "RSS": {
+    "g": "Statutory / Technical Term",
+    "t": "RSS (Resident Site Staff)",
+    "d": "Site supervisory engineering staff overseeing quality, safety, and chartered civil inspection records on Hong Kong public-works and building contracts."
+  },
+  "SLATMS": {
+    "g": "Statutory / Technical Term",
+    "t": "SLATMS (Smart Low-Altitude Traffic Management System)",
+    "d": "CAD's planned digital 24/7 air-traffic backbone targeting technical study completion in 2027 and progressive rollout from 2028+."
+  },
+  "SORA": {
+    "g": "Statutory / Technical Term",
+    "t": "SORA (Specific Operations Risk Assessment)",
+    "d": "International JARUS risk-assessment framework (SORA 2.5 benchmarked under AC-013 and by Sparky) quantifying ground and air risk before BVLOS or urban flights."
+  },
+  "SPV": {
+    "g": "Statutory / Technical Term",
+    "t": "Ring-Fenced SPV / NewCo",
+    "d": "Special Purpose Vehicle formed only at Gate 3 scale-up to isolate commercial aviation liability and cleanly separate commercial ops from CDG's core independent engineering/checking work."
+  },
+  "SRD": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD SRD (Safety Requirements Document)",
+    "d": "Statutory technical rules issued under s.63 Cap. 448G carrying evidential weight in HK court proceedings; 2027 law proposes dynamic SRDs."
+  },
+  "SUA": {
+    "g": "Statutory / Technical Term",
+    "t": "SUA (Small Unmanned Aircraft)",
+    "d": "Unmanned aircraft ≤150 kg regulated under Hong Kong Cap. 448G."
+  },
+  "SUNRAY": {
+    "g": "Company / Market Player",
+    "t": "Sunray Science & Technology",
+    "d": "Mainland aviation/UTM hardware partner collaborating with HK LSCM across Batch 1 and Sandbox X demonstrations."
+  },
+  "SUP30": {
+    "g": "Statutory / Technical Term",
+    "t": "CAD AIP SUP 30/26",
+    "d": "Aeronautical Information Supplement (11 Dec 2026) activating 29+ daily 07:00–19:00 HKT BVLOS Sandbox corridors across HK."
+  },
+  "SUTPC": {
+    "g": "Company / Market Player",
+    "t": "SUTPC Digital Technology",
+    "d": "Shenzhen Urban Transport Planning Center's HK arm running SILAS-inspired Sandbox X UTM trials alongside HKT, China Unicom & HKO."
+  },
+  "SWIFT_CRUISE": {
+    "g": "Company / Market Player",
+    "t": "Swift Cruise (速巡 · 豐裕管理)",
+    "d": "Locally developed Legend 14 CITF-listed AI building defect inspection software (PA26-005, 80% matching eligible)."
+  },
+  "TCT": {
+    "g": "Company / Market Player",
+    "t": "Traffic Control Tech HK",
+    "d": "Traffic/rail automation prime leading a Sandbox X Shared-Platform consortium alongside Highways Dept, Transport Dept, and official transit operator collaborators."
+  },
+  "TELECOM": {
+    "g": "Company / Market Player",
+    "t": "HK Telco / 5G Primes",
+    "d": "China Mobile HK, HKT/PCCW, China Telecom, and China Unicom supplying 5G/C2 connectivity and UTM coordination."
+  },
+  "THALES": {
+    "g": "Company / Market Player",
+    "t": "Thales Solutions HK",
+    "d": "Global aerospace/ATM prime operating one of Hong Kong's 15 selected Sandbox X UTM demonstrations."
+  },
+  "TLB": {
+    "g": "HK Gov / Public Body",
+    "t": "TLB (Transport & Logistics Bureau)",
+    "d": "HKSAR policy bureau chairing the Working Group on Developing Low-Altitude Economy, Sandbox X, and the 2027 Action Plan."
+  },
+  "TRANSCENDENCE": {
+    "g": "Company / Market Player",
+    "t": "Transcendence (海宏技術有限公司)",
+    "d": "CSCECHK subsidiary holding CITF-listed Drone Survey System PA26-041 (HK$38k + HK$18,590/mo + HK$6,900 setup incl. dock) and a Sandbox X UTM slot with Geovis."
+  },
+  "UCA": {
+    "g": "Statutory / Technical Term",
+    "t": "UCA (Unconventional Aircraft >150 kg)",
+    "d": "Heavy cargo and passenger eVTOL aircraft >150 kg currently limited to Cap. 448C Sandbox X trials pending 2027 legislation."
+  },
+  "UOM": {
+    "g": "Statutory / Technical Term",
+    "t": "UOM (Unmanned Aircraft Operation Management)",
+    "d": "Integrated civil-aviation operational management framework (HKPC's Nov 2026 UOM Demonstration Centre; Mainland CAAC UOM airspace classification)."
+  },
+  "UTM": {
+    "g": "Statutory / Technical Term",
+    "t": "UTM (Unmanned Traffic Management)",
+    "d": "Digital flight-plan, deconfliction, and tracking software backbone (competing across 15 Sandbox X trials ahead of 2028 SLATMS)."
+  },
+  "WET_CHARTER": {
+    "g": "Statutory / Technical Term",
+    "t": "All-In Wet-Charter",
+    "d": "Subcontracting a turnkey licensed CAD AOP partner supplying insured aircraft, pilot crew, and maintenance — avoiding aircraft CapEx."
+  },
+  "WINDWALKER": {
+    "g": "Company / Market Player",
+    "t": "Windwalker Production",
+    "d": "Confirmed HK CAD AOP holder (#166, AC-002–007, HK$39M TPL) publishing HK's transparent entry inspection floor (HK$7,800+ visual / HK$10,800+ thermal)."
+  },
+  "YUNSHENG": {
+    "g": "Company / Market Player",
+    "t": "Yunsheng Intelligent Jiangsu",
+    "d": "Mainland tech prime leading a Sandbox X Shared-Platform pilot with public-works, leisure, medical, and meteorological government collaborators."
+  }
+}

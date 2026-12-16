@@ -1,28 +1,25 @@
-# CDG Hong Kong Low-Altitude Economy (LAE) Strategic Workshop Hub
+# CDG Hong Kong Low-Altitude Economy (LAE) Strategic Workshop Hub (V2)
 
-Modular source, automated zero-leakage QA, and automatic **GitHub Pages** deployment (`$0/mo`) for rapid multi-round workshop iteration.
+Single-source JSON data engine (`src/data/*.json`), deterministic Dual-Mode V2 renderer (`tools/render_v2.py`), automated zero-leakage QA (`tools/qa_hub.py`), and HTML-only **GitHub Pages** preview deployment for fast workshop iterations.
 
-## Live URLs (Auto-Deployed on Every `main` Push)
+## Live Preview URL (Auto-Deployed on Every `main` Push)
 
 | Endpoint | Purpose |
 |---|---|
-| **[Live Workshop Hub](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/)** (`/`) | Fast web edition with external WebP assets — bookmark and refresh in Chrome/Edge |
-| **[Offline Boardroom HTML](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/CDG_LAE_Workshop_Hub.html)** (`/CDG_LAE_Workshop_Hub.html`) | Self-contained `<= 1.4 MB` single-file HTML (Base64 images, 100% offline/email ready) |
-| **[Lightweight Review View](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/)** (`/review/`) | Zero-image HTML outline with `[S#]` / `[D-*]` copy badges & `[TBC]` highlighter |
-| **[Plain Markdown Draft](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/draft.md)** (`/review/draft.md`) | Flat text script for fast redlines |
-| **[Reviewer Guardrail Brief](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/review/brief.md)** (`/review/brief.md`) | Standing rules, readability rubric & redline format for Gemini / reviewer chats |
+| **[Live V2 Workshop Hub](https://hinmoji-ai.github.io/cdg-lae-workshop-hub/)** (`/`) | Self-contained `<= 1.4 MB` Dual-Mode V2 single-file HTML (`index.html`, `<meta name="robots" content="noindex, nofollow">`, zero external CDNs, offline-safe when saved) |
 
-## Zero-Token Typo Edits & Local Build
+> Legacy `/review/*.md` plaintext draft endpoints are intentionally deleted from the public web preview. Local review exports (`_CONTENT_REVIEW_DRAFT_16Dec2026.md`, `_REVIEW_BRIEF_LATEST.md`, `_LIGHT_REVIEW_16Dec2026.html`) live strictly inside Google Drive `_review_drafts/` upon milestone sync.
 
-- **0-token quick edits:** Open any file in `src/` directly on GitHub, click the pencil icon, commit to `main`, and refresh the live URL in ~25 seconds.
-- **AI-assisted edits:** Start a fresh short session, edit only the relevant file in `src/` (see [`AGENTS.md`](AGENTS.md)), verify locally, and `git push`:
-  ```bash
-  pip install -r requirements.txt
-  python3 tools/build_hub.py --assets assets --out site/CDG_LAE_Workshop_Hub.html --web-dir site
-  python3 tools/export_review.py --out-dir site/review --web-names
-  ```
-- **Adding photos or logos:** Drop compressed images into `assets/` or `assets/logos/` (keep `00_logo_innology_aerovision.png` out until written sign-off) and push to `main`.
-- **Full A4 PDF & headless Chromium QA (optional milestone check):**
-  ```bash
-  python3 tools/verify_hub.py --hub site/CDG_LAE_Workshop_Hub.html
-  ```
+## Low-Token Iteration Workflow
+
+1. Edit only the targeted data/style/UI file (`src/data/*.json`, `src/styles.css`, `src/app.js`, or `tools/render_v2.py` — see [`AGENTS.md`](AGENTS.md)).
+2. Rebuild & run QA locally (~1.5 sec):
+   ```bash
+   pip install -r requirements.txt
+   python3 tools/build_hub.py --assets assets --out site/index.html
+   ```
+3. Push minor iterations to `main` for live browser preview; sync compiled builds and `_review_drafts/` back to Google Drive Folder 01 only on explicit milestone freezes (`full deploy`).
+4. Full Chromium Playwright & Dual A4 PDF verification (milestone freeze gate):
+   ```bash
+   python3 tools/verify_hub.py
+   ```

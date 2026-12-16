@@ -1,0 +1,245 @@
+{
+  "section_note": "100% objective market pricing, 5 drone dock hardware topologies, and HK CITF pre-approved rules & register (updated with extracted official PA26-041, PA26-132, PA26-085, and PA26-159 PDF ceilings). CDG-specific dock models and Nanjing HQ technical due diligence live separately in Chapter 05.",
+  "pricing_tiers": [
+    {
+      "tier": "1. Bare Dry Equipment Rental",
+      "provider": "COXANA / Local camera & drone rental shops",
+      "pricing": "HK$900/day (Mavic 4 Pro); HK$1,500/day (Matrice 4T + HK$28k deposit)",
+      "economics": "Hardware only—illegal/insufficient for B2B commercial sites unless covered by an active AOP, licensed pilot crew, and Cap. 41 TPL."
+    },
+    {
+      "tier": "2. Published AC-005 Inspection Floor",
+      "provider": "Windwalker (#166) / Independent HK AOP market",
+      "pricing": "HK$4,800 (indoor/roof base); HK$7,800+ (visual façade); HK$10,800+ (thermal); +HK$1,500/hr OT",
+      "economics": "AC-002–007, 3-person urban crew baseline, HK$39M TPL benchmark. Thin day-rate margin on commodity manual flying."
+    },
+    {
+      "tier": "3. CITF Dock + Cloud SaaS Bundle",
+      "provider": "Transcendence (CSCECHK · PA26-041)",
+      "pricing": "HK$38,000 core + HK$18,590/mo SaaS + HK$6,900/job setup = HK$267,980/yr gross",
+      "economics": "Verified PDF sheet: net Year-1 effective hardware/software share HK$53,596 @80% SME / HK$80,394 @70% (12-mo / HK$1M rental cap; ongoing rental % [TBC])."
+    },
+    {
+      "tier": "4. CITF Turnkey Dock Hardware",
+      "provider": "Intergeo / Geosys affiliate (PA26-132 GeoDock Pro V4)",
+      "pricing": "Buy: HK$500k (Charge) / HK$700k (Swap) + HK$50k install · Rent: HK$100k/mo + HK$50k",
+      "economics": "Verified PDF: net purchase HK$110k–$225k (70%–80% match); rental reaches HK$1.25M/yr gross, hitting CITF's HK$1M SME cap. Excludes AC-016 pilot ops."
+    },
+    {
+      "tier": "5. Unsubsidised DJI Dock Hardware",
+      "provider": "POI Corp (#114) / Authorised DJI Enterprise channel",
+      "pricing": "DJI Dock 3 ~HK$134k–$214k; Dock 4 ~HK$96k (dock-only online ref.); HK turnkey [TBC]",
+      "economics": "Zero DJI Dock 3 or Dock 4 items on Nov 2026 CITF pre-approved list; triggers AC-016 per-site AOP + RF survey + BD/FSD ground clearance."
+    },
+    {
+      "tier": "6. Public-Works Drone O&M Study",
+      "provider": "CEDD CE 18/2026 (Mannings–SMEDI JV)",
+      "pricing": "HK$22,098,000.00 (24 months: 29 Oct 2026 – 28 Oct 2028)",
+      "economics": "Official multi-department public-works feasibility study benchmark—closed award, not an accessible SME commercial consulting ticket."
+    },
+    {
+      "tier": "7. Cat. C (>25–150 kg) & Managed DaaS",
+      "provider": "Heavy-lift cargo / multi-site managed operators",
+      "pricing": "Mission / SLA quote [TBC]",
+      "economics": "Requires HK$15M–$20M bodily-injury insurance (AC-014) and zero pre-approved Cat. C models on Nov 2026 CITF register."
+    }
+  ],
+  "dock_types": [
+    {
+      "id": "DT1",
+      "name": "1. Fixed Single-Drone Automated Dock (Chargeable)",
+      "spec": "Weatherproof rooftop enclosure with ~30–60 min fast contact charging (e.g., GeoDock Pro V4 Chargeable HK$500k; DJI Dock 3 ~HK$134k–$214k).",
+      "pros": "Lowest hardware CapEx; fits routine 1–2× daily site progress photos and perimeter checks.",
+      "hk_friction": "Requires BD rooftop slab/anchor sign-off, FSD lithium/escape clearance, Land/DMC consent, pre-install RF survey, and AC-016 per-site AOP."
+    },
+    {
+      "id": "DT2",
+      "name": "2. Rapid Battery-Swapping Dock",
+      "spec": "Robotic dock swapping depleted packs in ~25–45 sec turnaround (e.g., PA26-132 GeoDock Pro V4 Swap HK$700k buy / HK$100k/mo rent).",
+      "pros": "Near-continuous dispatch with minimal turnaround blind spots for emergency slope or coastal response.",
+      "hk_friction": "Higher CapEx (+HK$200k purchase step) and concentrated spare-battery fire load scrutiny under FSD guidelines."
+    },
+    {
+      "id": "DT3",
+      "name": "3. Mobile / Vehicle-Mounted Dock",
+      "spec": "Van or truck-roof enclosure paired with dual-SIM 5G / private radio link for dynamic multi-site shifts.",
+      "pros": "Bypasses permanent building anchors and DMC consents across linear drainage, highway, and temporary works zones (e.g., SmartAERO mobile units).",
+      "hk_friction": "Still requires CAD AC-016/operational permissions per deployment zone, vehicle-parking permits, and human-in-the-loop crew oversight."
+    },
+    {
+      "id": "DT4",
+      "name": "4. Multi-Drone Vertical Hangar (立體機庫)",
+      "spec": "Stacked vertical multi-bay enclosure scheduling heterogeneous mapping + thermal + zoom payloads from one compact pad.",
+      "pros": "Saves scarce Hong Kong rooftop footprint while enabling parallel '一飛多用' workflows across dense sites.",
+      "hk_friction": "Heaviest point-load (AP/RSE required), complex radio-frequency deconfliction, and multi-pack fire-containment rules."
+    },
+    {
+      "id": "DT5",
+      "name": "5. Tethered / Confined-Space Inspection Kit",
+      "spec": "Continuous-power caged/optical tether kit (e.g., Flyability Elios 3 PA26-159 + 50m Tether Power Unit HK$146,250).",
+      "pros": "Operates inside culverts, sewers, tunnels, and shadowed under-deck voids with zero GNSS reliance and no AC-016 landing pad.",
+      "hk_friction": "Manual pilot inside/at portal still needed; open-area lifting still bound by Cap. 448G and AC-014 tether+5 m rules where applicable."
+    }
+  ],
+  "citf_rules": {
+    "effective_date": "1 May 2026 caps (Guide Issue 1 Sept 2026; HK$1B budget + HK$400M CIC = HK$1.4B pool; 661 pre-approved items)",
+    "applicant_cap": "HK$10M total per eligible company (HK$6M BIM & ACT + HK$1.5M 4S + HK$2.5M AI & Robotics; legacy non-SME HK$7.5M cap [TBC]).",
+    "purchase_match": "70% standard matching / 80% for SMEs & Legend 14 locally developed HK technologies.",
+    "rental_limit": "12 cumulative months or HK$1M grant cap per company across approved rental products (rental matching % [TBC] against latest CITF circular).",
+    "exclusions": "Strictly excludes ongoing commercial flying services, remote pilot wages, standalone AOP retainers, and routine non-eligible consumables; requires CIC levy-paying contractor, specialist, or listed consultant status plus multi-quote verification [TBC]."
+  },
+  "citf_register": [
+    {
+      "cluster": "A · Docks & Fleet",
+      "code": "PA26-041",
+      "product": "Drone Survey System (Transcendence · CSCECHK)",
+      "ceiling": "Core Licence HK$38,000 + Management/Cloud/Dock/Drone HK$18,590/mo + Setup HK$6,900/job (= HK$267,980/yr gross)",
+      "status": "Verified PDF",
+      "drive_url": "https://drive.google.com/file/d/1XYONhWldayf6OvJ8V59qnn_QDDUZPqmc/view"
+    },
+    {
+      "cluster": "A · Docks & Fleet",
+      "code": "PA26-132",
+      "product": "GeoDock Pro V4 (Intergeo / Geosys affiliate)",
+      "ceiling": "Buy: HK$500k (Charge) / HK$700k (Swap) + HK$50k install · Rent: HK$100k/mo + HK$50k install",
+      "status": "Verified PDF",
+      "drive_url": "https://drive.google.com/file/d/1XYONhWldayf6OvJ8V59qnn_QDDUZPqmc/view"
+    },
+    {
+      "cluster": "B · Confined-Space",
+      "code": "PA26-159",
+      "product": "Elios 3 Visual AI Variant Package (Dronesurvey Asia)",
+      "ceiling": "Packages (incl. 3-yr Inspector 5.0 AI & 1-day training): HK$607,988 (Std) / HK$632,988 (Hi-Cap) / HK$656,588 (Std+RE) / HK$681,588 (Hi-Cap+RE) per pkg; Add-ons: 50m Tether HK$146,250/unit, Gas Sensor HK$34,300/unit; CARE HK$79,200/1-yr or HK$202,000/3-yr sub; Ext Warranty HK$49,500/warranty; Standalone 1-yr AI Sub HK$59,400/sub; Battery Sets (3 bat + charger) HK$11,088 Std / HK$24,475 Hi-Cap per set",
+      "status": "Verified PDF",
+      "drive_url": "https://drive.google.com/file/d/1iivMaQYeGL7zZPa0JfxmCQoE9JPudgn4/view"
+    },
+    {
+      "cluster": "B · Confined-Space",
+      "code": "PA25-014",
+      "product": "Elios 3 Ultrasonic Thickness (UT) Inspection (Dronesurvey Asia)",
+      "ceiling": "Full package cap [TBC] (official sheet unchecked locally)",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "B · Confined-Space",
+      "code": "PA23-019",
+      "product": "Elios 3 Indoor Surveying & Inspection (Dronesurvey Asia)",
+      "ceiling": "Base kit cap [TBC] (official sheet unchecked locally)",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "B · Confined-Space",
+      "code": "PA21-034",
+      "product": "Elios 2 Confined-Space Drone (legacy)",
+      "ceiling": "Legacy hardware cap [TBC]",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "C · Defect AI & GIS",
+      "code": "PA26-085",
+      "product": "GeoFLY Aerial Mapping & Inspection Platform (Geosys HK)",
+      "ceiling": "Annual sub HK$280k–$750k/yr (Std Map HK$280k, Std Insp HK$300k, Pro Map HK$400k, Pro Insp HK$450k, Adv Map HK$550k, Adv Insp HK$650k, Comp HK$750k); Perpetual licence HK$550k–HK$1.15M/licence (Std Map HK$550k to Comp HK$1.15M); Annual Support HK$82.5k–$190k/yr; 2-day Training HK$30k/class",
+      "status": "Verified PDF",
+      "drive_url": "https://drive.google.com/file/d/1PFKgfvc0PZP4Fq4SOPX9V5U_nvqqef2c/view"
+    },
+    {
+      "cluster": "C · Defect AI & GIS",
+      "code": "PA26-005",
+      "product": "Swift Cruise AI Building Inspection (速巡 · Legend 14 80%)",
+      "ceiling": "Approved SaaS / software cap [TBC]",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "C · Defect AI & GIS",
+      "code": "PA21-018",
+      "product": "RaSpect Inspectica AI Façade Inspection (Legend 14 80%)",
+      "ceiling": "Approved inspection bundle cap [TBC]",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "C · Defect AI & GIS",
+      "code": "ODEN-Drone",
+      "product": "ODEN-Drone WebGIS & Fleet Tracking (Legend 14 80%)",
+      "ceiling": "Platform cap [TBC] (confirm active PA code before quoting)",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "D · Survey Kits",
+      "code": "PA20-066",
+      "product": "DJI Phantom 4 RTK / Survey Kits (legacy civil survey)",
+      "ceiling": "Legacy survey ceiling [TBC]",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "D · Survey Kits",
+      "code": "PA23 / PA25",
+      "product": "Civil Site Progress Photogrammetry & Earthwork Bundles",
+      "ceiling": "Vendor package caps [TBC]",
+      "status": "[TBC]",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "E · Unlisted Gaps",
+      "code": "UNLISTED-DOCK",
+      "product": "DJI Dock 3 / DJI Dock 4 Enterprise Kits",
+      "ceiling": "0 listings on Nov 2026 CITF (~HK$134k–$214k / ~HK$96k dock-only online ref; HK turnkey [TBC])",
+      "status": "Register Gap",
+      "drive_url": "https://citf.cic.hk/"
+    },
+    {
+      "cluster": "E · Unlisted Gaps",
+      "code": "UNLISTED-CATC",
+      "product": "Category C Heavy-Lift (>25–150 kg, e.g. FlyCart 100)",
+      "ceiling": "0 Cat. C listings on Nov 2026 CITF [TBC] — requires unsubsidised CapEx or wet-charter",
+      "status": "Register Gap",
+      "drive_url": "https://citf.cic.hk/"
+    }
+  ],
+  "citf_gaps": [
+    {
+      "title": "Gap 1 · Zero DJI Dock 3 / Dock 4 Pre-Approvals",
+      "detail": "Market's highest-volume OEM dock series sits outside Nov 2026 CITF pre-approvals—contractors using CITF dock funds are currently funnelled toward PA26-041 (CSCEC/Transcendence) or PA26-132 (Geosys/Intergeo) unless submitting special bespoke cases."
+    },
+    {
+      "title": "Gap 2 · Zero Category C (>25–150 kg) Pre-Approvals",
+      "detail": "Heavy-lift material/slope carriers (up to 65 kg payload) lack off-the-shelf CITF codes on the reviewed sheets [TBC], reinforcing asset-light wet-charter over buying Cap. C fleets."
+    },
+    {
+      "title": "Gap 3 · Zero Pre-Flight Risk & Ground-Compliance Software",
+      "detail": "CITF funds hardware and defect AI after images are captured, but lists zero pre-flight SORA risk scoring, RF-survey packaging, or BD/FSD/PDPO compliance workflow tools."
+    }
+  ],
+  "dock_comparison": [
+    {
+      "dim": "CITF Eligibility (Nov 2026)",
+      "pa26_041": "Pre-Approved (PA26-041) — Transcendence (CSCECHK)",
+      "pa26_132": "Pre-Approved (PA26-132) — Intergeo (Geosys affiliate)",
+      "dji_dock4": "Unlisted on Nov 2026 CITF (POI Corp #114 dealer channel)"
+    },
+    {
+      "dim": "Published Headline Cost",
+      "pa26_041": "HK$38k core + HK$18,590/mo SaaS/dock + HK$6,900 setup",
+      "pa26_132": "HK$500k–$700k buy (+HK$50k) or HK$100k/mo rent (+HK$50k)",
+      "dji_dock4": "~HK$96k Dock 4 dock-only online ref (HK$134k–$214k Dock 3); HK turnkey [TBC]"
+    },
+    {
+      "dim": "Contract / Competitive Tie",
+      "pa26_041": "Entrenched direct competitor (CSCECHK subsidiary)",
+      "pa26_132": "Entrenched DevB / SmartAERO ecosystem (Geosys affiliate)",
+      "dji_dock4": "Open channel via neutral AOP partners — needs clear CITF/OpEx funding story"
+    },
+    {
+      "dim": "HK Statutory Trigger",
+      "pa26_041": "Full AC-016 per-site AOP + RF survey + BD/FSD/DMC/PDPO",
+      "pa26_132": "Full AC-016 per-site AOP + RF survey + BD/FSD/DMC/PDPO",
+      "dji_dock4": "Full AC-016 per-site AOP + RF survey + BD/FSD/DMC/PDPO"
+    }
+  ]
+}
