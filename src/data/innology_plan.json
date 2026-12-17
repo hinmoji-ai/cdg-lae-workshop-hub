@@ -19,85 +19,85 @@
       "name": "3. \"Sparky\" Pre-Flight & Risk Platform (3rd Entity [TBC])",
       "role": "Separate Pre-Underwriting & SORA 2.5 Software Layer",
       "status": "Independent Entity · IP/Licence Boundary [TBC]",
-      "details": "Screens 9 risk dimensions in ~3–5 min (site geometry, wind/downwash, RF, GNSS, C2, crowding, obstacles, PDPO sightlines, Cap. 41 cover) on a 1–7 risk scale benchmarked against AC-013, SORA 2.5, and IEEE standards, compressing HK insurance underwriting (~1 mo -> ~1 wk + NCB logs).",
+      "details": "Screens 9 risk dimensions — Ground (Gov 3D maps & building density), Weather (HKO & ground-station feeds), Movement (air/sea/land traffic), Pilot (qualifications & claim history), Regulation (real-time CAD Restricted Flying Zones), Satellite/GNSS (historical & live interference), Scenario (VLOS vs. BVLOS), Aircraft (model, weight & CAD QR incident history), and Time (day vs. night) — on a 1–7 weighted scale benchmarked against CAD AC-013, EASA SORA 2.5, and IEEE standards, targeting faster underwriting (~1 mo -> ~1 wk + No-Claims Bonus (NCB) logs [TBC]).",
       "value_to_cdg": "Software risk wedge that differentiates CDG + Innology from pure dry-flyers without building telecom UTM."
     }
   ],
   "v1_gaps": [
     {
-      "gap": "Gap 1 · Zero HK Ground & Structural Module",
-      "detail": "Sparky models air/flight risk cleanly, but does not sign off rooftop slab point loads (BD/AP/RSE), FSD battery/escape setbacks, or LandsD/DMC deeds."
+      "gap": "Gap 1 · Black-Box Scoring",
+      "detail": "Numeric 1–7 scores lack qualitative explanation and audit methodology required for HK civil engineering and insurer review."
     },
     {
-      "gap": "Gap 2 · Raw Aviation Output vs. RSS Evidence",
-      "detail": "HK contractors and Resident Site Staff pay for chartered civil defect tables and auditable multi-use site records—not raw drone telemetry scores."
+      "gap": "Gap 2 · Missing Construction Approval Fields",
+      "detail": "No structured Method Statement, site mitigation-measure inputs, or Chartered Civil / RSS professional sign-off blocks."
     },
     {
-      "gap": "Gap 3 · CITF & Property Insurance Alignment",
-      "detail": "Contractors hesitate on unbundled software unless integrated into eligible CITF site workflows and co-insured CAR/EAR / property protection checks [TBC]."
+      "gap": "Gap 3 · Geometry & UX Constraints",
+      "detail": "Restricted to waypoint/circular radii rather than irregular construction site polygons; needs actionable warning prompts instead of hard blocks."
     },
     {
-      "gap": "Gap 4 · Unexecuted Commercial Teaming [TBC]",
-      "detail": "Teaming Agreement remains under negotiation—zero exclusive software commitments or capital allocation before entity boundaries and IP rights lock cleanly."
+      "gap": "Gap 4 · Score Visibility",
+      "detail": "Non-subscribing users cannot view their own scores directly, adding friction when contractors or insurers review site risk files [TBC]."
     }
   ],
   "pillars": [
     {
       "num": "Pillar 1",
-      "title": "Construction Pre-Flight + Ground Clearance Bundle",
+      "title": "Construction Risk-Reporting Module & CITF Alignment",
       "horizon": "Q1 2027 (Gate 1 · HK$0 CapEx)",
-      "summary": "Pair Sparky's ~3–5 min 9-dimension pre-flight flight-risk output with CDG's BD/FSD/DMC/PDPO ground-clearance dossier across 2–3 friendly non-CSCEC contractor pilot sites."
+      "summary": "Co-shape a lightweight Construction Risk-Reporting Module (irregular site polygons, qualitative Method Statement / Risk Assessment export, RSS-ready audit trail) and explore CIC CITF Pre-Approved List alignment [TBC] (zero flight-risk tools sit on CITF today)."
     },
     {
       "num": "Pillar 2",
-      "title": "Cap. 41 Pre-Underwriting & NCB Telemetry Bridge",
-      "horizon": "Q1–Q2 2027 (Gate 2 Evidence-Led)",
-      "summary": "Test whether Sparky SORA 2.5 telemetry + signed CDG site checklists materially cut broker turnaround (~1 mo -> ~1 wk) and unlock fairer third-party property / NCB terms with Cap. 41 insurers."
+      "title": "Post-CNY V1 Launch Seminar (Mid/Late Feb 2027)",
+      "horizon": "Mid/Late Feb 2027 (HK$0 BD Cost)",
+      "summary": "Co-stage construction-sector narrative at Mid/Late Feb 2027 Post-CNY V1 Launch Seminar (target: 1–2 contractor/consultant pilot leads at HK$0 BD cost) and test whether SORA 2.5 + No-Claims Bonus (NCB) logs cut Cap. 41 underwriting turnaround (~1 mo -> ~1 wk [TBC])."
     },
     {
       "num": "Pillar 3",
       "title": "Lean Cat. A2 (<7 kg) CAD AOP Listing Trial",
       "horizon": "Q1–Q2 2027 (Minimal Own-Permission Proof)",
-      "summary": "File a tightly scoped Cat. A2 (<7 kg) organisational AOP under AC-002 (HK$0 CAD fee) covering AC-005 & AC-006 companion survey scope with HK$0 CapEx (zero owned or leased fleet in Phase 1; partner/demo kit on a genuine civil survey case) and HK$10M insurance [TBC]. Kept strictly separate from commercial fleet ops (Case B Mode 1 = No-Go); defer heavy Cat. C (>25–150 kg) and AC-016 dock fleets until Gate 3 SPV scale."
+      "summary": "File tightly scoped Cat. A2 (<7 kg) organisational CAD AOP under AC-002 / AC-005 / AC-006 (HK$0 CAD fee, HK$0 hardware CapEx, zero owned or leased fleet in Phase 1, genuine simple civil survey case, commercial HK$10M insurance [TBC]) — strictly separate from commercial fleet ops (Case B Mode 1 = No-Go), deferring Cat. C (>25–150 kg) and AC-016 dock fleets to Gate 3 SPV."
     }
   ],
   "commercial_models": [
     {
-      "model": "Model A · Clean Referral & Parallel Dossiers",
-      "structure": "CDG invoices buyer for fixed-fee civil/ground clearance; Innology/Sparky bills software & Sandbox flight ops directly.",
+      "model": "Model A · Compliance / CITF Advisory + Channel Fee (Default Q1–Q2 2027)",
+      "structure": "Uncommitted until Gate 2–3 proof: CDG delivers asset-light compliance/CITF advisory plus a negotiated software channel fee.",
       "fit": "Default Gate 1–2 low-liability path—clean COI separation and instant launch before joint SPV."
     },
     {
-      "model": "Model B · Bundled Prime Advisory + Wet-Charter",
-      "structure": "CDG (or Gate 3 SPV) holds the unified B2B site contract covering civil engineering clearance, Sparky risk file, and subcontracted insured AOP flight crew.",
-      "fit": "Preferred once contractor buyers demand one-stop 'one vendor to clear roof + sky + defect report'."
+      "model": "Model B · Co-Developed Construction Module / SaaS Share (Conditional)",
+      "structure": "Conditional on written 3rd-entity IP: co-developed construction risk-reporting module with recurring SaaS revenue share.",
+      "fit": "Preferred once construction workflows validate recurring software demand and written 3rd-entity IP locks cleanly."
     },
     {
-      "model": "Model C · Gate 3 Ring-Fenced Joint Venture / SPV",
-      "structure": "Incorporated separate SPV owning commercial automated-dock/fleet contracts, multi-insurer wraps, and scaled AC-016/Cat. C permissions.",
-      "fit": "Unlocks ONLY after Gate 3 ≥HK$500k pipeline proof—protecting CDG's core consulting practice."
+      "model": "Model C · Managed Turnkey Site-Compliance Ops (Optional H2 2027+)",
+      "structure": "Optional H2 2027+: managed turnkey site-compliance ops under CDG's scoped AOP via insured wet-charter, migrating to ring-fenced Gate 3 SPV only after repeatable Gate 2 net margin + Board sign-off [TBC — Board hurdle].",
+      "fit": "Unlocks strictly upon Gate 2 margin proof and formal Board sign-off [TBC — Board hurdle]—protecting CDG's core consulting practice."
     }
   ],
   "roadmap_gates": [
     {
       "gate": "Gate 0 · Signed Teaming & Entity Clarity",
       "window": "Dec 2026 – Jan 2027",
-      "trigger": "Written sign-off on Innology Teaming Agreement + clean confirmation of Sparky 3rd-entity IP boundary; 0 brand logo release until signed."
+      "trigger": "Written sign-off on Innology Teaming Agreement + clean confirmation of Sparky 3rd-entity IP boundary; zero logo release until written partner sign-off."
     },
     {
-      "gate": "Gate 1 · HK$0-CapEx Discovery & Trial Prep",
-      "window": "Jan – Mar 2027",
-      "trigger": "6–8 warm-door buyer/insurer calls + 2 friendly non-CSCEC site walkdowns + prepare lean Cat. A2 (<7 kg) Operations Manual & Accountable Manager check."
+      "gate": "Gate 1 · HK$0-CapEx Discovery & Cat. A2 Prep",
+      "window": "Dec 2026 – Apr 2027",
+      "trigger": "HK$0 CapEx: Signed Innology Teaming + 6–8 structured discovery conversations + Cat. A2 (<7 kg) AOP prep & Accountable Manager / corporate PI/PL check."
     },
     {
-      "gate": "Gate 2 · Paid Proof & Cat. A2 AOP Filing",
-      "window": "Q1 – Q2 2027",
-      "trigger": "File lean Cat. A2 (<7 kg) CAD AOP (HK$0 fee, HK$10M TPL [TBC]) on live survey brief + test 1–2 paid fixed-fee ground clearance or risk-score engagements (HK$30k–$80k budget [TBC])."
+      "gate": "Gate 2 · Paid Pilots & Live Cat. A2 Filing",
+      "window": "May – Dec 2027",
+      "trigger": "Client-Funded Pilot Budget [TBC — validate in Gate 1]: 1–2 paid HK pilots + live Cat. A2 AOP filing/listing (~6–10 wks, HK$0 CAD fee, HK$10M TPL [TBC]) + Cap. 41 insurer underwriting proof."
     },
     {
-      "gate": "Gate 3 · SPV Incorporation & Multi-Site Rollout",
-      "window": "H2 2027",
-      "trigger": "Confirmed ≥HK$500k repeatable B2B pipeline triggers ring-fenced commercial SPV incorporation and optional heavy Cat. C / AC-016 expansion."
+      "gate": "Gate 3 · Ring-Fenced Commercial SPV",
+      "window": "2028 – 2029 (conditional H2 2027+)",
+      "trigger": "Ring-Fenced SPV [TBC — Board hurdle]: Unlocks ONLY after repeatable Gate 2 net margin + Board sign-off."
     },
     {
       "gate": "Gate 4 · 2028 SLATMS Scale & Export Desk",
@@ -107,9 +107,11 @@
   ],
   "guardrails": [
     "No Exclusive Lock Before Signed Teaming: Keep open access to POI Corp (#114), Windwalker (#166), Dronesurvey (#49), and RaSpect (#117).",
-    "Logo Quarantine Rule: Keep Innology / Aerovision branding in plain text until signed written permission after 14 Dec.",
+    "Logo Quarantine Rule: Keep Innology / Aerovision branding in plain text until written partner sign-off.",
+    "Staged Reciprocal Sharing: Gate deep CDG templates and warm client introductions behind product screenshots, evaluation access, and written entity/IP clarity.",
+    "Accountable Manager & Corporate PI/PL Check: Mandatory Gate 1 prerequisites before filing any Cat. A2 (<7 kg) organisational CAD AOP.",
     "Day-1 COI Screening Across Clients AND Vendors: Screen independent-checking duties against both asset-owner clients and commercial LAE vendors before contracting.",
     "Defer Heavy AOPs & Hardware Balance Sheet: Hold Cat. A2 trial at <7 kg / HK$0 owned fleet; defer Cat. C (>25–150 kg) and AC-016 fleets to Gate 3 SPV.",
-    "9-Dim Sparky Boundary Honest: Treat Sparky's ~3–5 min / ~1-mo->~1-wk gains as pilot hypotheses requiring live HK Cap. 41 insurer validation [TBC]."
+    "9-Dim Sparky Boundary Honest: Treat Sparky's ~1-mo->~1-wk underwriting speedup and No-Claims Bonus (NCB) telemetry claims as pilot hypotheses requiring live HK Cap. 41 insurer validation [TBC]."
   ]
 }

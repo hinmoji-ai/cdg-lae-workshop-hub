@@ -182,16 +182,232 @@ def render_svg_ladder() -> str:
         <text x="40" y="170" font-size="11" fill="#3D4B59">LIVE Workhorse · Cap. 448G · HK$5M–$10M TPL</text>
 
         <path d="M 296 155 L 324 110" stroke="#0F4C81" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-        <rect x="324" y="74" width="272" height="58" rx="8" fill="#ECF5F4" stroke="#215B58" stroke-width="2"/>
-        <text x="340" y="96" font-size="13" font-weight="700" fill="#215B58">Tier 2 · >25–150 kg Cat. C Heavy-Lift</text>
-        <text x="340" y="116" font-size="11" fill="#3D4B59">L.N. 82 + AC-014 · HK$15M–$20M · 0 CITF Items</text>
+        <rect x="324" y="74" width="272" height="58" rx="8" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <text x="340" y="96" font-size="13" font-weight="700" fill="#1F5C58">Tier 2 · &gt;25–150 kg Cat. C Heavy-Lift</text>
+        <text x="340" y="116" font-size="11" fill="#3D4B59">L.N. 82 + AC-014 · HK$15M–$20M · 0 CITF Items [TBC]</text>
 
         <path d="M 596 102 L 624 56" stroke="#0F4C81" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
         <rect x="624" y="20" width="272" height="58" rx="8" fill="#EEF4FA" stroke="#0F4C81" stroke-width="2"/>
-        <text x="640" y="42" font-size="13" font-weight="700" fill="#0F4C81">Tier 3 · >150 kg UCA (eVTOL / Cargo)</text>
+        <text x="640" y="42" font-size="13" font-weight="700" fill="#0F4C81">Tier 3 · &gt;150 kg UCA (eVTOL / Cargo)</text>
         <text x="640" y="62" font-size="11" fill="#3D4B59">Cap. 448C Sandbox X Only · 2027+ Primary Law</text>
 
         <text x="340" y="170" font-size="11.5" font-weight="600" fill="#0F4C81">Scale Progression: Lower weight tiers deliver fast HK site ROI today; heavier eVTOLs sit in pre-legislative sandboxes.</text>
+      </svg>
+    </div>"""
+
+
+def render_civil_key() -> str:
+    return (
+        '<div class="civil-key">'
+        '<strong>Quick Translation for Civil Leads:</strong> '
+        'CAD Organisational AOP ≈ Buildings Dept RSC company licence · '
+        'CAD Advisory Circulars (AC-002–017) ≈ BD Practice Notes (PNAPs) · '
+        'Wet-Charter ≈ all-in licensed subcontractor · '
+        'Virtual Airline ≈ Design-and-Build Main Contractor.'
+        '</div>'
+    )
+
+
+def render_ceiling_cell(txt: str) -> str:
+    lines = [ln.strip() for ln in str(txt or "").splitlines() if ln.strip()]
+    if len(lines) <= 1:
+        return tbc_badge(txt)
+    items = []
+    for ln in lines:
+        if ":" in ln:
+            head, rest = ln.split(":", 1)
+            items.append(f"<li><strong>{esc(head.strip())}:</strong> {tbc_badge(rest.strip())}</li>")
+        else:
+            items.append(f"<li>{tbc_badge(ln)}</li>")
+    return f'<ul class="citf-lines">{"".join(items)}</ul>'
+
+
+def render_svg_two_engines() -> str:
+    return """
+    <div class="svg-frame" data-svg="two-engines" style="margin-bottom:14px">
+      <svg viewBox="0 0 920 188" role="img" aria-label="Two Different Engines: Shenzhen Supply-Side Policy Scale vs Hong Kong B2B Facilitation">
+        <rect x="0" y="0" width="920" height="188" fill="#FAF9F5"/>
+        <rect x="20" y="14" width="424" height="160" rx="8" fill="#EEF4FA" stroke="#0F4C81" stroke-width="2"/>
+        <text x="38" y="38" font-size="13.5" font-weight="700" fill="#0F4C81">Engine A · Shenzhen Supply-Side Policy Scale</text>
+        <text x="38" y="61" font-size="11.5" fill="#3D4B59">• RMB 100M/yr municipal subsidy pool (深交规〔2025〕10号)</text>
+        <text x="38" y="80" font-size="11.5" fill="#3D4B59">• ~75% open &lt;120 m urban airspace + 1,284 takeoff pads</text>
+        <text x="38" y="99" font-size="11.5" fill="#3D4B59">• ~10,000 5G-A stations · SILAS 2-hr digital flight filing</text>
+        <text x="38" y="118" font-size="11.5" fill="#3D4B59">• Route &amp; sortie awards -&gt; Longhua ~280k sorties (Jan–Sep 2026)</text>
+        <rect x="38" y="134" width="388" height="26" rx="4" fill="#0F4C81"/>
+        <text x="232" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Result: Policy-Accelerated Consumer &amp; Logistics Volume</text>
+
+        <circle cx="460" cy="94" r="14" fill="#FDF5E6" stroke="#C98A2B" stroke-width="1.8"/>
+        <text x="460" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A4C0B">VS</text>
+
+        <rect x="476" y="14" width="424" height="160" rx="8" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <text x="494" y="38" font-size="13.5" font-weight="700" fill="#1F5C58">Engine B · Hong Kong B2B Facilitation Engine</text>
+        <text x="494" y="61" font-size="11.5" fill="#3D4B59">• HK$0 route, sortie, or airworthiness cash grants</text>
+        <text x="494" y="80" font-size="11.5" fill="#3D4B59">• HK$1.4B CITF pool (HK$10M cap) funds hardware/tech ONLY</text>
+        <text x="494" y="99" font-size="11.5" fill="#3D4B59">• Strict BD, FSD, LandsD/DMC, PDPO &amp; CAD site gates</text>
+        <text x="494" y="118" font-size="11.5" fill="#3D4B59">• ≥15 Cap. 41 HK insurers · SUP 30/26 -&gt; 2028 SLATMS</text>
+        <rect x="494" y="134" width="388" height="26" rx="4" fill="#1F5C58"/>
+        <text x="688" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Result: Unsubsidised High-Friction B2B Civil &amp; Risk ROI</text>
+      </svg>
+    </div>"""
+
+
+def render_svg_pricing_bars() -> str:
+    return """
+    <div class="svg-frame" data-svg="pricing-bars" style="margin-bottom:14px">
+      <svg viewBox="0 0 920 198" role="img" aria-label="Stepped Hong Kong Pricing Jump from Dry Hire to AC-005 Crew to Year-1 CITF Dock Outlay">
+        <rect x="0" y="0" width="920" height="198" fill="#FAF9F5"/>
+        <text x="22" y="27" font-size="12.5" font-weight="700" fill="#0F4C81">5×–10× Compliance Jump: Hardware Hire vs. Licensed 3-Crew vs. Year-1 Net CITF Dock Outlay</text>
+
+        <text x="22" y="59" font-size="11.5" font-weight="700" fill="#3D4B59">1. Bare Dry Hardware Hire</text>
+        <rect x="235" y="43" width="52" height="22" rx="4" fill="#C6BEB0"/>
+        <text x="297" y="58" font-size="11" fill="#3D4B59">HK$900–$1,500/day (hardware only — illegal standalone for B2B sites)</text>
+
+        <text x="22" y="93" font-size="11.5" font-weight="700" fill="#7A4C0B">2. AC-005 3-Crew Floor</text>
+        <rect x="235" y="77" width="130" height="22" rx="4" fill="#C98A2B"/>
+        <text x="375" y="92" font-size="11" font-weight="600" fill="#7A4C0B">HK$7.8k–$10.8k/day (5×–10× step: AOP, pilot, VO, HK$39M TPL)</text>
+
+        <text x="22" y="127" font-size="11.5" font-weight="700" fill="#1F5C58">3. CITF PA26-041 Net Yr 1</text>
+        <rect x="235" y="111" width="248" height="22" rx="4" fill="#1F5C58"/>
+        <text x="493" y="126" font-size="11" font-weight="600" fill="#1F5C58">HK$53.6k–$80.4k net Yr 1 (HK$268k gross @70%–80% match)</text>
+
+        <text x="22" y="161" font-size="11.5" font-weight="700" fill="#0F4C81">4. CITF PA26-132 Net Buy</text>
+        <rect x="235" y="145" width="380" height="22" rx="4" fill="#0F4C81"/>
+        <text x="625" y="160" font-size="11" font-weight="600" fill="#0F4C81">HK$110k–$225k net buy (excl. AC-016 pilot)</text>
+
+        <text x="22" y="186" font-size="10.5" font-weight="700" fill="#9E3328">Month-13 CITF Rental Cliff: Rentals cap at 12 cumulative months / HK$1M, leaving Year 2+ of 24–48 mo civil contracts unfunded.</text>
+      </svg>
+    </div>"""
+
+
+def render_svg_dock_silhouettes() -> str:
+    return """
+    <div class="svg-frame" data-svg="dock-silhouettes" style="margin-bottom:14px">
+      <svg viewBox="0 0 920 184" role="img" aria-label="Five Hong Kong Drone Dock Architectural Silhouettes and Statutory Friction">
+        <rect x="0" y="0" width="920" height="184" fill="#FAF9F5"/>
+        <text x="20" y="24" font-size="12" font-weight="700" fill="#0F4C81">5 Automated Dock Architectures · Structural Load, FSD Battery Risk &amp; CapEx Differences</text>
+
+        <rect x="20" y="36" width="166" height="134" rx="7" fill="#FFFFFF" stroke="#DDD7CB" stroke-width="1.5"/>
+        <rect x="74" y="62" width="58" height="32" rx="3" fill="#EEF4FA" stroke="#0F4C81" stroke-width="2"/>
+        <path d="M 74 62 L 103 48 L 132 62" fill="none" stroke="#0F4C81" stroke-width="2"/>
+        <line x1="90" y1="53" x2="116" y2="53" stroke="#C98A2B" stroke-width="2"/>
+        <text x="103" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0F4C81">1. Fixed Charge Box</text>
+        <text x="103" y="134" text-anchor="middle" font-size="10" fill="#3D4B59">~30–60m contact charge</text>
+        <text x="103" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A4C0B">BD slab + FSD + RF</text>
+
+        <rect x="198" y="36" width="166" height="134" rx="7" fill="#FFFFFF" stroke="#DDD7CB" stroke-width="1.5"/>
+        <rect x="250" y="60" width="62" height="34" rx="3" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <path d="M 268 77 H 294 M 288 71 L 295 77 L 288 83" fill="none" stroke="#1F5C58" stroke-width="2"/>
+        <line x1="264" y1="52" x2="298" y2="52" stroke="#C98A2B" stroke-width="2.2"/>
+        <text x="281" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1F5C58">2. Battery-Swap Dock</text>
+        <text x="281" y="134" text-anchor="middle" font-size="10" fill="#3D4B59">25s swap / Dock 4 &amp; V4</text>
+        <text x="281" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9E3328">Spare-cell FSD fire load</text>
+
+        <rect x="376" y="36" width="166" height="134" rx="7" fill="#FFFFFF" stroke="#DDD7CB" stroke-width="1.5"/>
+        <rect x="424" y="64" width="66" height="24" rx="4" fill="#FDF5E6" stroke="#7A4C0B" stroke-width="2"/>
+        <rect x="442" y="54" width="30" height="10" rx="2" fill="#C98A2B"/>
+        <circle cx="439" cy="91" r="6" fill="#3D4B59"/><circle cx="475" cy="91" r="6" fill="#3D4B59"/>
+        <text x="459" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#7A4C0B">3. Mobile Van Dock</text>
+        <text x="459" y="134" text-anchor="middle" font-size="10" fill="#3D4B59">5G link · dynamic shifts</text>
+        <text x="459" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1F5C58">Skips BD anchor / DMC</text>
+
+        <rect x="554" y="36" width="166" height="134" rx="7" fill="#FFFFFF" stroke="#DDD7CB" stroke-width="1.5"/>
+        <rect x="615" y="48" width="44" height="48" rx="3" fill="#EEF4FA" stroke="#0F4C81" stroke-width="2"/>
+        <line x1="615" y1="64" x2="659" y2="64" stroke="#0F4C81" stroke-width="1.5"/>
+        <line x1="615" y1="80" x2="659" y2="80" stroke="#0F4C81" stroke-width="1.5"/>
+        <text x="637" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0F4C81">4. Vertical Hangar</text>
+        <text x="637" y="134" text-anchor="middle" font-size="10" fill="#3D4B59">Multi-bay 一飛多用 pad</text>
+        <text x="637" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9E3328">Heaviest AP/RSE load</text>
+
+        <rect x="732" y="36" width="168" height="134" rx="7" fill="#FFFFFF" stroke="#DDD7CB" stroke-width="1.5"/>
+        <circle cx="816" cy="64" r="14" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <path d="M 816 78 C 816 90 792 90 792 94 H 840" fill="none" stroke="#7A4C0B" stroke-width="2"/>
+        <text x="816" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1F5C58">5. Tethered Tunnel Kit</text>
+        <text x="816" y="134" text-anchor="middle" font-size="10" fill="#3D4B59">Zero GNSS / Elios 3 50m</text>
+        <text x="816" y="152" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3D4B59">No AC-016 pad · portal pilot</text>
+      </svg>
+    </div>"""
+
+
+def render_svg_innology_boundary() -> str:
+    return """
+    <div class="svg-frame" data-svg="innology-boundary" style="margin-bottom:14px">
+      <svg viewBox="0 0 920 202" role="img" aria-label="3-Entity Innology, ATL, and Sparky Corporate and IP Boundary Diagram">
+        <rect x="0" y="0" width="920" height="202" fill="#FAF9F5"/>
+        <text x="22" y="26" font-size="12.5" font-weight="700" fill="#0F4C81">Corporate &amp; IP Separation: 3 Partner Entities vs. Ring-Fenced CDG Governance Gate</text>
+
+        <rect x="22" y="42" width="192" height="100" rx="8" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <text x="36" y="64" font-size="12" font-weight="700" fill="#1F5C58">1. ATL</text>
+        <text x="36" y="83" font-size="10.5" fill="#3D4B59">Batch 1 Pier Ops</text>
+        <text x="36" y="101" font-size="10.5" fill="#3D4B59">GNSS-shielded telemetry</text>
+        <text x="36" y="119" font-size="10.5" fill="#3D4B59">Flightpro / Jadason ties</text>
+
+        <line x1="214" y1="92" x2="242" y2="92" stroke="#1F5C58" stroke-width="2.2"/><polygon points="248,92 238,87 238,97" fill="#1F5C58"/>
+
+        <rect x="248" y="42" width="212" height="100" rx="8" fill="#EEF4FA" stroke="#0F4C81" stroke-width="2"/>
+        <text x="262" y="64" font-size="12" font-weight="700" fill="#0F4C81">2. Innology Multi-Tech</text>
+        <text x="262" y="83" font-size="10.5" fill="#3D4B59">Sandbox X Applicant</text>
+        <text x="262" y="101" font-size="10.5" font-weight="600" fill="#7A4C0B">Teaming [In Motion]</text>
+        <text x="262" y="119" font-size="10.5" fill="#3D4B59">Logos quarantined pending sign</text>
+
+        <line x1="460" y1="92" x2="494" y2="92" stroke="#C98A2B" stroke-width="2" stroke-dasharray="4 3"/>
+
+        <rect x="494" y="42" width="206" height="100" rx="8" fill="#FDF5E6" stroke="#C98A2B" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="506" y="64" font-size="11" font-weight="700" fill="#7A4C0B">3. 3rd Ring-Fenced Entity [TBC]</text>
+        <text x="508" y="83" font-size="10.5" fill="#3D4B59">&quot;Sparky&quot; 9-Dim Risk Engine</text>
+        <text x="508" y="101" font-size="10.5" fill="#3D4B59">AC-013 / SORA 2.5 / IEEE</text>
+        <text x="508" y="119" font-size="10.5" font-weight="600" fill="#7A4C0B">Separate IP &amp; SaaS boundary</text>
+
+        <line x1="714" y1="36" x2="714" y2="148" stroke="#9E3328" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="730" y="42" width="168" height="100" rx="8" fill="#FFFFFF" stroke="#0F4C81" stroke-width="2.5"/>
+        <text x="744" y="64" font-size="12.5" font-weight="700" fill="#0F4C81">CDG HK</text>
+        <text x="744" y="83" font-size="10.5" fill="#3D4B59">Independent Civil Edge</text>
+        <text x="744" y="101" font-size="10.5" fill="#3D4B59">Staged Reciprocal Sharing</text>
+        <text x="744" y="119" font-size="10.5" font-weight="600" fill="#1F5C58">Cat. A2 Trial + Day-1 COI</text>
+
+        <rect x="22" y="156" width="876" height="32" rx="5" fill="#FDF5E6" stroke="#DFB97E"/>
+        <text x="460" y="176" text-anchor="middle" font-size="10.8" font-weight="600" fill="#7A4C0B">Solid Arrow = Operational Telemetry Continuity · Amber/Red Dashed Gate = Written Entity Clarity, 3rd-Entity IP Split &amp; COI Firewall</text>
+      </svg>
+    </div>"""
+
+
+def render_svg_cashflow() -> str:
+    return """
+    <div class="svg-frame" data-svg="cashflow-lanes" style="margin-bottom:14px">
+      <svg viewBox="0 0 920 226" role="img" aria-label="2-Lane Who Pays Whom Cashflow Schematic separating Direct OpEx from CITF Hardware Split">
+        <rect x="0" y="0" width="920" height="226" fill="#FAF9F5"/>
+
+        <rect x="20" y="14" width="880" height="78" rx="8" fill="#ECF5F4" stroke="#1F5C58" stroke-width="2"/>
+        <text x="36" y="34" font-size="12" font-weight="700" fill="#1F5C58">Track 1 · Direct Client OpEx (Fastest Cash · Case B Wet-Charter / Case C Technical Dossier)</text>
+        <rect x="36" y="44" width="210" height="36" rx="5" fill="#FFFFFF" stroke="#1F5C58"/>
+        <text x="141" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#16222E">Contractor / Landlord Client</text>
+        <line x1="246" y1="62" x2="286" y2="62" stroke="#1F5C58" stroke-width="2.2"/><polygon points="292,62 282,57 282,67" fill="#1F5C58"/>
+        <rect x="292" y="44" width="250" height="36" rx="5" fill="#FFFFFF" stroke="#1F5C58"/>
+        <text x="417" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#1F5C58">Direct Dossier Fee / Retainer</text>
+        <line x1="542" y1="62" x2="582" y2="62" stroke="#1F5C58" stroke-width="2.2"/><polygon points="588,62 578,57 578,67" fill="#1F5C58"/>
+        <rect x="588" y="44" width="294" height="36" rx="5" fill="#1F5C58"/>
+        <text x="735" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">CDG Compliance + Wet-Charter AOP</text>
+
+        <rect x="20" y="104" width="880" height="94" rx="8" fill="#FDF5E6" stroke="#C98A2B" stroke-width="2"/>
+        <text x="36" y="124" font-size="12" font-weight="700" fill="#7A4C0B">Track 2 · CITF Hardware Split (70%–80% Grant Match Applies to Hardware / Listed SaaS ONLY)</text>
+        <rect x="36" y="134" width="210" height="52" rx="5" fill="#FFFFFF" stroke="#C98A2B"/>
+        <text x="141" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#16222E">Eligible HK Contractor</text>
+        <text x="141" y="173" text-anchor="middle" font-size="10" fill="#3D4B59">(CIC Levy-Payer · HK$10M cap)</text>
+
+        <line x1="246" y1="147" x2="286" y2="147" stroke="#C98A2B" stroke-width="2"/><polygon points="292,147 282,142 282,152" fill="#C98A2B"/>
+        <rect x="292" y="133" width="250" height="26" rx="4" fill="#FFFFFF" stroke="#C98A2B"/>
+        <text x="417" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7A4C0B">CITF 70%–80% Hardware ONLY</text>
+        <line x1="542" y1="147" x2="582" y2="147" stroke="#C98A2B" stroke-width="2"/><polygon points="588,147 578,142 578,152" fill="#C98A2B"/>
+        <rect x="588" y="133" width="294" height="26" rx="4" fill="#7A4C0B"/>
+        <text x="735" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">PA26-041 / 132 / 159 / 085 Hardware</text>
+
+        <line x1="246" y1="175" x2="286" y2="175" stroke="#0F4C81" stroke-width="2"/><polygon points="292,175 282,170 282,180" fill="#0F4C81"/>
+        <rect x="292" y="162" width="250" height="26" rx="4" fill="#EEF4FA" stroke="#0F4C81"/>
+        <text x="417" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F4C81">Separate Direct OpEx Invoice</text>
+        <line x1="542" y1="175" x2="582" y2="175" stroke="#0F4C81" stroke-width="2"/><polygon points="588,175 578,170 578,180" fill="#0F4C81"/>
+        <rect x="588" y="162" width="294" height="26" rx="4" fill="#0F4C81"/>
+        <text x="735" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">CDG Engineering + Wet-Charter AOP</text>
+
+        <text x="24" y="216" font-size="10.5" font-weight="700" fill="#9E3328">Exclusion Rule: CITF excludes ongoing pilot wages &amp; ops; 12-mo / HK$1M rental cap triggers Month-13 Rental Cliff on 24–48 mo sites.</text>
       </svg>
     </div>"""
 
@@ -329,6 +545,7 @@ def render_checklist_block(cases: dict, prefix: str, tips: dict, used_tips: set[
     sum_id_attr = ' id="live-summary-wrap"' if prefix == "exp" else ""
     p2_id_attr = ' id="sum-p2"' if prefix == "exp" else ""
     n1_id = ' id="note-1"' if prefix == "exp" else ""
+    oc_id = ' id="owners-cap"' if prefix == "exp" else ""
     wa_id = ' id="warm-accounts"' if prefix == "exp" else ""
     mr_id = ' id="mine-rooms"' if prefix == "exp" else ""
     me_id = ' id="mine-oppe"' if prefix == "exp" else ""
@@ -347,6 +564,8 @@ def render_checklist_block(cases: dict, prefix: str, tips: dict, used_tips: set[
           <div class="dec-btns">{picks_html}</div>
           <label class="muted-note" for="{prefix}-n1">Decision &amp; COI Guardrail Notes</label>
           <textarea{n1_id} class="note-box" data-field="note-1" placeholder="Record room sign-off conditions, COI checks, or budget tweaks…"></textarea>
+          <label class="muted-note" style="display:block;margin-top:8px">Weekly Senior Engineering Cap ([TBC] hrs/wk) &amp; Named Action Owners</label>
+          <input{oc_id} type="text" class="search-inp" style="width:100%" data-field="owners-cap" placeholder="e.g. Max [TBC] hrs/wk · Owners: Innology logs / Cat. A2 AOP / AOP shortlist…">
         </div>
         <div class="card">
           <h4>Warm Accounts &amp; Opportunity E Nominations (6–8 Q1 Cap)</h4>
@@ -416,6 +635,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
       </div>
       <div class="card">
         <div class="card-h"><h3>Hong Kong 3-Tier LAE Aircraft &amp; Regulatory Ladder</h3><span class="tag tone-navy">Cap. 448G &amp; Cap. 448C</span></div>
+        {render_civil_key()}
         {render_svg_ladder()}
         <div class="grid-3" style="margin-top:12px">{ladder_cards}</div>
       </div>
@@ -486,16 +706,20 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
     ch1_html = f"""
     <section id="ch1" class="chapter-sec" data-chapter="1">
       {chapter_banner(chs[1])}
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-h"><h3>Shenzhen Policy Acceleration vs. HK B2B Scale</h3><span class="tag tone-navy">{esc(sz['framing'])}</span></div>
-          <p class="muted-note">{esc(sz['source_title'])} {ext_link(sz['source_url'], '↗ SZ Gazette')} {ext_link(sz['longhua_url'], '↗ Longhua')}</p>
-          <p><strong>Pool:</strong> {r(sz['sz_pool'])}</p>
-          <ul class="clean">{sz_rows}</ul>
-        </div>
-        <div class="card tone-tint">
-          <div class="card-h"><h3>Hong Kong Structural Market Levers (Zero Route Subsidies)</h3><span class="tag tone-teal">B2B ROI Driven</span></div>
-          <ul class="clean">{hk_rows}</ul>
+      <div class="card">
+        <div class="card-h"><h3>Two Different Engines · Shenzhen Supply Scale vs. Hong Kong B2B Facilitation</h3><span class="tag tone-navy">{esc(sz['framing'])}</span></div>
+        {render_svg_two_engines()}
+        <div class="grid-2" style="margin-bottom:0">
+          <div class="card">
+            <div class="card-h"><h4>Shenzhen Policy Acceleration</h4><span>{ext_link(sz['source_url'], '↗ SZ Gazette')} {ext_link(sz['longhua_url'], '↗ Longhua')}</span></div>
+            <p class="muted-note">{esc(sz['source_title'])}</p>
+            <p><strong>Pool:</strong> {r(sz['sz_pool'])}</p>
+            <ul class="clean">{sz_rows}</ul>
+          </div>
+          <div class="card tone-tint">
+            <div class="card-h"><h4>Hong Kong Structural Market Levers (Zero Route Subsidies)</h4><span class="tag tone-teal">B2B ROI Driven</span></div>
+            <ul class="clean">{hk_rows}</ul>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -632,17 +856,18 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
         for p in docks["pricing_tiers"]
     )
     dock_cards = "".join(
-        f'<div class="card"><div class="card-h"><h4>{esc(d["name"])}</h4></div><p>{r(d["spec"])}</p><p><strong>Operational Advantage:</strong> {r(d["pros"])}</p><p><strong>HK Ground Friction:</strong> {r(d["hk_friction"])}</p></div>'
+        f'<div class="card"><div class="card-h"><h4>{esc(d["name"])}</h4>{ext_link(d.get("spec_url", ""), d.get("spec_url_label", "↗ Source"))}</div>'
+        f'<p>{r(d["spec"])}</p><p><strong>Operational Advantage:</strong> {r(d["pros"])}</p><p><strong>HK Ground Friction:</strong> {r(d["hk_friction"])}</p></div>'
         for d in docks["dock_types"]
     )
     citf_r = docks["citf_rules"]
     clusters = ["A · Docks & Fleet", "B · Confined-Space", "C · Defect AI & GIS", "D · Survey Kits", "E · Unlisted Gaps"]
-    citf_pills = ['<button type="button" class="f-pill is-active" data-citf-cl="all">All 14 Entries</button>'] + [
+    citf_pills = [f'<button type="button" class="f-pill is-active" data-citf-cl="all">All {len(docks["citf_register"])} Entries</button>'] + [
         f'<button type="button" class="f-pill" data-citf-cl="{esc(cl)}">{esc(cl)}</button>' for cl in clusters
     ]
     citf_rows = "".join(
         f'<tr data-cluster="{esc(c["cluster"])}"><td><span class="tag">{esc(c["cluster"])}</span></td><td><strong>{esc(c["code"])}</strong></td>'
-        f'<td>{r(c["product"])}</td><td>{tbc_badge(c["ceiling"])}</td>'
+        f'<td>{r(c["product"])}</td><td>{render_ceiling_cell(c["ceiling"])}</td>'
         f'<td><span class="tag tone-{"teal" if c["status"] == "Verified PDF" else ("red" if "Gap" in c["status"] else "amber")}">{esc(c["status"])}</span> {ext_link(c["drive_url"], "↗ Sheet")}</td></tr>'
         for c in docks["citf_register"]
     )
@@ -663,14 +888,16 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
       </div>
       <div class="card">
         <div class="card-h"><h3>Hong Kong LAE Market Pricing Ladder (HK$ Verified Tiers)</h3><span class="tag tone-navy">Dry Hire to CE 18/2026</span></div>
+        {render_svg_pricing_bars()}
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Market Tier</th><th>Observed Provider / Source</th><th>Published Rate / Price Ceiling</th><th>Objective Unit Economics &amp; Boundaries</th></tr></thead><tbody>{price_rows}</tbody></table></div>
       </div>
       <div class="card">
         <div class="card-h"><h3>5 Objective Drone Dock Topologies Operating in Hong Kong</h3><span class="tag tone-teal">Hardware &amp; Power Mechanics</span></div>
+        {render_svg_dock_silhouettes()}
         <div class="grid-3">{dock_cards}</div>
       </div>
       <div class="card">
-        <div class="card-h"><h3>Explorer C · HK CITF (May/Sept 2026) Rules &amp; Pre-Approved Drone/Dock Register</h3><span class="tag tone-amber">PA26-041/132/085/159 Verified</span></div>
+        <div class="card-h"><h3>Explorer C · HK CITF (May/Sept 2026) Rules &amp; Pre-Approved Drone/Dock Register</h3><span class="tag tone-amber">PA26-041/132/085/159 + PA20-087/26-105/25-006</span></div>
         <div class="grid-2" style="margin-bottom:14px">
           <div class="card tone-amber-tint">
             <h4>2026 Official Funding Caps &amp; Matching</h4>
@@ -767,6 +994,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
       </div>
       <div class="card">
         <div class="card-h"><h3>Explorer D · Dedicated CDG × Innology / ATL / Sparky Collaboration &amp; Lean Cat. A2 Plan</h3><span class="tag tone-teal">Logo Quarantined Pending Sign-Off</span></div>
+        {render_svg_innology_boundary()}
         <div class="grid-3">{ent_cards}</div>
         <h4 style="margin-top:12px">4 HK Construction Gaps CDG Bridges Jointly with Innology / Sparky</h4>
         <div class="grid-2">{v1_cards}</div>
@@ -776,7 +1004,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
         <div class="grid-3">{mod_cards}</div>
         <div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Phase Gate</th><th>Target Window</th><th>Hard Exit / Progression Trigger</th></tr></thead><tbody>{gate_rows}</tbody></table></div>
         <div class="card tone-red-tint" style="margin-top:12px;margin-bottom:0">
-          <h4>5 Non-Negotiable Partnership &amp; COI Guardrails</h4>
+          <h4>{len(inno['guardrails'])} Non-Negotiable Partnership &amp; COI Guardrails</h4>
           <ul class="clean">{guard_list}</ul>
         </div>
       </div>
@@ -802,7 +1030,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
         <p class="card tone-amber-tint" style="margin-top:10px"><strong>Workshop Vignette:</strong> {r(csA['vignette'])}</p>
         <button type="button" id="optA-details-toggle" class="blowup-btn" aria-expanded="false" aria-controls="optA-details-body">[+] View 4 Open CDG Dock Models, 5-Point Nanjing HQ DD &amp; Commercial Questions</button>
         <div id="optA-details-body" class="blowup-body" hidden style="margin-top:12px">
-          <h4>4 Open CDG Dock Deployment Models (Option-Neutral)</h4>
+          <h4>4 Open CDG Dock Business Models (Option-Neutral)</h4>
           <div class="grid-2" style="margin-bottom:12px">{optA_docks_html}</div>
           <div class="card tone-red-tint" style="margin-bottom:12px">
             <h4>5-Point Nanjing HQ (華設低空科技集團) Technical Due Diligence Gate</h4>
@@ -825,6 +1053,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
         {render_hero_stage(csB['hero_stem'], csB['hero_alt'], csB['caption'], csB['badges'])}
         <h4>{esc(csB['mechanics_title'])}</h4>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Operating Mode</th><th>Commercial &amp; Statutory Execution</th><th>Rollout Gate</th></tr></thead><tbody>{optB_modes}</tbody></table></div>
+        <div class="card tone-tint"><p>{r(csB['bridge_note'])}</p></div>
         <p class="card tone-amber-tint"><strong>Workshop Vignette:</strong> {r(csB['vignette'])}</p>
         <button type="button" id="optB-details-toggle" class="blowup-btn" aria-expanded="false" aria-controls="optB-details-body">[+] View Non-CSCEC Wet-Charter Bench &amp; 4 Commercial Questions</button>
         <div id="optB-details-body" class="blowup-body" hidden style="margin-top:12px">
@@ -911,6 +1140,7 @@ def render_explore_view(data: dict, used_tips: set[str]) -> str:
 
       <div class="card">
         <div class="card-h"><h3>Who Pays Whom Cashflow, 3 Spend Gates &amp; Pre-SPV Ground-Advisory Fallback</h3><span class="tag tone-navy">Commercial Hygiene</span></div>
+        {render_svg_cashflow()}
         <div class="grid-2">{cf_cards}</div>
         <div class="grid-3">{sg_cards}</div>
         <div class="card tone-red-tint" style="margin-bottom:0">
@@ -996,13 +1226,27 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
         </article>"""
 
     # Core 16 Beats (Ch 0: 01-02; Ch 1: 03-04; Ch 2: 05-06; Ch 3: 07-08; Ch 4: 09-11; Ch 5: 12-16)
+    roadmap_cards = "".join(
+        f'<div class="card tone-{"tint" if int(c["num"]) <= 3 else "teal-tint"}">'
+        f'<div class="card-h"><h4>{esc(c["num"])} · {esc(c["nav"])}</h4><span class="tag tone-navy">{"Objective Facts" if int(c["num"]) <= 3 else "CDG Strategy"}</span></div>'
+        f'<p style="font-size:12px">{esc(c["question"])}</p></div>'
+        for c in meta["chapters"] if c["num"] != "00"
+    )
+    framing_qs = (
+        '<div class="card tone-amber-tint" style="margin-top:10px">'
+        '<h4>Three Core Workshop Questions for Today&rsquo;s 60-Minute Room</h4>'
+        '<ul class="clean">'
+        '<li><strong>1. Market &amp; Law Truth:</strong> What is actually proven in HK today vs. noise — and why can&rsquo;t a drone dock just plug into a rooftop?</li>'
+        '<li><strong>2. Defensible Wedge:</strong> Where does an HK civil/built-environment consultancy beat telcos, OEMs, and Tier-1 contractors?</li>'
+        '<li><strong>3. Asset-Light Governance:</strong> How do we run Gate 1 (HK$0 CapEx, 6–8 calls) with full COI separation before any capital commitment?</li>'
+        '</ul></div>'
+    )
     c01 = beat(
         "C01", "core", 0,
         meta["doc_title"],
-        "Framing Guardrail · Ch 01–03 Objective Market Facts vs. Ch 04–05 CDG Strategic Calls",
-        f'<div class="grid-3">'
-        + "".join(f'<div class="card tone-teal-tint"><h4>{esc(d["title"])}</h4><p>{r(d["detail"])}</p></div>' for d in cases["decisions_3"])
-        + '</div><p class="muted-note" style="margin-top:10px">Press <strong>→</strong> to advance, <strong>D</strong> for Deep-Dive detours, or <strong>Esc</strong> to return to Explore View.</p>'
+        "20/40 Workshop Roadmap · Ch 01–03 Objective Market Baseline vs. Ch 04–05 CDG Strategic Calls",
+        f'<div class="grid-5">{roadmap_cards}</div>{framing_qs}'
+        '<p class="muted-note" style="margin-top:10px">Press <strong>→</strong> to advance, <strong>D</strong> for Deep-Dive detours, or <strong>Esc</strong> to return to Explore View.</p>'
     )
     c02 = beat(
         "C02", "core", 0,
@@ -1010,13 +1254,14 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
         "169 Verified AOPs · 55%+ Crowded UTM Sandbox X · HK$22.1M Study · HK$0 CapEx Gate 1",
         '<div class="kpi-grid">'
         + "".join(f'<div class="kpi-card tone-{k["tone"]}"><div class="kpi-val">{esc(k["val"])}</div><div class="kpi-lbl">{r(k["lbl"])}</div></div>' for k in meta["hero_kpis"])
-        + '</div>' + render_svg_ladder()
+        + '</div>' + render_civil_key() + render_svg_ladder()
     )
     c03 = beat(
         "C03", "core", 1,
         "HK Non-Subsidised B2B ROI vs. Shenzhen Policy Scale",
         "Shenzhen RMB 100M/yr & Longhua ~280k sorties (acceleration -> network scale) vs. HK zero route subsidy",
-        '<div class="grid-2"><div class="card"><h4>Shenzhen Policy Incentives (深交规〔2025〕10号)</h4><ul class="clean">'
+        render_svg_two_engines()
+        + '<div class="grid-2"><div class="card"><h4>Shenzhen Policy Incentives (深交规〔2025〕10号)</h4><ul class="clean">'
         + "".join(f'<li><strong>{esc(x["article"])}:</strong> {r(x["grant"])}</li>' for x in meta["shenzhen_vs_hk"]["sz_incentives"][:4])
         + '</ul></div><div class="card tone-tint"><h4>Hong Kong Structural Levers</h4><ul class="clean">'
         + "".join(f'<li><strong>{esc(x["lever"])}:</strong> {r(x["detail"])}</li>' for x in meta["shenzhen_vs_hk"]["hk_levers"])
@@ -1025,7 +1270,7 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     c04 = beat(
         "C04", "core", 1,
         "Direct 5+1 HK Value Chain & 169 CAD AOP Landscape",
-        "Why telecos & hardware OEMs pack Layers 1–3 while Layer 4 Ground Clearance & Layer 5 Civil Deliverables sit wide open",
+        "Why telcos & hardware OEMs pack Layers 1–3 while Layer 4 Ground Clearance & Layer 5 Civil Deliverables sit wide open",
         '<div class="grid-3">'
         + "".join(f'<div class="card"><div class="card-h"><h4>{esc(l["num"])}. {esc(l["name"])}</h4><span class="tag tone-{l["tone"]}">{esc(l["heat"])}</span></div><p>{r(l["objective_takeaway"])}</p></div>' for l in eco["direct_5plus1"])
         + '</div>',
@@ -1063,15 +1308,17 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
         "C07", "core", 3,
         "Objective HK Market Pricing Ladder (Dry-Hire to Verified CITF PDFs)",
         "From HK$900–$1,500 bare hire & HK$7.8k–$10.8k AC-005 floors to PA26-041/132/085/159 & CE 18/2026 HK$22.1M",
-        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tier</th><th>Provider</th><th>Verified Rate / Ceiling</th></tr></thead><tbody>'
+        render_svg_pricing_bars()
+        + '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tier</th><th>Provider</th><th>Verified Rate / Ceiling</th></tr></thead><tbody>'
         + "".join(f'<tr><td><strong>{esc(p["tier"])}</strong></td><td>{r(p["provider"])}</td><td>{tbc_badge(p["pricing"])}</td></tr>' for p in docks["pricing_tiers"])
         + '</tbody></table></div>'
     )
     c08 = beat(
         "C08", "core", 3,
         "5 Dock Topologies & Nov 2026 CITF Rules (Plus 3 Register Gaps)",
-        "HK$10M cap (70%–80% purchase; 12-mo/HK$1M rent; excludes ops) leaves 0 DJI Dock 3/4, 0 Cat. C & 0 flight-risk software",
-        '<div class="grid-3">'
+        "HK$10M cap (70%–80% purchase; Month-13 rental cliff; excludes ops) leaves 0 DJI Dock 3/4, 0 Cat. C & 0 flight-risk software",
+        render_svg_dock_silhouettes()
+        + '<div class="grid-3">'
         + "".join(f'<div class="card tone-red-tint"><h4>{esc(g["title"])}</h4><p>{r(g["detail"])}</p></div>' for g in docks["citf_gaps"])
         + '</div>',
         deep_link="D5"
@@ -1100,8 +1347,9 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     c11 = beat(
         "C11", "core", 4,
         "Dedicated CDG × Innology / ATL / Sparky Plan + Q1–Q2 2027 Lean Cat. A2 AOP",
-        "3-entity structure + HK$0 CAD fee Cat. A2 (<7 kg) AC-002/005/006 listing trial; heavy Cat. C & AC-016 deferred to SPV",
-        '<div class="grid-3">'
+        "3-entity IP boundary + HK$0 CAD fee Cat. A2 (<7 kg) AC-002/005/006 listing trial; heavy Cat. C & AC-016 deferred to SPV",
+        render_svg_innology_boundary()
+        + '<div class="grid-3">'
         + "".join(f'<div class="card tone-tint"><h4>{esc(p["num"])} · {esc(p["title"])}</h4><p><strong>{esc(p["horizon"])}</strong></p><p>{r(p["summary"])}</p></div>' for p in inno["pillars"])
         + '</div>',
         deep_link="D6", cls="is-cdg"
@@ -1112,7 +1360,7 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
         "Smart-Site Engineering + Human-in-the-Loop ROI Check + 4 Open CDG Dock Models & 5-Pt HQ DD",
         render_present_media(cs["A"]["hero_stem"], cs["A"]["hero_alt"], cs["A"]["badges"])
         + '<div class="grid-2"><div class="card"><h4>3-Leg Role Split &amp; Crew Check</h4><p>' + r(cs["A"]["detail"]) + '</p></div>'
-        + '<div class="card tone-teal-tint"><h4>4 Open Dock Models + 5-Pt HQ DD Gate</h4><ul class="clean">'
+        + '<div class="card tone-teal-tint"><h4>4 Open CDG Dock Business Models + 5-Pt HQ DD</h4><ul class="clean">'
         + "".join(f'<li><strong>{esc(d["name"])}</strong></li>' for d in cs["A"]["open_dock_models"])
         + '</ul></div></div>',
         cls="is-cdg"
@@ -1120,10 +1368,11 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     c13 = beat(
         "C13", "core", 5,
         "Case Study B (Virtual Airline) & Case Study C (Technical-Dossier Clearance)",
-        "Mode 1 No-Go (Day-1 Own Fleet) · Mode 2 Non-CSCEC Wet-Charter Default | Case C Technical-Dossier Legal Fee Boundary",
+        "Mode 1 No-Go (Day-1 Own Fleet) · Mode 2 Wet-Charter + Permit Desk | Case C Technical Dossier Only (Excl. BD/FSD Rounds & Legal)",
         '<div class="grid-2"><div class="card">'
         + render_present_media(cs["B"]["hero_stem"], cs["B"]["hero_alt"], cs["B"]["badges"])
-        + '<h4>Case B · Mode 1 No-Go &amp; Mode 2 Wet-Charter Default</h4><p>' + r(cs["B"]["modes"][0]["how"] + " " + cs["B"]["modes"][1]["how"]) + '</p></div>'
+        + '<h4>Case B · Mode 1 No-Go &amp; Mode 2 Wet-Charter Default</h4><p>' + r(cs["B"]["modes"][0]["how"] + " " + cs["B"]["modes"][1]["how"]) + '</p>'
+        + '<p class="muted-note"><strong>Bridge:</strong> ' + r(cs["B"]["bridge_note"]) + '</p></div>'
         + '<div class="card">'
         + render_present_media(cs["C"]["hero_stem"], cs["C"]["hero_alt"], cs["C"]["badges"])
         + '<h4>Case C · 5-Step Clearance &amp; Fee Boundary</h4><p>' + r(cs["C"]["detail"]) + '</p></div></div>',
@@ -1132,10 +1381,9 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     c14 = beat(
         "C14", "core", 5,
         "Who Pays Whom Cashflow, 3 Spend Gates & Pre-SPV Fallback",
-        "Track 1 Client OpEx vs Track 2 CITF 70%–80% Hardware Split | HK$0 Gate 1 -> Gate 3 SPV",
-        '<div class="grid-2">'
-        + "".join(f'<div class="card tone-tint"><h4>{esc(t["track"])}</h4><p>{r(t["flow"])}</p></div>' for t in cases["cashflow_tracks"])
-        + '</div><div class="card tone-red-tint"><h4>' + esc(cases["pre_spv_gate"]["title"]) + '</h4><ul class="clean">'
+        "Track 1 Direct Client OpEx vs Track 2 CITF 70%–80% Hardware Split | Typhoon SLA + HK Data Residency + Ground Fallback",
+        render_svg_cashflow()
+        + '<div class="card tone-red-tint"><h4>' + esc(cases["pre_spv_gate"]["title"]) + '</h4><ul class="clean">'
         + "".join(f'<li>{r(x)}</li>' for x in cases["pre_spv_gate"]["rules"]) + '</ul></div>',
         cls="is-cdg"
     )
@@ -1153,7 +1401,7 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     c16 = beat(
         "C16", "core", 5,
         "Three Decisions for Today's Room (Live Workshop Board)",
-        "Synced interactively with Explore Mode & Printable Decision Sheet",
+        "Synced interactively with Explore Mode & Printable Decision Sheet (Incl. Weekly Senior Hour Cap & Action Owners)",
         render_checklist_block(cases, "pres", tips, used_tips),
         cls="is-cdg"
     )
@@ -1161,17 +1409,26 @@ def render_present_view(data: dict, used_tips: set[str]) -> str:
     # Deep-Dive Rail D1–D8 (for live on-demand Q&A + Full 24 Print mode)
     d1 = beat("D1", "deep", 1, "Deep-Dive D1 · Full 38 Sandbox X Composition & 15 UTM Breakdown", "Why 21/38 (55%+) Sandbox X slots concentrate in Telco/GIS UTMs",
               '<div class="grid-2">' + "".join(f'<div class="card"><h4>{esc(g["group"])}</h4><ul class="clean">{"".join("<li>"+r(it)+"</li>" for it in g["items"])}</ul></div>' for g in eco["sandbox_x"]["utm_grouped"]) + '</div>', cls="is-deep")
-    d2 = beat("D2", "deep", 1, "Deep-Dive D2 · Key Verified CAD AOP Holders & SUP 30/26 Corridors", "30 Nov 2026 PDF (169 holders; names only—always inspect physical cert)",
-              '<div class="grid-3">' + "".join(f'<div class="card"><h4>{esc(c["cluster"])}</h4><p>{r(c["sites"])}</p></div>' for c in eco["sup30_corridors"]) + '</div>', cls="is-deep")
-    d3 = beat("D3", "deep", 2, "Deep-Dive D3 · Complete 11 Mirrored CAD & AIS Reference Library", "Folder 03 CAD_PDFs archived for offline citation",
-              '<div class="grid-3">' + "".join(f'<div class="card"><h4>{esc(c["ref"])}</h4><p>{r(c["scope"])}</p></div>' for c in reg["cad_library"][:9]) + '</div>', cls="is-deep")
+    aop_groups_d2 = (
+        '<div class="grid-2" style="margin-bottom:10px">'
+        '<div class="card tone-teal-tint"><h4>1 · Open Commercial Wet-Charter Bench</h4><p>' + r("POI Corp (#114), Windwalker (#166), Dronesurvey Asia (#49), Flightpro (#58), Jadason (#88), LAE Drone (#96).") + '</p></div>'
+        '<div class="card tone-tint"><h4>2 · Listed Consultancies (Split Strategy)</h4><p>' + r("Listed: AECOM (#4), Binnies (#13), Wings (#167) vs. Arup / WSP / Mott unlisted on 30 Nov PDF.") + '</p></div>'
+        '<div class="card tone-red-tint"><h4>3 · Captive &amp; Competitor Exclusions</h4><p>' + r("Direct rival / non-open captive: CSCEC (#29–31 / Transcendence), Gammon (#67), Build King (#21 / #19–21).") + '</p></div>'
+        '<div class="card"><h4>4 · Public Bodies &amp; Utilities (Self-Ops)</h4><p>' + r("Internal / institutional AOP holders: HKPC (#81 UOM Centre), CLP Power (#34), Towngas (#138) — never open wet-charter.") + '</p></div>'
+        '</div>'
+    )
+    d2 = beat("D2", "deep", 1, "Deep-Dive D2 · Key Verified CAD AOP Holders & SUP 30/26 Corridors", "30 Nov 2026 PDF (169 holders in 4 groups — sight-check physical cert) + Daily 07:00–19:00 HKT BVLOS Corridors",
+              aop_groups_d2 + '<div class="grid-3">' + "".join(f'<div class="card"><h4>{esc(c["cluster"])}</h4><p>{r(c["sites"])}</p></div>' for c in eco["sup30_corridors"]) + '</div>', cls="is-deep")
+    d3 = beat("D3", "deep", 2, "Deep-Dive D3 · Complete 11 Mirrored CAD & AIS Reference Library", "Folder 03 CAD_PDFs archived offline (AOP List, AC-002 to AC-017, CAD SRD & AIS SUP 30/26)",
+              '<div class="grid-3 pres-compact-grid">' + "".join(f'<div class="card"><h4>{esc(c["ref"])}</h4><p>{r(c["scope"])}</p></div>' for c in reg["cad_library"]) + '</div>', cls="is-deep")
     d4 = beat("D4", "deep", 2, "Deep-Dive D4 · 2027–2029 Trajectory & 3 UTM Stress Scenarios", "Scenario A (1–2 Master UTMs) | Scenario B (Federated LCQ19) | Scenario C (Delayed LCQ21)",
               '<div class="grid-3">' + "".join(f'<div class="card"><h4>{esc(s["name"])}</h4><p>{r(s["impact"])}</p></div>' for s in reg["utm_scenarios"]) + '</div>', cls="is-deep")
-    d5 = beat("D5", "deep", 3, "Deep-Dive D5 · CITF Verified PDF Register (PA26-041 / 132 / 085 / 159)", "Exact verified package ceilings extracted cleanly from official CIC PDFs",
+    verified_citf = [c for c in docks["citf_register"] if c["status"] == "Verified PDF"]
+    d5 = beat("D5", "deep", 3, f"Deep-Dive D5 · CITF Verified PDF Register ({len(verified_citf)} Verified Sheets)", "Exact verified package ceilings extracted cleanly from official CIC PDFs (scannable tiers)",
               '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>Product</th><th>Verified Ceiling</th></tr></thead><tbody>'
-              + "".join(f'<tr><td><strong>{esc(c["code"])}</strong></td><td>{r(c["product"])}</td><td>{tbc_badge(c["ceiling"])}</td></tr>' for c in docks["citf_register"][:7])
+              + "".join(f'<tr><td><strong>{esc(c["code"])}</strong></td><td>{r(c["product"])}</td><td>{render_ceiling_cell(c["ceiling"])}</td></tr>' for c in verified_citf)
               + '</tbody></table></div>', cls="is-deep")
-    d6 = beat("D6", "deep", 4, "Deep-Dive D6 · Innology 3 Entities, Gates 0–4 & 5 Guardrails", "ATL · Innology Multi-Tech (Teaming TBC) · Sparky 3rd Entity [TBC]",
+    d6 = beat("D6", "deep", 4, f"Deep-Dive D6 · Innology 3 Entities, Gates 0–4 & {len(inno['guardrails'])} Guardrails", "ATL · Innology Multi-Tech (Teaming TBC) · Sparky 3rd Entity [TBC]",
               '<div class="grid-3">' + "".join(f'<div class="card"><h4>{esc(e["name"])}</h4><p>{r(e["details"])}</p></div>' for e in inno["entities"]) + '</div>', cls="is-deep")
     d7 = beat("D7", "deep", 5, "Deep-Dive D7 · Case Study D Export Compliance Bridge & Opportunity E", "Year 2–3 ASEAN/Gulf wrap + Open Room Slot",
               render_present_media(cs["D"]["hero_stem"], cs["D"]["hero_alt"], cs["D"]["badges"])

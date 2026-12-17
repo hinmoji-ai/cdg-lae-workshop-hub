@@ -550,7 +550,7 @@
     qsa("[data-pick]").forEach((btn) => {
       btn.classList.toggle("is-picked", roomState.picks.includes(btn.getAttribute("data-pick")));
     });
-    ["note-1", "warm-accounts", "mine-rooms", "mine-oppe"].forEach((fid) => {
+    ["note-1", "owners-cap", "warm-accounts", "mine-rooms", "mine-oppe"].forEach((fid) => {
       const val = roomState.notes[fid] || "";
       qsa('[data-field="' + fid + '"]').forEach((inp) => {
         if (inp.value !== val) inp.value = val;
@@ -600,12 +600,13 @@
       const lines = [
         "CDG Hong Kong LAE Strategic Workshop — Room Decisions Summary (16 Dec 2026)",
         "========================================================================",
-        "Decision 1 (Gate 1 Mandate & HK$0 CapEx): " + (roomState.decisions["1"] || "Pending"),
+        "Decision 1 (Gate 1 Mandate, Spend Cap & Senior Hour Cap): " + (roomState.decisions["1"] || "Pending"),
         "Decision 2 (Innology Teaming & Lean Cat. A2 AOP): " + (roomState.decisions["2"] || "Pending"),
-        "Decision 3 (Lead Angles & HQ DD Priority): " + (roomState.decisions["3"] || "Pending"),
+        "Decision 3 (Lead Angles, HQ DD & Action Owners): " + (roomState.decisions["3"] || "Pending"),
         "Selected Case Study Focus: " + (roomState.picks.map((c) => names[c] || c).join(", ") || "None selected"),
         "",
         "Room Notes (Mandate & Guardrails): " + (roomState.notes["note-1"] || "-"),
+        "Weekly Senior Cap & Named Action Owners: " + (roomState.notes["owners-cap"] || "-"),
         "Target Warm Accounts (Q1 6-8 Cap): " + (roomState.notes["warm-accounts"] || "-"),
         "Priority Engineering / Industry Rooms: " + (roomState.notes["mine-rooms"] || "-"),
         "Opportunity E Nominations: " + (roomState.notes["mine-oppe"] || "-"),

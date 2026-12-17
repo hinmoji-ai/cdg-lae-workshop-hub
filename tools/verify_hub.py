@@ -64,6 +64,15 @@ LEAK_PATTERNS = [
     r"Railway ISR",
     r"\bAAHK\b",
     r"edev20260707cb2-927-4-e\.pdf",
+    r"Phantom 4 RTK",
+    r"Cap\. C\b",
+    r"after 14 Dec",
+    r"~3–5 min",
+    r"HK\$30k–\$80k",
+    r"HK\$25k–\$45k",
+    r"HK\$35k–\$75k",
+    r"≥\s*HK\$500k",
+    r"HK\$500k\s+gross",
 ]
 
 
@@ -191,7 +200,7 @@ def main() -> int:
         assert "5-Point Nanjing HQ" not in ch3.inner_text(), "CDG HQ DD leaked into objective Ch 03"
         page.screenshot(path=str(ARTIFACTS / "shot_v2_docks_1440.png"))
         page.locator('[data-citf-cl="C · Defect AI & GIS"]').click()
-        assert page.locator("#citf-tbody tr:not(.is-filtered-out)").count() == 4
+        assert page.locator("#citf-tbody tr:not(.is-filtered-out)").count() == 5
         page.locator('[data-citf-cl="all"]').click()
         assert "PA26-085" in ch3.inner_text() and "HK$280k" in ch3.inner_text()
 

@@ -41,7 +41,7 @@
       "tier": "7. Cat. C (>25–150 kg) & Managed DaaS",
       "provider": "Heavy-lift cargo / multi-site managed operators",
       "pricing": "Mission / SLA quote [TBC]",
-      "economics": "Requires HK$15M–$20M bodily-injury insurance (AC-014) and zero pre-approved Cat. C models on Nov 2026 CITF register."
+      "economics": "Requires HK$15M–$20M bodily-injury insurance (AC-014) and zero pre-approved Cat. C models on Nov 2026 CITF register [TBC]."
     }
   ],
   "dock_types": [
@@ -55,9 +55,11 @@
     {
       "id": "DT2",
       "name": "2. Rapid Battery-Swapping Dock",
-      "spec": "Robotic dock swapping depleted packs in ~25–45 sec turnaround (e.g., PA26-132 GeoDock Pro V4 Swap HK$700k buy / HK$100k/mo rent).",
-      "pros": "Near-continuous dispatch with minimal turnaround blind spots for emergency slope or coastal response.",
-      "hk_friction": "Higher CapEx (+HK$200k purchase step) and concentrated spare-battery fire load scrutiny under FSD guidelines."
+      "spec": "Robotic dock swapping depleted packs for near-continuous dispatch: PA26-132 GeoDock Pro V4 Swap (HK$700k buy / HK$100k/mo rent); DJI Dock 4 + Matrice 5TD via POI Corp (#114, unlisted on Nov 2026 CITF): 25-second automated battery swap (<45s relaunch), up to 59-min flight time, 66 kg dock (excl. aircraft/batteries, IP56), 450 g PSDK payload, built-in parachute / independent FTS, 3-directional mmWave radar + rotating LiDAR, and 17-class onboard AI with DJI O4 Ground Station & FlightHub 2 (Mainland launch hardware-only ref ~RMB 168k; full HK turnkey package [TBC]).",
+      "spec_url": "https://www.poi.com.hk/products/dji-dock-4",
+      "spec_url_label": "↗ POI Corp Dock 4",
+      "pros": "Near-continuous dispatch with <45s turnaround blind spots for emergency slope, urban corridor, or coastal response.",
+      "hk_friction": "Higher CapEx and concentrated spare-battery fire load scrutiny under FSD guidelines, plus full BD/DMC/AC-016 ground clearances."
     },
     {
       "id": "DT3",
@@ -83,9 +85,9 @@
   ],
   "citf_rules": {
     "effective_date": "1 May 2026 caps (Guide Issue 1 Sept 2026; HK$1B budget + HK$400M CIC = HK$1.4B pool; 661 pre-approved items)",
-    "applicant_cap": "HK$10M total per eligible company (HK$6M BIM & ACT + HK$1.5M 4S + HK$2.5M AI & Robotics; legacy non-SME HK$7.5M cap [TBC]).",
+    "applicant_cap": "HK$10M total per eligible company (HK$6M BIM & ACT + HK$1.5M 4S + HK$2.5M AI & Robotics; raised from the prior HK$7.5M per-company cap).",
     "purchase_match": "70% standard matching / 80% for SMEs & Legend 14 locally developed HK technologies.",
-    "rental_limit": "12 cumulative months or HK$1M grant cap per company across approved rental products (rental matching % [TBC] against latest CITF circular).",
+    "rental_limit": "12 cumulative months or HK$1M grant cap per company across approved rental products (rental matching % [TBC] against latest CITF circular). Month-13 CITF Rental Cliff: CITF caps rentals at 12 cumulative months / HK$1M, whereas civil contracts run 24–48 months, leaving an unfunded Year 2+ operations gap.",
     "exclusions": "Strictly excludes ongoing commercial flying services, remote pilot wages, standalone AOP retainers, and routine non-eligible consumables; requires CIC levy-paying contractor, specialist, or listed consultant status plus multi-quote verification [TBC]."
   },
   "citf_register": [
@@ -109,7 +111,7 @@
       "cluster": "B · Confined-Space",
       "code": "PA26-159",
       "product": "Elios 3 Visual AI Variant Package (Dronesurvey Asia)",
-      "ceiling": "Packages (incl. 3-yr Inspector 5.0 AI & 1-day training): HK$607,988 (Std) / HK$632,988 (Hi-Cap) / HK$656,588 (Std+RE) / HK$681,588 (Hi-Cap+RE) per pkg; Add-ons: 50m Tether HK$146,250/unit, Gas Sensor HK$34,300/unit; CARE HK$79,200/1-yr or HK$202,000/3-yr sub; Ext Warranty HK$49,500/warranty; Standalone 1-yr AI Sub HK$59,400/sub; Battery Sets (3 bat + charger) HK$11,088 Std / HK$24,475 Hi-Cap per set",
+      "ceiling": "Packages (incl. 3-yr Inspector 5.0 AI & 1-day training): HK$607,988 (Std) / HK$632,988 (Hi-Cap) / HK$656,588 (Std+RE) / HK$681,588 (Hi-Cap+RE) per pkg\nPayloads & Battery Sets: 50m Tether HK$146,250/unit · Gas Sensor HK$34,300/unit · Battery Sets (3 bat + charger) HK$11,088 Std / HK$24,475 Hi-Cap per set\nCARE, Warranty & Standalone AI: CARE HK$79,200/1-yr or HK$202,000/3-yr sub · Ext Warranty HK$49,500/warranty · Standalone 1-yr AI Sub HK$59,400/sub",
       "status": "Verified PDF",
       "drive_url": "https://drive.google.com/file/d/1iivMaQYeGL7zZPa0JfxmCQoE9JPudgn4/view"
     },
@@ -141,9 +143,17 @@
       "cluster": "C · Defect AI & GIS",
       "code": "PA26-085",
       "product": "GeoFLY Aerial Mapping & Inspection Platform (Geosys HK)",
-      "ceiling": "Annual sub HK$280k–$750k/yr (Std Map HK$280k, Std Insp HK$300k, Pro Map HK$400k, Pro Insp HK$450k, Adv Map HK$550k, Adv Insp HK$650k, Comp HK$750k); Perpetual licence HK$550k–HK$1.15M/licence (Std Map HK$550k to Comp HK$1.15M); Annual Support HK$82.5k–$190k/yr; 2-day Training HK$30k/class",
+      "ceiling": "Annual Subscription: HK$280k–$750k/yr (Std Map HK$280k, Std Insp HK$300k, Pro Map HK$400k, Pro Insp HK$450k, Adv Map HK$550k, Adv Insp HK$650k, Comp HK$750k)\nPerpetual Licence: HK$550k–HK$1.15M/licence (Std Map HK$550k to Comp HK$1.15M)\nSupport & Training: Annual Support HK$82.5k–$190k/yr · 2-day Training HK$30k/class",
       "status": "Verified PDF",
       "drive_url": "https://drive.google.com/file/d/1PFKgfvc0PZP4Fq4SOPX9V5U_nvqqef2c/view"
+    },
+    {
+      "cluster": "C · Defect AI & GIS",
+      "code": "PA26-105",
+      "product": "iSite: 4S Hub — Drone Inspection Module (ICC HK)",
+      "ceiling": "Drone Inspection Module HK$2,000/mo · Base 4S Hub package [TBC]",
+      "status": "Verified PDF",
+      "drive_url": "https://citf.cic.hk/Product_Photo/files/PA_Technologies/PA26-105%20upload.pdf"
     },
     {
       "cluster": "C · Defect AI & GIS",
@@ -171,11 +181,27 @@
     },
     {
       "cluster": "D · Survey Kits",
+      "code": "PA20-087",
+      "product": "Rotary Unmanned Aerial Vehicle SP1-MKIV",
+      "ceiling": "Unit HK$280,000 · Annual Maintenance HK$42,000/yr · 2-Day Training HK$18,000 · Rental [TBC]",
+      "status": "Verified PDF",
+      "drive_url": "https://citf.cic.hk/product_Photo/files/PA_Technologies/PA20-087%20upload.pdf"
+    },
+    {
+      "cluster": "D · Survey Kits",
+      "code": "PA25-006",
+      "product": "XGRIDS Lixel L2 Drone Mount",
+      "ceiling": "Drone Mount HK$6,400/set · Base Lixel L2 scanner [TBC]",
+      "status": "Verified PDF",
+      "drive_url": "https://citf.cic.hk/Product_Photo/files/PA_Technologies/PA25-006%20upload.pdf"
+    },
+    {
+      "cluster": "D · Survey Kits",
       "code": "PA20-066",
-      "product": "DJI Phantom 4 RTK / Survey Kits (legacy civil survey)",
-      "ceiling": "Legacy survey ceiling [TBC]",
+      "product": "UAV-based LiDAR System Z-Lab librid 6",
+      "ceiling": "UAV + 2 batteries + LiDAR gimbal/mount + GCS tablet — official ceiling [TBC]",
       "status": "[TBC]",
-      "drive_url": "https://citf.cic.hk/"
+      "drive_url": "https://citf.cic.hk/product_Photo/files/PA_Technologies/PA20-066%20upload.pdf"
     },
     {
       "cluster": "D · Survey Kits",
@@ -209,7 +235,7 @@
     },
     {
       "title": "Gap 2 · Zero Category C (>25–150 kg) Pre-Approvals",
-      "detail": "Heavy-lift material/slope carriers (up to 65 kg payload) lack off-the-shelf CITF codes on the reviewed sheets [TBC], reinforcing asset-light wet-charter over buying Cap. C fleets."
+      "detail": "Heavy-lift material/slope carriers (up to 65 kg payload) lack off-the-shelf CITF codes on the reviewed sheets [TBC], reinforcing asset-light wet-charter over buying Cat. C fleets."
     },
     {
       "title": "Gap 3 · Zero Pre-Flight Risk & Ground-Compliance Software",
@@ -227,7 +253,7 @@
       "dim": "Published Headline Cost",
       "pa26_041": "HK$38k core + HK$18,590/mo SaaS/dock + HK$6,900 setup",
       "pa26_132": "HK$500k–$700k buy (+HK$50k) or HK$100k/mo rent (+HK$50k)",
-      "dji_dock4": "~HK$96k Dock 4 dock-only online ref (HK$134k–$214k Dock 3); HK turnkey [TBC]"
+      "dji_dock4": "~RMB 168k Mainland launch hardware-only ref (HK$134k–$214k Dock 3); 25s swap / 59m flight / 66 kg dock; HK turnkey [TBC]"
     },
     {
       "dim": "Contract / Competitive Tie",

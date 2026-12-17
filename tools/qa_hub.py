@@ -46,17 +46,28 @@ LEAK_PATTERNS = [
     (r"Content Bank|Asset Manifest|Folder Guide|Playbook", "internal document name"),
     (r"build_hub|qa_hub|verify_hub|render_v2|\.drive_cache|hub_template", "build tooling name"),
     (r"Source 0[123]|Patch Brief|REVIEW_AND_PATCH|_?PATCH_WAVE\d+(?:_\d+)?", "internal working brief/source name"),
+    (r"Phantom 4 RTK", "fabricated PA20-066 product"),
+    (r"Cap\. C\b", "statutory typo (Cat. C)"),
+    (r"after 14 Dec", "stale logo quarantine date"),
+    (r"~3–5 min", "invented Sparky runtime claim"),
+    (r"HK\$30k–\$80k", "invented Gate 2 budget band"),
+    (r"HK\$25k–\$45k", "invented Case A clearance fee"),
+    (r"HK\$35k–\$75k", "invented Case C dossier fee"),
+    (r"(?:≥\s*HK\$500k|HK\$500k\s+gross)", "invented commercial HK$500k hurdle/vignette"),
 ]
 
-# Verified V2 anchor facts (including extracted PA26-085 / PA26-159 PDF prices and 30 Nov 2026 169 AOP counts)
+# Verified V2.1 anchor facts (including extracted CITF PDF prices, 30 Nov 2026 169 AOP counts, and V2.1 guards)
 KEY_FIGURES = [
     "HK$22,098,000.00", "HK$22.1M", "169", "#114", "#166", "#96", "#49", "#58", "#88", "#4", "#13", "#167",
     "Over 180", "38", "29+", "HK$7,800+", "HK$10,800+", "HK$900/day", "HK$1,500/day",
     "HK$10M", "HK$6M", "HK$1.5M", "HK$2.5M", "70% standard", "80% for SMEs",
     "12 cumulative months", "HK$1M", "661",
     "PA26-041", "PA26-132", "PA26-085", "PA26-159", "PA25-014", "PA23-019", "PA26-005", "PA21-018",
+    "PA20-066", "PA20-087", "PA26-105", "PA25-006", "Z-Lab librid 6", "SP1-MKIV", "HK$6,400/set", "HK$2,000/mo",
     "HK$38,000", "HK$18,590/mo", "HK$6,900", "HK$500k", "HK$700k", "HK$100k/mo",
     "HK$607,988", "HK$681,588", "HK$146,250", "HK$280k", "HK$750k", "HK$1.15M",
+    "Month-13", "DJI Dock 4", "Matrice 5TD", "25-second", "~6–10 wks",
+    "Black-Box Scoring", "Staged Reciprocal Sharing", "Weekly Senior Engineering", "No-Claims Bonus",
     "AC-002", "AC-005", "AC-006", "AC-013", "AC-014", "AC-015", "AC-016", "AC-017",
     "L.N. 82 of 2025", "L.N. 83 of 2025", "Cap. 448G", "Cap. 448C", "Cap. 41", "Cap. 486", "1430–1444 MHz",
     "SUP 30/26", "SUP 23/26", "CB(2)927/2026(03)", "CE 18/2026",
@@ -118,6 +129,27 @@ def run(path: Path, bank: Path | None = None) -> bool:
     if hero_imgs != 6:
         fails.append(f"expected 6 embedded .hero-img figures, found {hero_imgs}")
 
+    # Verify V2.1 inline SVG upgrades & Deep-Dive D2/D3 completeness
+    for svg_id in ("two-engines", "pricing-bars", "dock-silhouettes", "innology-boundary", "cashflow-lanes"):
+        if f'data-svg="{svg_id}"' not in page:
+            fails.append(f"missing inline SVG schematic: {svg_id}")
+    d2_m = re.search(r'<article[^>]*data-beat-id="D2"[^>]*>(.*?)</article>', page, flags=re.S)
+    if not d2_m:
+        fails.append("missing [DEEP D2] beat")
+    else:
+        d2_txt = htmlmod.unescape(d2_m.group(1))
+        for tok in ("#114", "#166", "#49", "#4", "#13", "#167", "#29", "#67", "#21", "Northern Metropolis"):
+            if tok not in d2_txt:
+                fails.append(f"[DEEP D2] missing AOP/SUP30 token: {tok}")
+    d3_m = re.search(r'<article[^>]*data-beat-id="D3"[^>]*>(.*?)</article>', page, flags=re.S)
+    if not d3_m:
+        fails.append("missing [DEEP D3] beat")
+    else:
+        d3_txt = htmlmod.unescape(d3_m.group(1))
+        for ref in ("AOP List", "AC-002", "AC-005", "AC-006", "AC-013", "AC-014", "AC-015", "AC-016", "AC-017", "CAD SRD", "SUP 30/26"):
+            if ref not in d3_txt:
+                fails.append(f"[DEEP D3] missing CAD/AIS document: {ref}")
+
     tips_path = DATA_DIR / "tips.json"
     if tips_path.exists():
         tip_keys = set(json.loads(tips_path.read_text(encoding="utf-8")).keys())
@@ -129,13 +161,24 @@ def run(path: Path, bank: Path | None = None) -> bool:
         if extra:
             fails.append(f"1:1 tips parity: {len(extra)} broken data-tip keys ({extra[:5]})")
 
-    # 3. Leakage Patterns
+    # 3. Leakage Patterns & Commercial Section HK$500k Guard
     src = visible_source(page)
     for pat, what in LEAK_PATTERNS:
         hit = re.search(pat, src)
         if hit:
             ctx = src[max(0, hit.start() - 35): hit.end() + 35].replace("\n", " ")
             fails.append(f"leakage ({what}): …{ctx}…")
+    for sec_pat, label in [
+        (r'<section id="ch4".*?</section>', "Ch 04"),
+        (r'<section id="ch5".*?</section>', "Ch 05"),
+    ]:
+        sec_m = re.search(sec_pat, src, flags=re.S)
+        if sec_m and re.search(r"HK\$500k", sec_m.group(0)):
+            fails.append(f"invented commercial HK$500k leaked into {label}")
+    for bid in ("C09", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "D6", "D7", "D8"):
+        bm = re.search(rf'<article[^>]*data-beat-id="{bid}"[^>]*>.*?</article>', src, flags=re.S)
+        if bm and re.search(r"HK\$500k", bm.group(0)):
+            fails.append(f"invented commercial HK$500k leaked into Present beat {bid}")
 
     # 4. Full Railway Decoupling Guard
     for global_ban in (r"Railway ISR", r"\bAAHK\b"):
@@ -162,7 +205,7 @@ def run(path: Path, bank: Path | None = None) -> bool:
         fails.append("placement error: 5-Point Nanjing HQ DD found in objective Ch 03 instead of Ch 05")
 
     print(
-        f"\nQA V2  size {size / 1048576:.2f} MB  ·  6 Chapters  ·  {core_beats}+{deep_beats} Present Beats  ·  "
+        f"\nQA V2.1  size {size / 1048576:.2f} MB  ·  6 Chapters  ·  {core_beats}+{deep_beats} Present Beats  ·  "
         f"{hero_imgs} Hero WebPs  ·  {len(KEY_FIGURES)} anchor figures  ·  {len(LEAK_PATTERNS)} leak rules"
     )
     for f in fails:

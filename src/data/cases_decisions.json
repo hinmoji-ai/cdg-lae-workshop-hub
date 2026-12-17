@@ -58,37 +58,37 @@
         "Leg 3 · CDG Site & RSS Layer: Signs BD/FSD/DMC/PDPO ground dossier + turns flights into chartered site records (一飛多用)"
       ],
       "detail": "CITF reimburses 70%–80% of eligible hardware/SaaS Year-1 purchase/rental caps (e.g. PA26-041 net HK$53,596–$80,394 Yr 1; PA26-132 net HK$110k–$225k buy), but EXCLUDES ongoing pilot wages and routine ops. Crew-vs-ROI reality check: because AC-016 says 'autonomous operation is not allowed', a human pilot must supervise each dock flight—so a single dedicated site dock often loses financially to weekly manual wet-charter unless 1 operator shares monitoring across 3–5 neighbouring sites [TBC].",
-      "vignette": "[Illustrative / TBC] Mid-tier civil contractor budgets HK$500k gross equipment + SaaS Year 1 via CITF (net contractor outlay ~HK$110k–$150k) plus a separate CDG recurring engineering + wet-charter OpEx retainer across multi-site progress & RSS records.",
+      "vignette": "[Illustrative / TBC] Mid-tier civil contractor budgets Year-1 CITF-eligible dock hardware + SaaS [TBC — validate in Gate 1] paired with a separate CDG recurring engineering + wet-charter OpEx retainer across multi-site progress & RSS records.",
       "questions": [
         "Does 1 remote pilot monitoring 3–5 adjacent sites deliver positive net ROI vs. HK$7,800+ manual visits?",
         "Which CITF pathway (PA26-041 competitor risk vs. PA26-132 Geosys vs. bespoke DJI Dock 4 case) passes contractor procurement?",
-        "Can rooftop anchor & FSD clearances be standardised into a repeatable HK$25k–$45k [TBC] package?",
+        "Can rooftop anchor & FSD clearances be standardised into a repeatable fixed-fee site package [TBC — validate in Gate 1]?",
         "Will Resident Site Staff accept automated orthomosaic & defect logs as formal contract evidence?"
       ],
       "open_dock_models": [
         {
-          "name": "Model 1 · Single Fixed Dock Site-Lease Wrapper",
-          "desc": "Pair contractor CITF PA26-132/041 hardware or leased DJI Dock with CDG ground clearance + wet-chartered pilot supervision on 12–24 mo contracts."
+          "name": "Model 1 · \"Last 50 Metres\" AC-016 Siting & Compliance Advisory",
+          "desc": "HK$0 CapEx: immediate 2026–2027 structural plinth, wind-load, BD/FSD/DMC & AC-016 Operations Manual / SORA advisory turning non-compliant rooftops into approval-ready sites."
         },
         {
-          "name": "Model 2 · Rapid Battery-Swap Utility Pool",
-          "desc": "Deploy fast-swap (25–45s turnaround) docks on high-urgency slope/coastal emergencies where standard 45-min recharge delays response."
+          "name": "Model 2 · CITF-Listed 3rd-Party Hardware (DJI Dock 4 + Matrice 5TD) + CDG/HQ AI Bundle",
+          "desc": "Exploits the CITF standalone-dock vacuum (where DJI Dock 3/4 remain unlisted) by pairing third-party or bespoke CITF hardware submissions with CDG/HQ AI workflows (2027–2028 CITF cycle [TBC])."
         },
         {
-          "name": "Model 3 · Mobile / Vehicle-Mounted Linear Dock",
-          "desc": "Mount dock enclosure on a utility van to patrol highways, drainage, or Northern Metropolis corridors—skipping permanent BD rooftop anchors."
+          "name": "Model 3 · Managed \"One Flight, Multiple Uses\" Dock-as-a-Service (DaaS)",
+          "desc": "Solves both the AC-016 human-in-the-loop staffing paradox and the Month-13 CITF rental cliff via shared multi-site pilot supervision across neighbouring contracts [TBC]."
         },
         {
-          "name": "Model 4 · Multi-Drone Vertical Campus Hangar",
-          "desc": "Shared vertical multi-bay hub serving adjacent blocks in an industrial estate—amortising one human-in-the-loop crew over multi-building demand."
+          "name": "Model 4 · Direct Nanjing HQ Drone Dock Hardware Localization",
+          "desc": "Strictly gated behind the 5-point Nanjing HQ Technical DD Checklist—testing hardware provenance vs. DJI Dock 4, OFCA/RF, AC-016 failsafe, software decoupling / HK data residency, and HQ funding/warranty ownership [TBC]."
         }
       ],
       "hq_dd_gate": [
-        "1. Statutory HK CAD AC-016 & SRD Architecture: Does HQ hardware support mandatory human-in-the-loop override, ≤20 km/hr failsafe, and live motor/C2/FCS failure demos?",
-        "2. Telecom & OFCA RF Compliance: Proven HK 5G SIM telemetry & 1430–1444 MHz C2 compatibility verified by pre-install RF site survey?",
-        "3. Data Residency & Software Decoupling (PDPO Cap. 486): Can flight logs, video masking, and cloud storage reside strictly in Hong Kong servers decoupled from Mainland HQ clouds?",
-        "4. Local HK Spares & MRO SLA: Does an authorised HK partner stock critical actuators, batteries, and weather doors with <24 hr turnaround?",
-        "5. Open Commercial Neutrality: Zero forced HQ hardware bundling—CDG must stay free to quote POI/DJI or CITF PA26-132 wherever client procurement dictates."
+        "1. Hardware Provenance vs. DJI Dock 4 & AC-016 Failsafe: Verified build/payload edge against DJI Dock 4 + Matrice 5TD (25s swap, 59m flight, 66 kg IP56), mandatory human-in-the-loop override, ≤20 km/hr failsafe, and live motor/C2/FCS failure demos?",
+        "2. OFCA Telecom & Pre-Install RF Compliance: Proven HK 5G SIM telemetry & 1430–1444 MHz C2 compatibility verified by pre-install RF site survey?",
+        "3. Software Decoupling & HK Data Residency (PDPO Cap. 486): Can flight logs, camera masking, and cloud storage reside strictly on Hong Kong servers completely decoupled from Mainland HQ clouds?",
+        "4. HQ Funding, Warranty Ownership & Local MRO SLA: Clear capital/warranty responsibility from Nanjing HQ plus an authorised HK partner stocking actuators, batteries, and spares?",
+        "5. Open Commercial Neutrality: Zero forced HQ hardware bundling—CDG stays free to quote POI/DJI or CITF PA26-132 wherever client procurement dictates."
       ]
     },
     "B": {
@@ -103,8 +103,9 @@
         {"mode": "Mode 1 · Own-Fleet Operations (No-Go for Day-1 own fleet)", "how": "No-Go for Day-1 own fleet: CDG does NOT buy, own, or lease commercial drone fleets in Phase 1 (bare dry-rental is also never sold standalone without an active AOP). Kept strictly separate from CDG's HK$0-CapEx Q1–Q2 2027 lean Cat. A2 (<7 kg) CAD AOP listing trial in Chapter 04.", "gate": "No-Go (Phase 1)"},
         {"mode": "Mode 2 · Turnkey All-In Wet-Charter", "how": "CDG primes the engineering & compliance wrapper; verified open AOP partner flies insured mission on mission-fee or monthly retainer.", "gate": "Gate 1 Default (Day 1)"},
         {"mode": "Mode 3 · Co-Insured Hybrid Risk Split", "how": "Client/CDG project wrap extends third-party curtain-wall/property protection above the wet-charter partner's mandatory Cap. 41 bodily-injury policy.", "gate": "Gate 2 Validation"},
-        {"mode": "Mode 4 · Ring-Fenced Commercial SPV", "how": "Dedicated NewCo formed at scale to hold multi-tier Cat. C / AC-016 commercial flight and dock contracts independently from CDG consulting.", "gate": "Gate 3 Scale (≥HK$500k)"}
+        {"mode": "Mode 4 · Ring-Fenced Commercial SPV", "how": "Dedicated NewCo formed at scale to hold multi-tier Cat. C / AC-016 commercial flight and dock contracts independently from CDG consulting.", "gate": "Gate 3 Scale [TBC — Board hurdle]"}
       ],
+      "bridge_note": "2027–2028 Transitional Compliance & Permit Desk Bridge: For contractors or landlords who already own compliant drones but need safety documentation, SORA risk files, and CAD permit filing support before 2028 SLATMS automates flight slots, CDG can offer an asset-light Compliance & Permit Desk [TBC].",
       "bench": [
         "Windwalker Production (#166 · AC-002–007, HK$39M TPL, published HK$7.8k–$10.8k pricing)",
         "POI Corporation (#114 · Authorised DJI Dock 3/4 & FlyCart 100 dealer, Sandbox X Other)",
@@ -138,8 +139,8 @@
         "4 · LandsD Lease & DMC Site Technical Check (Coordinate spatial envelopes & building footprint impacts)",
         "5 · PCPD PDPO Cap. 486 Masking & AC-016 Pre-Install RF Survey (Camera sightlines, PICS notices, noise)"
       ],
-      "detail": "Explicit Scope & Fee Boundary: CDG charges strictly for the Engineering & Technical Dossier Only (structural anchor designs, AP/RSE assessments, AC-016 pre-install RF specs, and PDPO camera-masking sheets). Formal legal interpretation of Government Leases, LandsD waiver applications, and DMC conveyancing filings MUST remain outside engineering fees and route through the client's instructed legal counsel.",
-      "vignette": "[Illustrative / TBC] Developer or hospital estate preparing an AC-016 rooftop dock or contractor heavy-lift pad pays fixed engineering dossier fee (HK$35k–$75k [TBC]) to turn an unapprovable rooftop into a compliant submission-ready site.",
+      "detail": "Explicit Scope & Fee Boundary: CDG charges strictly for Technical Dossier Preparation Only (structural anchor designs, AP/RSE assessments, AC-016 pre-install RF specs, and PDPO camera-masking sheets). Open-ended BD/FSD statutory submission comment rounds, formal legal interpretation of Government Leases, LandsD waiver applications, and DMC conveyancing filings remain strictly excluded from fixed engineering fees and route through separate variation orders or the client's instructed legal counsel.",
+      "vignette": "[Illustrative / TBC] Developer or hospital estate preparing an AC-016 rooftop dock or contractor heavy-lift pad commissions a fixed-fee engineering technical dossier [TBC — validate in Gate 1] to turn an unapprovable rooftop into a submission-ready site.",
       "questions": [
         "Will contractors buy standalone site-clearance dossiers ahead of buying dock hardware, or only inside bundled turnkeys?",
         "Can pre-formatted BD/FSD/PDPO templates shrink turnaround to 2–3 weeks at predictable engineering hours?",
@@ -187,19 +188,21 @@
     {
       "track": "Track 2 · CITF-Assisted Technology CapEx (70%–80% Match)",
       "flow": "Eligible HK Contractor -> CIC/CITF Pre-Approved Tech Purchase/12-Mo Rent (HK$10M cap) -> 70%/80% Grant Match + Separate Direct OpEx Fee to CDG/AOP Crew",
-      "notes": "CITF reimburses hardware/software ONLY (e.g., PA26-041 / 132 / 159 / 085); ongoing flight crews and civil site supervision must be billed separately on client OpEx."
+      "notes": "CITF reimburses hardware/software ONLY (e.g., PA26-041 / 132 / 159 / 085) and hits the Month-13 CITF Rental Cliff after 12 months; ongoing flight crews and civil site supervision must be billed separately on client OpEx."
     }
   ],
   "spend_gates": [
-    {"gate": "Gate 1 · Discovery & Lean AOP Prep", "cap": "HK$0 Cash / CapEx", "window": "Dec 2026 – Apr 2027", "unlock": "Signed Innology Teaming + 6–8 warm buyer/insurer discovery validations + Cat. A2 (<7 kg) filing prep."},
-    {"gate": "Gate 2 · Paid Proof & Cat. A2 Trial", "cap": "HK$30k–$80k [TBC]", "window": "Q1 – Q2 2027", "unlock": "Signed client PO for ≥1–2 fixed-fee ground dossiers / wet-charter pilots + live Cap. 41 underwriting test."},
-    {"gate": "Gate 3 · SPV Incorporation & Fleet Scale", "cap": "Ring-Fenced SPV Budget [TBC]", "window": "H2 2027+", "unlock": "Verified ≥HK$500k [TBC] repeatable B2B pipeline justifies incorporating commercial SPV."}
+    {"gate": "Gate 1 · Discovery & Cat. A2 AOP Prep", "cap": "HK$0 Cash / CapEx", "window": "Dec 2026 – Apr 2027", "unlock": "Signed Innology Teaming + 6–8 structured discovery conversations + Cat. A2 (<7 kg) AOP prep & Accountable Manager / corporate PI/PL check."},
+    {"gate": "Gate 2 · Paid Pilots & Live Cat. A2 Filing", "cap": "Client-Funded Pilot Budget [TBC — validate in Gate 1]", "window": "May – Dec 2027", "unlock": "1–2 paid HK pilots + live Cat. A2 AOP filing/listing (~6–10 wks) + Cap. 41 insurer underwriting proof."},
+    {"gate": "Gate 3 · Ring-Fenced Commercial SPV", "cap": "Ring-Fenced SPV [TBC — Board hurdle]", "window": "2028 – 2029 (conditional H2 2027+)", "unlock": "Unlocks ONLY after repeatable Gate 2 net margin + Board sign-off [TBC — Board hurdle]."}
   ],
   "pre_spv_gate": {
-    "title": "Pre-SPV Liability & Ground-Advisory-Only Fallback Gate",
+    "title": "Pre-SPV Liability, SLA & Ground-Advisory-Only Fallback Gate",
     "rules": [
       "Mandatory Day-1 COI Check: Legal/Management clears independent-checking conflicts across BOTH asset owners and commercial LAE subcontractors.",
       "Co-Insured Project Wraps: Gate 2 commercial pilot sites verify Cap. 41 bodily-injury + property/curtain-wall endorsement boundaries BEFORE active flights.",
+      "HK Typhoon / Rainstorm / Urban-Gust SLA Carve-Out: Exclude T3+ typhoon signals, Black Rainstorm warnings, and AC-016 ≤20 km/hr wind groundings from uptime SLA penalties [TBC].",
+      "HK-Hosted Data Residency Verification: Confirm all flight logs, video masking, and client telemetry sit on HK-hosted servers compliant with PDPO Cap. 486 & client IT rules [TBC].",
       "Standing Pre-SPV Ground-Advisory-Only Fallback: If SPV timing slips, Cap. 41 property endorsement stalls, or partner Teaming fails to sign, CDG immediately reverts cleanly to pure BD/FSD/DMC/RSS ground-advisory dossiers with ZERO flight-operations balance-sheet liability."
     ]
   },
@@ -235,18 +238,18 @@
   "decisions_3": [
     {
       "id": "DEC1",
-      "title": "Decision 1 · Approve Gate 1 Exploration Mandate & Spend Cap (HK$0 CapEx)",
-      "detail": "Authorise CDG HK business leads to run 6–8 warm-door contractor/landlord/insurer conversations (Dec 2026–Apr 2027) strictly at HK$0 hardware CapEx, preserving Day-1 client+vendor COI screening and Pre-SPV Ground-Advisory Fallback."
+      "title": "Decision 1 · Approve Gate 1 Exploration Mandate, Spend Cap & Senior Time Cap",
+      "detail": "Authorise CDG HK business leads to run 6–8 structured discovery conversations across contractors, landlords & insurers (Dec 2026–Apr 2027) at HK$0 hardware CapEx, subject to a strict Weekly Senior Engineering Hour Cap ([TBC] hrs/wk), Day-1 client+vendor COI screening, and Pre-SPV Ground-Advisory Fallback."
     },
     {
       "id": "DEC2",
       "title": "Decision 2 · Authorise Innology Teaming Closure & Lean Cat. A2 AOP Filing Scope",
-      "detail": "Sign off commercial & IP terms for the 3-entity Innology/ATL/Sparky Teaming Agreement (holding logos until written sign-off) and prepare a minimal Cat. A2 (<7 kg) AC-002/005/006 AOP trial tied to a live civil survey case (deferring Cat. C & AC-016 docks to Gate 3 SPV)."
+      "detail": "Sign off commercial & 3rd-entity IP terms for the Innology/ATL/Sparky Teaming Agreement (holding logos until written sign-off) and scope a minimal Cat. A2 (<7 kg) AC-002/005/006 AOP trial tied to a live civil survey case (passing Accountable Manager & corporate PI/PL checks; deferring Cat. C & AC-016 docks to Gate 3 SPV)."
     },
     {
       "id": "DEC3",
-      "title": "Decision 3 · Prioritise Case Study Lead Angle + Optional E + HQ DD",
-      "detail": "Rank Gate 1 testing priority across Case Study C (Ground Clearance), Case Study B (Virtual Airline), Case Study A (Multi-Site Smart-Site), or Workshop Opportunity E, and hold Nanjing HQ hardware behind the 5-point Technical DD Gate."
+      "title": "Decision 3 · Prioritise Lead Angle (A–D/E), HQ DD & Lock Named Action Owners",
+      "detail": "Rank Gate 1 testing priority across Case Studies A–D or Opportunity E, hold Nanjing HQ hardware behind the 5-point Technical DD Gate, and assign Named Action Owners for: (1) Innology flight-log prep [TBC], (2) Cat. A2 AOP scoping & Accountable Manager check [TBC], and (3) open wet-charter AOP shortlist [TBC]."
     }
   ],
   "sources_library": {

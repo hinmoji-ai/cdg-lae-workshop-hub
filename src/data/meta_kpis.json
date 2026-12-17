@@ -27,7 +27,7 @@
   ],
   "aircraft_ladder": [
     {"tier": "Tier 3 · >150 kg Unconventional Aircraft (UCA)", "law": "Cap. 448C (L.N. 83 of 2025)", "status": "4 Sandbox X trials only (permanent UCA law slated 2027+)", "note": "Passenger eVTOL & heavy cargo consortia (AECOM+AutoFlight, KC+EHang, China Travel, Geosys+DevB).", "tone": "navy"},
-    {"tier": "Tier 2 · >25–150 kg Category C Heavy-Lift", "law": "Cap. 448G (L.N. 82 of 2025) & AC-014", "status": "LIVE (mandatory HK$15M–$20M bodily-injury insurance)", "note": "Slope/cargo lifting (CEDD Pak Kong 150 kg / 65 kg payload; DJI FlyCart 100). Zero Cat. C on Nov 2026 CITF list.", "tone": "teal"},
+    {"tier": "Tier 2 · >25–150 kg Category C Heavy-Lift", "law": "Cap. 448G (L.N. 82 of 2025) & AC-014", "status": "LIVE (mandatory HK$15M–$20M bodily-injury insurance)", "note": "Slope/cargo lifting (CEDD Pak Kong 150 kg / 65 kg payload; DJI FlyCart 100). Zero Cat. C on Nov 2026 CITF list [TBC].", "tone": "teal"},
     {"tier": "Tier 1 · ≤25 kg Small Unmanned Aircraft (A1 / A2 / B)", "law": "Cap. 448G & AC-002 / AC-005 / AC-006 / AC-016", "status": "LIVE Workhorse (HK$10M Adv/B/Docks; HK$5M A2 awaiting Gazette)", "note": "Urban façade/slope/interior surveys and automated rooftop docks; Batch 1 (33 implemented) & SUP 30/26.", "tone": "amber"}
   ],
   "sandbox_comparison": [
@@ -50,7 +50,7 @@
     ],
     "hk_levers": [
       {"lever": "Zero Route / Sortie Cash Subsidies", "detail": "HKSAR awards HK$0 per flight, route, or airworthiness certificate; projects survive on unsubsidised commercial or statutory ROI."},
-      {"lever": "Construction Grant (CITF)", "detail": "HK$1B fund raised 1 May 2026 to HK$10M/company (70%–80% purchase; 12-mo/HK$1M rent limit); excludes ongoing services."},
+      {"lever": "Construction Grant (CITF)", "detail": "HK$1B 2026 Budget top-up (HK$1.4B pool incl. CIC), raised 1 May 2026 to HK$10M/company (70%–80% purchase; 12-mo/HK$1M rent limit); excludes ongoing services."},
       {"lever": "Regulatory Sandboxes & 2028 SLATMS", "detail": "SUP 30/26 (29+ daily BVLOS corridors), SmartAERO works expansion, CEDD CE 18/2026 HK$22.1M benchmark, 2027 Action Plan."},
       {"lever": "Institutional Capital, Insurance & Export", "detail": "≥15 Cap. 41 LAE insurers, HK$10B I&T Industry Fund, HKECIC/BUD export credit, CAD Malaysia (MOU) & Oman (LOI) pacts."}
     ]
